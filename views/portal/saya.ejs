@@ -40,21 +40,21 @@
   <% } %>
 
   <!-- Header Profil Siswa & Poin Kedisiplinan -->
-  <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
+  <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 mb-4 bg-white">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
       <div class="d-flex align-items-center gap-3">
-        <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center" style="width: 68px; height: 68px; font-size: 2.2rem;">
+        <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0" style="width: 54px; height: 54px; font-size: 1.8rem;">
           <i class="bi bi-person-circle"></i>
         </div>
         <div>
-          <div class="d-flex align-items-center gap-2 mb-1">
-            <h3 class="fw-bold text-dark mb-0"><%= member.nama %></h3>
-            <span class="badge bg-primary text-white rounded-pill px-3 py-1 font-monospace">NISN: <%= member.nisn || member.nomor_anggota %></span>
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+            <h4 class="fw-bold text-dark mb-0 fs-5 fs-md-4"><%= member.nama %></h4>
+            <span class="badge bg-primary text-white rounded-pill px-2 px-md-3 py-1 font-monospace" style="font-size: 0.75rem;">NISN: <%= member.nisn || member.nomor_anggota %></span>
           </div>
-          <div class="d-flex flex-wrap gap-2 align-items-center small">
-            <span class="badge bg-light text-dark border px-2 py-1"><i class="bi bi-building me-1"></i> Kelas: <%= member.kelas || 'Siswa' %></span>
+          <div class="d-flex flex-wrap gap-1 gap-md-2 align-items-center small">
+            <span class="badge bg-light text-dark border px-2 py-1"><i class="bi bi-building me-1"></i> <%= member.kelas || 'Siswa' %></span>
             <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 rounded-pill">Status: <%= member.status_keanggotaan %></span>
-            <span class="text-muted"><i class="bi bi-calendar-check me-1"></i> Terdaftar sejak <%= new Date(member.tanggal_daftar).toLocaleDateString('id-ID') %></span>
+            <span class="text-muted d-none d-sm-inline"><i class="bi bi-calendar-check me-1"></i> Terdaftar sejak <%= new Date(member.tanggal_daftar).toLocaleDateString('id-ID') %></span>
           </div>
         </div>
       </div>

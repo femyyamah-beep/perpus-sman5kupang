@@ -1,5 +1,37 @@
 [
   {
+    "id_anggota": 9901,
+    "nisn": "0071234567",
+    "nomor_anggota": "ANG-5-9901",
+    "nama": "Aditya Pratama",
+    "email": "aditya.pratama@sma5kupang.sch.id",
+    "no_telepon": "081234567801",
+    "alamat": "Kota Kupang, NTT [Status: Siswa, Kelas: XII MIPA 1, JK: L]",
+    "kelas": "XII MIPA 1",
+    "skor_perilaku": 100,
+    "sentimen": "Positif (Disiplin)",
+    "flag_kerusakan": 0,
+    "keterangan_tanggungan": null,
+    "status_keanggotaan": "Aktif",
+    "tanggal_daftar": "2026-01-10"
+  },
+  {
+    "id_anggota": 9902,
+    "nisn": "0087654321",
+    "nomor_anggota": "ANG-5-9902",
+    "nama": "Bella Anggraini",
+    "email": "bella.anggraini@sma5kupang.sch.id",
+    "no_telepon": "081234567802",
+    "alamat": "Kota Kupang, NTT [Status: Siswa, Kelas: XI IPS 2, JK: P]",
+    "kelas": "XI IPS 2",
+    "skor_perilaku": 100,
+    "sentimen": "Positif (Disiplin)",
+    "flag_kerusakan": 0,
+    "keterangan_tanggungan": null,
+    "status_keanggotaan": "Aktif",
+    "tanggal_daftar": "2026-01-10"
+  },
+  {
     "id_anggota": 1,
     "nisn": "0116010671",
     "nomor_anggota": "ANG-5-14663",

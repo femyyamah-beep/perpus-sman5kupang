@@ -11,6 +11,7 @@ const { initDatabase } = require('./database/db');
 // Inisialisasi Express
 const app = express();
 const PORT = process.env.PORT || 3000;
+app.set('trust proxy', 1);
 
 // Middleware Body Parser
 app.use(express.urlencoded({ extended: true }));

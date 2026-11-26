@@ -13,22 +13,22 @@
     </span>
 
     <!-- Title -->
-    <h1 class="fw-bold text-white mb-2" style="font-size: 2.2rem; letter-spacing: -0.02em;">
+    <h1 class="fw-bold text-white mb-2 hero-title" style="font-size: clamp(1.4rem, 4.5vw, 2.2rem); letter-spacing: -0.02em;">
       Katalog Buku & Bahan Pustaka
     </h1>
-    <p class="text-white-50 mb-4" style="font-size: 0.95rem;">
+    <p class="text-white-50 mb-4 small" style="font-size: clamp(0.85rem, 2.5vw, 0.95rem);">
       Temukan buku pelajaran Kurikulum Merdeka, sains, referensi ujian, dan karya sastra literasi.
     </p>
 
     <!-- Sleek Warm Search Bar -->
     <form action="/portal" method="GET" class="mb-3">
       <div class="input-group input-group-lg shadow rounded-pill overflow-hidden p-1" style="background-color: #fdfcf9;">
-        <span class="input-group-text border-0 ps-3 text-secondary" style="background-color: #fdfcf9;">
+        <span class="input-group-text border-0 ps-3 text-secondary d-none d-sm-flex" style="background-color: #fdfcf9;">
           <i class="bi bi-search fs-5 text-primary"></i>
         </span>
-        <input type="text" name="q" class="form-control border-0 shadow-none fs-6" style="background-color: #fdfcf9;" placeholder="Cari judul buku, nama pengarang, atau ISBN..." value="<%= searchQuery %>">
-        <button type="submit" class="btn text-white rounded-pill px-4 fw-semibold" style="background-color: #25445c; font-size: 0.92rem;">
-          Cari Koleksi
+        <input type="text" name="q" class="form-control border-0 shadow-none ps-3 fs-6" style="background-color: #fdfcf9;" placeholder="Cari judul, pengarang, ISBN..." value="<%= searchQuery %>">
+        <button type="submit" class="btn text-white rounded-pill px-3 px-md-4 fw-semibold" style="background-color: #25445c; font-size: 0.85rem;">
+          <i class="bi bi-search d-sm-none"></i> <span class="d-none d-sm-inline">Cari Koleksi</span>
         </button>
       </div>
     </form>
@@ -100,9 +100,9 @@
     </a>
   </div>
 
-  <!-- Book Cards Grid -->
+  <!-- Book Cards Grid (2 Columns on Mobile, Responsive) -->
   <% if (books && books.length > 0) { %>
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-2 g-md-3">
       <% books.forEach(b => { %>
         <div class="col">
           <div class="book-card-calm">
