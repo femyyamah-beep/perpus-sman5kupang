@@ -1,0 +1,520 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h3 class="fw-bold text-dark mb-1">Dashboard Perpustakaan</h3>
+    <p class="text-muted small mb-0">Selamat datang di Sistem Informasi Manajemen Perpustakaan SMA Negeri 5 Kupang</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="/sirkulasi/peminjaman/create" class="btn btn-primary rounded-pill px-3 shadow-sm">
+      <i class="bi bi-plus-circle me-1"></i> Peminjaman Baru
+    </a>
+    <a href="/portal#bukuTamu" target="_blank" class="btn btn-outline-secondary rounded-pill px-3">
+      <i class="bi bi-person-check me-1"></i> Buka Buku Tamu Portal
+    </a>
+  </div>
+</div>
+
+<!-- KPI Cards (Sejajar, Rapi & Presisi) -->
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-5 g-3 mb-3">
+  <!-- Card 1: Total Judul Buku -->
+  <div class="col d-flex">
+    <div class="card-stat w-100 h-100 d-flex flex-column justify-content-between p-3">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <span class="text-muted small fw-semibold text-uppercase" style="font-size: 0.72rem;">Total Judul Buku</span>
+          <h3 class="fw-bold text-dark my-1"><%= stats.totalBuku %></h3>
+          <small class="text-muted"><i class="bi bi-journal-bookmark me-1"></i><%= stats.totalEksemplar %> Eksemplar Fisik</small>
+        </div>
+        <div class="stat-icon icon-blue">
+          <i class="bi bi-book"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 2: Anggota Aktif -->
+  <div class="col d-flex">
+    <div class="card-stat w-100 h-100 d-flex flex-column justify-content-between p-3">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <span class="text-muted small fw-semibold text-uppercase" style="font-size: 0.72rem;">Anggota Aktif</span>
+          <h3 class="fw-bold text-dark my-1"><%= stats.totalAnggota %></h3>
+          <small class="text-success fw-semibold"><i class="bi bi-people-fill me-1"></i>1.290 Murid • 113 Staf/Guru</small>
+        </div>
+        <div class="stat-icon icon-green">
+          <i class="bi bi-people"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 3: Peminjaman Aktif -->
+  <div class="col d-flex">
+    <div class="card-stat w-100 h-100 d-flex flex-column justify-content-between p-3">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <span class="text-muted small fw-semibold text-uppercase" style="font-size: 0.72rem;">Peminjaman Aktif</span>
+          <h3 class="fw-bold text-dark my-1"><%= stats.pinjamAktif %></h3>
+          <% if (stats.pinjamTerlambat > 0) { %>
+            <small class="text-danger fw-semibold"><i class="bi bi-exclamation-circle me-1"></i><%= stats.pinjamTerlambat %> Terlambat</small>
+          <% } else { %>
+            <small class="text-muted"><i class="bi bi-check-circle me-1"></i>Semua tepat waktu</small>
+          <% } %>
+        </div>
+        <div class="stat-icon icon-amber">
+          <i class="bi bi-arrow-up-right-circle"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 4: Booking Murid -->
+  <div class="col d-flex">
+    <div class="card-stat w-100 h-100 d-flex flex-column justify-content-between p-3 position-relative overflow-hidden" style="border-left: 4px solid #0284c7;">
+      <a href="/reservasi" class="stretched-link"></a>
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <span class="text-muted small fw-semibold text-uppercase" style="font-size: 0.72rem;">Booking Murid</span>
+          <h3 class="fw-bold text-dark my-1"><%= stats.totalReservasi %></h3>
+          <% if (stats.totalReservasi > 0) { %>
+            <small class="text-primary fw-semibold"><i class="bi bi-bell-fill me-1"></i><%= stats.totalReservasi %> Perlu Dilayani</small>
+          <% } else { %>
+            <small class="text-muted"><i class="bi bi-inbox me-1"></i>Antrean kosong</small>
+          <% } %>
+        </div>
+        <div class="stat-icon" style="background: rgba(2, 132, 199, 0.12); color: #0284c7;">
+          <i class="bi bi-clock-history"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 5: Kunjungan Hari Ini -->
+  <div class="col d-flex">
+    <div class="card-stat w-100 h-100 d-flex flex-column justify-content-between p-3">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <span class="text-muted small fw-semibold text-uppercase" style="font-size: 0.72rem;">Kunjungan Hari Ini</span>
+          <h3 class="fw-bold text-dark my-1"><%= stats.kunjunganHariIni %></h3>
+          <small class="text-primary"><i class="bi bi-qr-code-scan me-1"></i>Presensi Meja Depan</small>
+        </div>
+        <div class="stat-icon icon-purple">
+          <i class="bi bi-person-check"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Banner Rincian Komposisi Civitas SMAN 5 Kupang (Sejajar, Rapi & Elegan) -->
+<div class="card border-0 shadow-sm rounded-4 p-3 mb-4 bg-white" style="border-left: 4px solid #25445c !important;">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <div class="d-flex align-items-center gap-2">
+      <div class="rounded-circle d-flex align-items-center justify-content-center text-white shadow-xs" style="width: 34px; height: 34px; background-color: #25445c;">
+        <i class="bi bi-pie-chart-fill" style="font-size: 0.95rem;"></i>
+      </div>
+      <div>
+        <div class="fw-bold text-dark small">Rincian Komposisi 1.403 Civitas SMAN 5 Kupang:</div>
+        <div class="text-muted" style="font-size: 0.72rem;">Data resmi terverifikasi: 1.290 Murid (36 Rombel), 90 Dewan Guru, dan 23 Tenaga Kependidikan</div>
+      </div>
+    </div>
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <a href="/anggota?tingkat=X" class="badge rounded-pill text-decoration-none px-3 py-2 shadow-xs" style="background-color: #dcfce7; color: #15803d; border: 1px solid #86efac; font-size: 0.76rem;">
+        🟢 <strong>Kelas X</strong>: 430 Murid
+      </a>
+      <a href="/anggota?tingkat=XI" class="badge rounded-pill text-decoration-none px-3 py-2 shadow-xs" style="background-color: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; font-size: 0.76rem;">
+        🔵 <strong>Kelas XI</strong>: 429 Murid
+      </a>
+      <a href="/anggota?tingkat=XII" class="badge rounded-pill text-decoration-none px-3 py-2 shadow-xs" style="background-color: #fef3c7; color: #b45309; border: 1px solid #fde68a; font-size: 0.76rem;">
+        🟡 <strong>Kelas XII</strong>: 431 Murid
+      </a>
+      <a href="/anggota?tingkat=Guru" class="badge rounded-pill text-decoration-none px-3 py-2 shadow-xs" style="background-color: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; font-size: 0.76rem;">
+        🟣 <strong>Dewan Guru</strong>: 90 (83 PNS • 7 Honor)
+      </a>
+      <a href="/anggota?tingkat=Tendik" class="badge rounded-pill text-decoration-none px-3 py-2 shadow-xs" style="background-color: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; font-size: 0.76rem;">
+        🔷 <strong>Tendik & Staf</strong>: 23 (19 PNS • 4 Honor)
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Charts & Popular Books -->
+<div class="row g-4 mb-4">
+  <!-- Chart Tren Peminjaman -->
+  <div class="col-lg-8">
+    <div class="card-table p-4 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h5 class="fw-bold text-dark mb-0">Tren Sirkulasi Peminjaman</h5>
+          <small class="text-muted">Statistik frekuensi peminjaman buku dalam beberapa bulan terakhir</small>
+        </div>
+        <span class="badge badge-soft-primary px-3 py-2 rounded-pill">Data Terkini</span>
+      </div>
+      <div style="height: 280px; position: relative;">
+        <canvas id="loanChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Buku Terpopuler -->
+  <div class="col-lg-4">
+    <div class="card-table p-4 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold text-dark mb-0">Buku Terpopuler</h5>
+        <a href="/buku" class="small text-decoration-none">Lihat Semua</a>
+      </div>
+      <div class="list-group list-group-flush">
+        <% if (bukuPopuler && bukuPopuler.length > 0) { %>
+          <% bukuPopuler.forEach((b, index) => { %>
+            <div class="list-group-item px-0 py-3 border-light d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle bg-light text-primary fw-bold d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; font-size: 0.85rem;">
+                  #<%= index + 1 %>
+                </div>
+                <div>
+                  <div class="fw-semibold text-dark text-truncate" style="max-width: 170px;"><%= b.judul %></div>
+                  <small class="text-muted"><%= b.pengarang %></small>
+                </div>
+              </div>
+              <div class="text-end">
+                <span class="badge badge-soft-success rounded-pill px-2 py-1"><%= b.total_dipinjam %>x Pinjam</span>
+                <div class="small text-warning mt-1">
+                  <i class="bi bi-star-fill"></i> <%= b.rating_rata_rata %>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        <% } else { %>
+          <div class="text-center text-muted py-4 small">Belum ada statistik peminjaman</div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Alert Terlambat -->
+<% if (stats.pinjamTerlambat > 0) { %>
+  <div class="alert alert-warning border-0 shadow-sm rounded-4 p-3 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3" style="background: linear-gradient(135deg, #fff3cd 0%, #ffe8b6 100%);">
+    <div class="d-flex align-items-center gap-3">
+      <div class="rounded-circle bg-warning text-dark d-flex align-items-center justify-content-center shadow-sm" style="width: 44px; height: 44px; font-size: 1.3rem;">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+      </div>
+      <div>
+        <h6 class="fw-bold text-dark mb-0">Peringatan: Terdapat <%= stats.pinjamTerlambat %> Peminjaman Buku Telah Melewati Jatuh Tempo!</h6>
+        <small class="text-secondary">Mohon tindak lanjuti pengembalian buku murid di meja sirkulasi perpustakaan.</small>
+      </div>
+    </div>
+    <a href="/sirkulasi/peminjaman?status=Dipinjam" class="btn btn-warning text-dark rounded-pill px-3 py-2 fw-semibold shadow-sm">
+      <i class="bi bi-arrow-right-circle me-1"></i> Buka Sirkulasi Peminjaman
+    </a>
+  </div>
+<% } %>
+
+<!-- Permohonan Reservasi Mandiri Murid (Booking Masuk Real-Time) -->
+<div class="card-table mb-4 border-top border-4 border-primary">
+  <div class="card-header-custom d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div>
+      <div class="d-flex align-items-center gap-2">
+        <h5 class="fw-bold text-dark mb-0">
+          <i class="bi bi-bookmark-star-fill text-primary me-1"></i> Permohonan Reservasi Mandiri Murid (Booking Masuk)
+        </h5>
+        <% if (stats.totalReservasi > 0) { %>
+          <span class="badge bg-danger rounded-pill px-2 py-1 small">
+            <i class="bi bi-bell-fill me-1"></i> <%= stats.totalReservasi %> Menunggu
+          </span>
+        <% } %>
+      </div>
+      <small class="text-muted">Pemesanan buku mandiri dari portal murid SMAN 5 Kupang yang siap diserahkan atau dalam antrean</small>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <a href="/reservasi" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+        <i class="bi bi-list-check me-1"></i> Buka Menu Antrean Lengkap
+      </a>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th style="width: 80px;">Antrean</th>
+          <th>Murid Pemesan</th>
+          <th>Buku Dipesan & Posisi Rak</th>
+          <th>Tgl Pesan</th>
+          <th>Batas Toleransi Ambil</th>
+          <th>Status Booking</th>
+          <th class="text-end">Aksi Petugas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (typeof reservasiTerbaru !== 'undefined' && reservasiTerbaru && reservasiTerbaru.length > 0) { %>
+          <% reservasiTerbaru.forEach(r => { %>
+            <tr>
+              <td>
+                <span class="badge bg-light text-primary border rounded-circle fw-bold" style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
+                  #<%= r.nomor_antrean %>
+                </span>
+              </td>
+              <td>
+                <div class="fw-bold text-dark"><%= r.nama_anggota %></div>
+                <small class="text-muted"><i class="bi bi-person-badge"></i> NISN: <%= r.nisn || r.nomor_anggota %></small>
+              </td>
+              <td>
+                <div class="fw-semibold text-dark text-truncate" style="max-width: 260px;"><%= r.judul_buku %></div>
+                <small class="badge bg-light text-secondary border"><i class="bi bi-geo-alt me-1 text-primary"></i><%= r.lokasi_rak || 'Rak Buku' %></small>
+              </td>
+              <td><%= new Date(r.tanggal_reservasi).toLocaleDateString('id-ID') %></td>
+              <td>
+                <span class="badge bg-light text-dark border">
+                  <i class="bi bi-clock-history me-1 text-warning"></i> <%= new Date(r.batas_pengambilan).toLocaleDateString('id-ID') %>
+                </span>
+              </td>
+              <td>
+                <% if (r.status_reservasi === 'Siap Diambil') { %>
+                  <span class="badge badge-soft-success px-3 py-1 rounded-pill">
+                    <i class="bi bi-check-circle-fill me-1"></i> Siap Diambil
+                  </span>
+                <% } else if (r.status_reservasi === 'Menunggu') { %>
+                  <span class="badge badge-soft-warning px-3 py-1 rounded-pill">
+                    <i class="bi bi-hourglass-split me-1"></i> Menunggu Antrean
+                  </span>
+                <% } else if (r.status_reservasi.includes('Selesai')) { %>
+                  <span class="badge badge-soft-primary px-3 py-1 rounded-pill">
+                    <i class="bi bi-check2-all me-1"></i> <%= r.status_reservasi %>
+                  </span>
+                <% } else { %>
+                  <span class="badge badge-soft-secondary px-3 py-1 rounded-pill"><%= r.status_reservasi %></span>
+                <% } %>
+              </td>
+              <td class="text-end">
+                <div class="d-flex justify-content-end align-items-center gap-1">
+                  <% if (r.status_reservasi === 'Menunggu' || r.status_reservasi === 'Siap Diambil') { %>
+                    
+                    <form action="/reservasi/konfirmasi-pinjam/<%= r.id_reservasi %>" method="POST" class="d-inline">
+                      <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3 shadow-sm" title="Serahkan Buku & Mulai Durasi Pinjam">
+                        <i class="bi bi-box-arrow-right me-1"></i> Serahkan Buku
+                      </button>
+                    </form>
+                  <% } else { %>
+                    <span class="text-muted small">-</span>
+                  <% } %>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="7" class="text-center py-4 text-muted">
+              <div class="py-2">
+                <i class="bi bi-inbox text-muted fs-3 d-block mb-1"></i>
+                Belum ada reservasi buku yang masuk saat ini.
+              </div>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Transaksi Peminjaman Terbaru & Kunjungan Hari Ini -->
+<div class="row g-4">
+  <!-- Peminjaman Terbaru -->
+  <div class="col-lg-8">
+    <div class="card-table">
+      <div class="card-header-custom">
+        <div>
+          <h5 class="fw-bold text-dark mb-0">Transaksi Peminjaman Terbaru</h5>
+          <small class="text-muted">Daftar buku yang sedang dipinjam oleh murid/guru</small>
+        </div>
+        <a href="/sirkulasi/peminjaman" class="btn btn-sm btn-light rounded-pill border">Lihat Semua</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Peminjam</th>
+              <th>Buku & Kode Eksemplar</th>
+              <th>Tgl Pinjam</th>
+              <th>Jatuh Tempo</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (pinjamTerbaru && pinjamTerbaru.length > 0) { %>
+              <% pinjamTerbaru.forEach(p => { %>
+                <tr>
+                  <td>
+                    <div class="fw-semibold text-dark"><%= p.nama_anggota %></div>
+                    <small class="text-muted"><%= p.nomor_anggota %></small>
+                  </td>
+                  <td>
+                    <div class="text-truncate fw-medium" style="max-width: 200px;"><%= p.judul_buku || 'Buku Perpustakaan' %></div>
+                    <small class="badge bg-light text-dark border"><%= p.kode_eksemplar || '-' %></small>
+                  </td>
+                  <td><%= new Date(p.tanggal_pinjam).toLocaleDateString('id-ID') %></td>
+                  <td>
+                    <span class="<%= new Date(p.tanggal_jatuh_tempo) < new Date() && p.status_peminjaman === 'Dipinjam' ? 'text-danger fw-bold' : '' %>">
+                      <%= new Date(p.tanggal_jatuh_tempo).toLocaleDateString('id-ID') %>
+                    </span>
+                  </td>
+                  <td>
+                    
+                    </div>
+                  </td>
+                </tr>
+              <% }) %>
+            <% } else { %>
+              <tr>
+                <td colspan="6" class="text-center py-4 text-muted">Belum ada transaksi peminjaman.</td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kunjungan Terbaru -->
+  <div class="col-lg-4">
+    <div class="card-table">
+      <div class="card-header-custom">
+        <h5 class="fw-bold text-dark mb-0">Buku Tamu Hari Ini</h5>
+        <span class="badge bg-light text-primary border">Portal Pengunjung</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <tbody>
+            <% if (kunjunganTerbaru && kunjunganTerbaru.length > 0) { %>
+              <% kunjunganTerbaru.forEach(k => { %>
+                <tr>
+                  <td>
+                    <div class="fw-semibold text-dark"><%= k.nama_anggota %></div>
+                    <small class="text-muted"><%= k.keperluan %></small>
+                  </td>
+                  <td class="text-end">
+                    <small class="badge bg-light text-muted border">
+                      <%= new Date(k.waktu).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) %>
+                    </small>
+                  </td>
+                </tr>
+              <% }) %>
+            <% } else { %>
+              <tr>
+                <td colspan="2" class="text-center py-4 text-muted small">Belum ada kunjungan hari ini.</td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Log Keamanan & Audit Trail Akses Sistem -->
+<div class="row g-4 mt-2 mb-4">
+  <div class="col-12">
+    <div class="card-table">
+      <div class="card-header-custom d-flex justify-content-between align-items-center">
+        <div>
+          <h5 class="fw-bold text-dark mb-0">
+            <i class="bi bi-shield-check text-success me-2"></i> Log Keamanan & Audit Trail Akses Sistem
+          </h5>
+          <small class="text-muted">Pencatatan waktu, identitas pengguna, status hak akses, dan percobaan akses terlarang</small>
+        </div>
+        <span class="badge bg-dark rounded-pill px-3 py-2 font-monospace">
+          <i class="bi bi-circle-fill text-success me-1" style="font-size: 0.6rem;"></i> Live Security Monitor
+        </span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 small">
+          <thead class="table-light">
+            <tr>
+              <th>Waktu & Tanggal</th>
+              <th>Alamat IP Klien</th>
+              <th>Identitas Pengguna</th>
+              <th>Peran Akun</th>
+              <th>Aktivitas Sistem</th>
+              <th>Status Otorisasi</th>
+              <th>Keterangan Keamanan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (typeof logsKeamanan !== 'undefined' && logsKeamanan && logsKeamanan.length > 0) { %>
+              <% logsKeamanan.forEach(log => { %>
+                <tr>
+                  <td class="font-monospace text-muted">
+                    <%= (log.waktu instanceof Date) ? log.waktu.toLocaleString('id-ID') : String(log.waktu || '').replace('T', ' ').slice(0, 19) %>
+                  </td>
+                  <td><code class="text-secondary"><%= log.ip_address || '127.0.0.1' %></code></td>
+                  <td><strong><%= log.username %></strong></td>
+                  <td>
+                    <span class="badge bg-light text-dark border"><%= log.peran %></span>
+                  </td>
+                  <td><%= log.aksi %></td>
+                  <td>
+                    <% if (log.status === 'BERHASIL' || log.status === 'SUKSES') { %>
+                      <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 rounded-pill">
+                        <i class="bi bi-check-circle me-1"></i> Izin Diterima
+                      </span>
+                    <% } else { %>
+                      <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1 rounded-pill">
+                        <i class="bi bi-shield-slash me-1"></i> <%= log.status %>
+                      </span>
+                    <% } %>
+                  </td>
+                  <td class="text-muted"><%= log.keterangan %></td>
+                </tr>
+              <% }) %>
+            <% } else { %>
+              <tr>
+                <td colspan="7" class="text-center py-3 text-muted">Belum ada catatan log keamanan baru.</td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('loanChart');
+    if (ctx) {
+      const labels = <%- JSON.stringify(monthlyLabels || []) %>;
+      const data = <%- JSON.stringify(monthlyData || []) %>;
+
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels.length > 0 ? labels : ['Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt'],
+          datasets: [{
+            label: 'Total Peminjaman Buku',
+            data: data.length > 0 ? data : [12, 19, 8, 15, 22, 30],
+            borderColor: '#2563eb',
+            backgroundColor: 'rgba(37, 99, 235, 0.08)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.35,
+            pointBackgroundColor: '#2563eb',
+            pointRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { precision: 0 }
+            }
+          }
+        }
+      });
+    }
+  });
+</script>

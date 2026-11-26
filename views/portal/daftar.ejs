@@ -1,0 +1,211 @@
+<div class="container py-4">
+  
+  <!-- Breadcrumbs -->
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb small">
+      <li class="breadcrumb-item"><a href="/portal" class="text-decoration-none" style="color: #25445c;"><i class="bi bi-house-door me-1"></i>Katalog Buku</a></li>
+      <li class="breadcrumb-item active" aria-current="page" style="color: #78716c;">Pendaftaran Anggota Baru</li>
+    </ol>
+  </nav>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <!-- Step Indicator Sesuai Flowchart (Warna Kalem) -->
+      <div class="card border-0 shadow-sm rounded-4 p-3 mb-3 bg-white" style="border: 1px solid #e5e0d4 !important;">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 text-center text-md-start">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge rounded-pill text-white px-3 py-2 fs-6" style="background-color: #25445c;">1</span>
+            <div>
+              <div class="fw-bold small" style="color: #25445c;">Langkah 1</div>
+              <div class="fw-semibold text-dark small">Pendaftaran Anggota</div>
+            </div>
+          </div>
+          <i class="bi bi-chevron-right text-muted d-none d-md-block opacity-50"></i>
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge rounded-pill px-3 py-2 fs-6" style="background-color: #f4f2ec; color: #57534e; border: 1px solid #e5e0d4;">2</span>
+            <div>
+              <div class="fw-bold text-muted small">Langkah 2</div>
+              <div class="fw-semibold text-secondary small">Presensi Masuk</div>
+            </div>
+          </div>
+          <i class="bi bi-chevron-right text-muted d-none d-md-block opacity-50"></i>
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge rounded-pill px-3 py-2 fs-6" style="background-color: #f4f2ec; color: #57534e; border: 1px solid #e5e0d4;">3</span>
+            <div>
+              <div class="fw-bold text-muted small">Langkah 3</div>
+              <div class="fw-semibold text-secondary small">Cari & Pinjam Buku</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulir Pendaftaran Anggota Perpustakaan -->
+      <div class="card border-0 shadow-sm rounded-4 p-4 bg-white" style="border: 1px solid #e5e0d4 !important;">
+        <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom" style="border-color: #f1ede4 !important;">
+          <div class="rounded-3 d-flex align-items-center justify-content-center shadow-xs" style="width: 46px; height: 46px; font-size: 1.4rem; background-color: #fef3c7; color: #b45309;">
+            <i class="bi bi-person-vcard-fill"></i>
+          </div>
+          <div>
+            <h5 class="fw-bold mb-0" style="color: #182b3d;">Pendaftaran Anggota Perpustakaan</h5>
+            <small class="text-muted">Formulir Murid & Tenaga Pendidik SMA Negeri 5 Kupang</small>
+          </div>
+        </div>
+
+        <form action="/portal/daftar" method="POST" id="formDaftar">
+          
+          <!-- Baris Nomor Anggota Otomatis & Tanggal -->
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold text-secondary">Nomor Anggota (Dibuat Otomatis)</label>
+              <div class="input-group">
+                <span class="input-group-text border-end-0 text-muted" style="background-color: #f7f5f0; border-color: #ded9cd;"><i class="bi bi-upc-scan"></i></span>
+                <input type="text" name="nomor_anggota" class="form-control fw-bold font-monospace border-start-0" style="background-color: #f7f5f0; border-color: #ded9cd; color: #25445c;" value="<%= generatedNumber %>" readonly>
+              </div>
+              <small class="text-muted" style="font-size: 0.72rem;">Nomor kartu anggota resmi untuk peminjaman koleksi.</small>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold text-secondary">Tanggal Pendaftaran</label>
+              <div class="input-group">
+                <span class="input-group-text border-end-0 text-muted" style="background-color: #f7f5f0; border-color: #ded9cd;"><i class="bi bi-calendar-event"></i></span>
+                <input type="date" class="form-control border-start-0 text-secondary" style="background-color: #f7f5f0; border-color: #ded9cd;" value="<%= today %>" readonly>
+              </div>
+            </div>
+          </div>
+
+          <!-- Baris Nama Lengkap & Peran/Status -->
+          <div class="row g-3 mb-3">
+            <div class="col-md-7">
+              <label class="form-label small fw-semibold text-secondary">Nama Lengkap Murid / Guru <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text bg-white border-end-0 text-muted" style="border-color: #ded9cd;"><i class="bi bi-person"></i></span>
+                <input type="text" name="nama" class="form-control border-start-0" style="border-color: #ded9cd;" placeholder="Nama lengkap sesuai rapor / ijazah" required autofocus>
+              </div>
+            </div>
+            <div class="col-md-5">
+              <label class="form-label small fw-semibold text-secondary">Status Pemustaka <span class="text-danger">*</span></label>
+              <select name="tipe_anggota" class="form-select" id="selectTipe" style="border-color: #ded9cd;" required>
+                <option value="Siswa" selected>Murid (Peserta Didik)</option>
+                <option value="Guru">Guru / Tenaga Pendidik</option>
+                <option value="Staf / Pegawai">Staf Tata Usaha</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Baris NISN / NIP & Kelas -->
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold text-secondary" id="labelIdentitas">Nomor Induk Siswa Nasional (NISN)</label>
+              <div class="input-group">
+                <span class="input-group-text bg-white border-end-0 text-muted" style="border-color: #ded9cd;"><i class="bi bi-card-text"></i></span>
+                <input type="text" name="nisn_nip" class="form-control border-start-0" style="border-color: #ded9cd;" placeholder="10 digit nomor induk">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold text-secondary" id="labelKelas">Kelas / Tingkat</label>
+              <div class="input-group">
+                <span class="input-group-text bg-white border-end-0 text-muted" style="border-color: #ded9cd;"><i class="bi bi-mortarboard"></i></span>
+                <input type="text" name="kelas" class="form-control border-start-0" style="border-color: #ded9cd;" placeholder="Contoh: XI MIPA 2">
+              </div>
+            </div>
+          </div>
+
+          <!-- Kontak: Email & Telepon -->
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold text-secondary">Nomor Telepon (Opsional)</label>
+              <div class="input-group">
+                <span class="input-group-text bg-white border-end-0 text-muted" style="border-color: #ded9cd;"><i class="bi bi-telephone"></i></span>
+                <input type="tel" name="no_telepon" class="form-control border-start-0" style="border-color: #ded9cd;" placeholder="(Boleh dikosongkan)">
+              </div>
+              <small class="text-muted" style="font-size: 0.72rem;">Opsional / tidak wajib diisi.</small>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold text-secondary">Alamat Email</label>
+              <div class="input-group">
+                <span class="input-group-text bg-white border-end-0 text-muted" style="border-color: #ded9cd;"><i class="bi bi-envelope"></i></span>
+                <input type="email" name="email" class="form-control border-start-0" style="border-color: #ded9cd;" placeholder="nama@email.com">
+              </div>
+            </div>
+          </div>
+
+          <!-- Alamat Domisili -->
+          <div class="mb-4">
+            <label class="form-label small fw-semibold text-secondary">Alamat Domisili di Kupang</label>
+            <textarea name="alamat" class="form-control rounded-3" style="border-color: #ded9cd;" rows="2" placeholder="Nama jalan, Kelurahan, Kota Kupang..."></textarea>
+          </div>
+
+          <!-- Opsi Check-In Kunjungan Langsung (Sesuai Alur Flowchart) -->
+          <div class="card rounded-3 p-3 mb-4" style="background-color: #f8f6f0; border: 1px solid #e5e0d4;">
+            <div class="form-check form-switch mb-2">
+              <input class="form-check-input" type="checkbox" name="catat_kunjungan" value="1" id="checkKunjungan" checked>
+              <label class="form-check-label fw-bold text-dark" for="checkKunjungan">
+                <i class="bi bi-check2-circle me-1 text-success"></i> Langsung Catat Kehadiran Hari Ini (Check-in Pengunjung)
+              </label>
+            </div>
+            <p class="text-muted small mb-2 ms-4" style="font-size: 0.78rem;">
+              Sesuai alur flowchart: Setelah pendaftaran, Anda langsung tercatat di buku tamu perpustakaan hari ini tanpa perlu input ulang.
+            </p>
+            <div class="ms-4 mt-2" id="boxKeperluan">
+              <label class="form-label small fw-semibold text-dark">Pilih Keperluan Kunjungan Hari Ini:</label>
+              <select name="keperluan_kunjungan" class="form-select form-select-sm rounded-3" style="border-color: #ded9cd;">
+                <option value="Membaca buku di tempat" selected>Membaca buku di tempat</option>
+                <option value="Meminjam buku">Meminjam buku</option>
+                <option value="Mengembalikan buku">Mengembalikan buku</option>
+                <option value="Mengerjakan tugas / Diskusi kelompok">Mengerjakan tugas / Diskusi kelompok</option>
+                <option value="Literasi digital / Komputer">Literasi digital / Komputer</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Tombol Submit -->
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-lg rounded-pill fw-semibold shadow-xs py-2 text-white" style="background-color: #25445c;">
+              <i class="bi bi-person-check-fill me-2"></i> Simpan Pendaftaran & Masuk Perpustakaan
+            </button>
+          </div>
+
+          <!-- Opsi jika sudah jadi anggota -->
+          <div class="text-center mt-3 pt-3 border-top" style="border-color: #f1ede4 !important;">
+            <p class="text-muted small mb-2">Sudah terdaftar sebagai anggota sebelumnya?</p>
+            <div class="d-flex justify-content-center gap-2">
+              <a href="/portal/presensi" class="btn btn-sm rounded-pill px-3" style="background-color: #ede8dc; border-color: #ded7c7; color: #4b5563;">
+                <i class="bi bi-person-check me-1"></i> Langsung Presensi Masuk
+              </a>
+              <a href="/portal/login" class="btn btn-sm rounded-pill px-3" style="background-color: #25445c; color: #ffffff;">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Area Murid
+              </a>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const selectTipe = document.getElementById('selectTipe');
+  const labelIdentitas = document.getElementById('labelIdentitas');
+  const labelKelas = document.getElementById('labelKelas');
+  const checkKunjungan = document.getElementById('checkKunjungan');
+  const boxKeperluan = document.getElementById('boxKeperluan');
+
+  selectTipe.addEventListener('change', function() {
+    if (this.value === 'Guru') {
+      labelIdentitas.textContent = 'Nomor Induk Pegawai (NIP / NUPTK)';
+      labelKelas.textContent = 'Mata Pelajaran yang Diampu';
+    } else if (this.value === 'Staf / Pegawai') {
+      labelIdentitas.textContent = 'Nomor Identitas Pegawai';
+      labelKelas.textContent = 'Unit Kerja / Tata Usaha';
+    } else {
+      labelIdentitas.textContent = 'Nomor Induk Siswa Nasional (NISN)';
+      labelKelas.textContent = 'Kelas / Jurusan';
+    }
+  });
+
+  checkKunjungan.addEventListener('change', function() {
+    boxKeperluan.style.display = this.checked ? 'block' : 'none';
+  });
+</script>

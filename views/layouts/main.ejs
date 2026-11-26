@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title : 'SIM Perpustakaan SMA 5 Kupang' %></title>
+  <link rel="icon" type="image/png" href="/img/logo-sman5.png">
+  
+  <!-- Favicon & Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5.3 & Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- DataTables CDN -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+  
+  <!-- SweetAlert2 CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .top-menu-bar {
+      background: linear-gradient(135deg, #182b3d 0%, #203c54 60%, #274966 100%);
+      border-bottom: 2px solid #d97706;
+      box-shadow: 0 4px 15px rgba(24, 43, 61, 0.08);
+    }
+    .top-nav-link {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.6rem 0.85rem !important;
+      border-radius: 0.5rem;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .top-nav-link:hover {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+    .top-nav-link.active {
+      color: #182b3d !important;
+      background-color: #fef3c7;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100" style="background-color: #f5f3ef;">
+
+  <!-- Top Horizontal Header & Navigation Bar (Semua Fitur Sejajar di Atas) -->
+  <header class="top-menu-bar sticky-top">
+    <!-- Baris 1: Brand & User Controls -->
+    <div class="container-fluid px-lg-4 border-bottom border-white-50 border-opacity-10 py-2">
+      <div class="d-flex align-items-center justify-content-between">
+        <a class="d-flex align-items-center gap-3 text-decoration-none" href="/dashboard">
+          <img src="/img/logo-sman5.png" alt="Logo SMAN 5 Kupang" style="width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3));">
+          <div>
+            <div class="fw-bold text-white fs-6 lh-1">SMA NEGERI 5 KUPANG</div>
+            <small class="text-white-50" style="font-size: 0.75rem;">Sistem Informasi Perpustakaan Terpadu</small>
+          </div>
+        </a>
+
+        <div class="d-flex align-items-center gap-3">
+          <a href="/portal" target="_blank" class="btn btn-sm btn-outline-light rounded-pill px-3 d-none d-md-inline-flex align-items-center gap-1">
+            <i class="bi bi-globe2"></i> Portal Murid
+          </a>
+
+          <a href="/notifikasi" class="btn btn-sm btn-light rounded-circle shadow-sm position-relative" title="Notifikasi">
+            <i class="bi bi-bell"></i>
+          </a>
+
+          <!-- User Profile Dropdown -->
+          <div class="dropdown">
+            <button class="btn btn-light rounded-pill border dropdown-toggle d-flex align-items-center gap-2 px-3 py-1 shadow-sm" type="button" data-bs-toggle="dropdown">
+              <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 28px; height: 28px; font-size: 0.8rem;">
+                <i class="bi bi-person-fill"></i>
+              </div>
+              <div class="text-start d-none d-sm-block">
+                <div class="fw-semibold text-dark lh-1" style="font-size: 0.82rem;"><%= currentUser ? currentUser.nama : 'Petugas' %></div>
+                <small class="text-muted" style="font-size: 0.7rem;"><%= currentUser ? currentUser.peran : 'Pustakawan' %></small>
+              </div>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm border mt-2">
+              <li class="px-3 py-2 border-bottom">
+                <div class="fw-bold"><%= currentUser ? currentUser.nama : '' %></div>
+                <small class="text-muted">@<%= currentUser ? currentUser.username : '' %> (<%= currentUser ? currentUser.peran : '' %>)</small>
+              </li>
+              <li>
+                <button class="dropdown-item py-2" data-bs-toggle="modal" data-bs-target="#modalPassword">
+                  <i class="bi bi-key me-2 text-primary"></i> Ganti Password
+                </button>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <a class="dropdown-item py-2 text-danger" href="/auth/logout">
+                  <i class="bi bi-box-arrow-right me-2"></i> Keluar (Logout)
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <button class="navbar-toggler d-lg-none btn btn-light rounded-3 py-1 px-2" type="button" data-bs-toggle="collapse" data-bs-target="#topFeaturesMenu">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Baris 2: Fitur Sejajar Semua di Atas -->
+    <div class="container-fluid px-lg-4 py-1">
+      <div class="collapse d-lg-block" id="topFeaturesMenu">
+        <nav class="d-flex flex-wrap align-items-center gap-1 py-1">
+          <!-- 1. Dashboard -->
+          <a href="/dashboard" class="top-nav-link <%= currentPath === '/dashboard' ? 'active' : '' %>">
+            <i class="bi bi-grid-1x2-fill"></i> Dashboard
+          </a>
+
+          <!-- 2. Katalog Buku -->
+          <div class="dropdown">
+            <a href="/buku" class="top-nav-link dropdown-toggle <%= currentPath.startsWith('/buku') ? 'active' : '' %>" data-bs-toggle="dropdown">
+              <i class="bi bi-journal-bookmark-fill"></i> Katalog Buku
+            </a>
+            <ul class="dropdown-menu shadow-sm border py-2">
+              <li><a class="dropdown-item py-2" href="/buku"><i class="bi bi-journals me-2 text-primary"></i> Semua Koleksi Buku</a></li>
+              <li><a class="dropdown-item py-2" href="/buku/create"><i class="bi bi-plus-circle me-2 text-success"></i> Tambah Buku Baru</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item py-2" href="/buku/kategori"><i class="bi bi-tags me-2 text-secondary"></i> Kelola Kategori</a></li>
+            </ul>
+          </div>
+
+          <!-- 3. Presensi Kunjungan (Persis di Sebelah Katalog Buku) -->
+          <a href="/kunjungan" class="top-nav-link <%= currentPath.startsWith('/kunjungan') ? 'active' : '' %>">
+            <i class="bi bi-person-check-fill"></i> Presensi Kunjungan
+          </a>
+
+          <!-- 4. Peminjaman Mandiri -->
+          <a href="/sirkulasi/peminjaman" class="top-nav-link <%= (currentPath.startsWith('/sirkulasi/peminjaman')) ? 'active' : '' %>">
+            <i class="bi bi-arrow-up-right-circle-fill"></i> Pinjam Mandiri
+          </a>
+
+          <!-- 5. Peminjaman Paket Kelas (Jam Pelajaran) -->
+          <a href="/sirkulasi/paket-kelas" class="top-nav-link <%= currentPath.startsWith('/sirkulasi/paket-kelas') ? 'active' : '' %>">
+            <i class="bi bi-journal-bookmark-fill"></i> Pinjam Paket Kelas
+          </a>
+
+          <!-- 6. Pengembalian & Denda -->
+          <a href="/sirkulasi/pengembalian" class="top-nav-link <%= currentPath.startsWith('/sirkulasi/pengembalian') ? 'active' : '' %>">
+            <i class="bi bi-arrow-down-left-circle-fill"></i> Pengembalian & Denda
+          </a>
+
+          <!-- 6. Reservasi -->
+          <a href="/reservasi" class="top-nav-link <%= currentPath.startsWith('/reservasi') ? 'active' : '' %>">
+            <i class="bi bi-clock-history"></i> Reservasi
+          </a>
+
+          <!-- 7. Anggota -->
+          <a href="/anggota" class="top-nav-link <%= currentPath.startsWith('/anggota') ? 'active' : '' %>">
+            <i class="bi bi-person-badge-fill"></i> Anggota
+          </a>
+
+          <!-- 8. Ulasan -->
+          <a href="/ulasan" class="top-nav-link <%= currentPath.startsWith('/ulasan') ? 'active' : '' %>">
+            <i class="bi bi-star-fill"></i> Ulasan & Rating
+          </a>
+
+          <!-- 9. Laporan -->
+          <a href="/laporan" class="top-nav-link <%= currentPath.startsWith('/laporan') ? 'active' : '' %>">
+            <i class="bi bi-file-earmark-bar-graph-fill"></i> Laporan
+          </a>
+
+          <!-- 10. Petugas (Jika Admin) -->
+          <% if (currentUser && currentUser.peran === 'Admin') { %>
+            <a href="/petugas" class="top-nav-link <%= currentPath.startsWith('/petugas') ? 'active' : '' %>">
+              <i class="bi bi-shield-lock-fill"></i> Petugas
+            </a>
+          <% } %>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Body Content (Full Width Elegan) -->
+  <main class="flex-grow-1 container-fluid px-lg-4 py-4">
+    <!-- Flash Alerts -->
+    <% if (success_msg && success_msg.length > 0) { %>
+      <div class="alert alert-success alert-dismissible fade show rounded-4 border-0 shadow-sm d-flex align-items-center mb-4" role="alert">
+        <i class="bi bi-check-circle-fill fs-5 me-2 text-success"></i>
+        <div><%= success_msg %></div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    <% } %>
+
+    <% if (error_msg && error_msg.length > 0) { %>
+      <div class="alert alert-danger alert-dismissible fade show rounded-4 border-0 shadow-sm d-flex align-items-center mb-4" role="alert">
+        <i class="bi bi-exclamation-triangle-fill fs-5 me-2 text-danger"></i>
+        <div><%= error_msg %></div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    <% } %>
+
+    <%- body %>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-top py-3 px-4 text-center text-muted mt-auto" style="font-size: 0.85rem;">
+    &copy; 2026 <strong>Perpustakaan SMA Negeri 5 Kupang</strong>. Sistem Informasi Manajemen Perpustakaan Terintegrasi.
+  </footer>
+
+  <!-- Modal Ganti Password Profil -->
+  <div class="modal fade" id="modalPassword" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow rounded-4">
+        <form action="/auth/change-password" method="POST">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-bold">Ganti Password Profil</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body py-3">
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Password Lama</label>
+              <input type="password" name="oldPassword" class="form-control rounded-3" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Password Baru</label>
+              <input type="password" name="newPassword" class="form-control rounded-3" required minlength="6">
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Konfirmasi Password Baru</label>
+              <input type="password" name="confirmPassword" class="form-control rounded-3" required minlength="6">
+            </div>
+          </div>
+          <div class="modal-footer border-0 pt-0">
+            <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-primary rounded-pill px-4">Simpan Password</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

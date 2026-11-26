@@ -1,0 +1,227 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h3 class="fw-bold text-dark mb-1">Transaksi Peminjaman Baru</h3>
+    <p class="text-muted small mb-0">Pilih anggota dan eksemplar buku fisik yang akan dipinjam</p>
+  </div>
+  <a href="/sirkulasi/peminjaman" class="btn btn-outline-secondary rounded-pill px-3">
+    <i class="bi bi-arrow-left me-1"></i> Kembali
+  </a>
+</div>
+
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+      <form action="/sirkulasi/peminjaman/create" method="POST" id="formPeminjaman">
+        <div class="row g-3">
+          <!-- Pilih Anggota -->
+          <div class="col-12">
+            <label class="form-label small fw-semibold text-secondary">Pilih Anggota (Murid / Guru) <span class="text-danger">*</span></label>
+            <select name="id_anggota" class="form-select rounded-3" required>
+              <option value="">-- Pilih Anggota Terdaftar --</option>
+              <% members.forEach(m => { %>
+                <option value="<%= m.id_anggota %>" <%= (m.flag_kerusakan === 1 || m.status_keanggotaan === 'Ditangguhkan') ? 'class="text-danger fw-bold"' : '' %>>
+                  <%= m.nama %> | <%= m.nisn ? (m.nisn.startsWith('19') ? 'NIP: ' + m.nisn : 'NISN: ' + m.nisn) : m.nomor_anggota %> (<%= m.nomor_anggota %>) <%= (m.flag_kerusakan === 1 || m.status_keanggotaan === 'Ditangguhkan') ? '⚠️ [DITANGGUHKAN/RUSAK]' : '' %>
+                </option>
+              <% }) %>
+            </select>
+          </div>
+
+          <!-- Tanggal Pinjam & Jatuh Tempo -->
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold text-secondary">Tanggal Pinjam <span class="text-danger">*</span></label>
+            <input type="date" name="tanggal_pinjam" class="form-control rounded-3" value="<%= today %>" required>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold text-secondary">Tanggal Jatuh Tempo (Batas Pengembalian) <span class="text-danger">*</span></label>
+            <input type="date" name="tanggal_jatuh_tempo" class="form-control rounded-3" value="<%= dueDate %>" required>
+            <small class="text-muted" style="font-size: 0.72rem;">Standar peminjaman: 3 hari kalender (Aturan SMAN 5 Kupang).</small>
+          </div>
+
+          <!-- Pilih Eksemplar Buku -->
+          <div class="col-12 mt-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <label class="form-label small fw-semibold text-secondary mb-0">
+                Pilih Eksemplar Buku Yang Dipinjam (Maksimal 3 Buku) <span class="text-danger">*</span>
+              </label>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1" id="badgeSelectedCount">
+                  <i class="bi bi-check-circle me-1"></i> Terpilih: <strong id="selectedCountText">0</strong> / 3
+                </span>
+                <span class="text-primary small fw-semibold"><%= availableCopies.length %> Eksemplar Tersedia</span>
+              </div>
+            </div>
+
+            <!-- Kolom Pencarian / Scan Barcode Cepat -->
+            <div class="input-group mb-3 shadow-xs">
+              <span class="input-group-text bg-white border-end-0 text-muted">
+                <i class="bi bi-search"></i>
+              </span>
+              <input type="text" id="searchBukuInput" class="form-control border-start-0" placeholder="Ketik judul buku, pengarang, rak, atau scan barcode eksemplar..." autocomplete="off">
+              <button class="btn btn-outline-secondary" type="button" id="clearSearchBtn" style="display: none;">
+                <i class="bi bi-x-circle"></i>
+              </button>
+            </div>
+            
+            <!-- List Buku -->
+            <div class="border rounded-4 p-3 bg-light" style="max-height: 380px; overflow-y: auto;" id="containerEksemplar">
+              <% if (availableCopies && availableCopies.length > 0) { %>
+                <% availableCopies.forEach(copy => { %>
+                  <div class="eksemplar-item form-check py-2 px-3 mb-2 bg-white rounded-3 border border-light-subtle d-flex align-items-center justify-content-between"
+                       data-search="<%= (copy.judul || '').toLowerCase() %> <%= (copy.pengarang || '').toLowerCase() %> <%= (copy.kode_eksemplar || '').toLowerCase() %> <%= (copy.lokasi_rak || '').toLowerCase() %>">
+                    <div class="d-flex align-items-center gap-2 flex-grow-1">
+                      <input class="form-check-input check-eksemplar me-2" type="checkbox" name="id_eksemplar" value="<%= copy.id_eksemplar %>" id="copy-<%= copy.id_eksemplar %>">
+                      <% if (copy.cover) { %>
+                        <img src="<%= copy.cover %>" alt="Cover" class="rounded shadow-xs flex-shrink-0" style="width: 32px; height: 44px; object-fit: cover;">
+                      <% } else { %>
+                        <div class="rounded bg-light border text-muted d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 44px; font-size: 0.8rem;">
+                          <i class="bi bi-book"></i>
+                        </div>
+                      <% } %>
+                      <div class="flex-grow-1 pe-2">
+                        <label class="form-check-label text-dark fw-bold mb-0 d-block" for="copy-<%= copy.id_eksemplar %>" style="font-size: 0.9rem; cursor: pointer;">
+                          <%= copy.judul || 'Buku Pelajaran' %>
+                        </label>
+                        <div class="text-muted" style="font-size: 0.76rem;">
+                          <span><i class="bi bi-person me-1"></i><%= copy.pengarang || '-' %></span>
+                          <% if (copy.lokasi_rak) { %>
+                            <span class="ms-2 badge bg-light text-secondary border" style="font-size: 0.68rem;"><%= copy.lokasi_rak %></span>
+                          <% } %>
+                          <span class="ms-1 badge bg-success-subtle text-success border border-success-subtle" style="font-size: 0.68rem;">Kondisi: <%= copy.kondisi || 'Baik' %></span>
+                        </div>
+                      </div>
+                    </div>
+                    <span class="badge bg-primary-subtle text-primary font-monospace px-2 py-1 fs-7 flex-shrink-0">
+                      <i class="bi bi-upc me-1"></i><%= copy.kode_eksemplar %>
+                    </span>
+                  </div>
+                <% }) %>
+                <div id="noMatchMessage" class="text-center py-4 text-muted small" style="display: none;">
+                  <i class="bi bi-search me-1"></i> Tidak ada eksemplar buku yang cocok dengan kata kunci pencarian.
+                </div>
+              <% } else { %>
+                <div class="text-center py-4 text-muted small">
+                  Semua eksemplar buku sedang dipinjam atau tidak ada buku dengan status "Tersedia".
+                </div>
+              <% } %>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-top d-flex justify-content-end gap-2">
+          <a href="/sirkulasi/peminjaman" class="btn btn-light rounded-pill px-4">Batal</a>
+          <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm" id="btnSubmitPinjam">
+            <i class="bi bi-check2-circle me-1"></i> Proses Peminjaman
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm rounded-4 p-4 bg-light">
+      <h6 class="fw-bold text-dark mb-3"><i class="bi bi-info-circle text-primary me-2"></i> Peraturan Perpustakaan</h6>
+      <ul class="small text-muted ps-3 mb-0 lh-lg">
+        <li>Maksimal peminjaman per anggota adalah <strong>3 buku</strong> sekaligus.</li>
+        <li>Batas waktu peminjaman mandiri bawa pulang adalah <strong>3 hari</strong>.</li>
+        <li>Keterlambatan pengembalian dikenakan denda <strong>Rp 1.000 / hari</strong> per buku.</li>
+        <li>Jika buku mengalami kerusakan fisik atau hilang saat dikembalikan, akan dikenakan biaya penggantian sesuai tingkat kerusakan.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const searchInput = document.getElementById('searchBukuInput');
+  const clearBtn = document.getElementById('clearSearchBtn');
+  const items = document.querySelectorAll('.eksemplar-item');
+  const noMatch = document.getElementById('noMatchMessage');
+  const checkboxes = document.querySelectorAll('.check-eksemplar');
+  const countText = document.getElementById('selectedCountText');
+  const form = document.getElementById('formPeminjaman');
+
+  // 1. Live Filter / Pencarian
+  if (searchInput) {
+    searchInput.addEventListener('input', function() {
+      const q = this.value.trim().toLowerCase();
+      let matchCount = 0;
+
+      if (q.length > 0) {
+        clearBtn.style.display = 'inline-block';
+      } else {
+        clearBtn.style.display = 'none';
+      }
+
+      items.forEach(function(item) {
+        const text = item.getAttribute('data-search') || '';
+        if (text.includes(q)) {
+          item.style.setProperty('display', 'flex', 'important');
+          matchCount++;
+        } else {
+          item.style.setProperty('display', 'none', 'important');
+        }
+      });
+
+      if (noMatch) {
+        noMatch.style.display = matchCount === 0 ? 'block' : 'none';
+      }
+    });
+
+    clearBtn.addEventListener('click', function() {
+      searchInput.value = '';
+      clearBtn.style.display = 'none';
+      items.forEach(function(item) {
+        item.style.setProperty('display', 'flex', 'important');
+      });
+      if (noMatch) noMatch.style.display = 'none';
+      searchInput.focus();
+    });
+  }
+
+  // 2. Batas Maksimal 3 Buku & Counter
+  function updateCount() {
+    let checkedCount = 0;
+    checkboxes.forEach(function(cb) {
+      if (cb.checked) checkedCount++;
+    });
+
+    countText.textContent = checkedCount;
+
+    // Batasi jika melebihi 3
+    checkboxes.forEach(function(cb) {
+      if (!cb.checked && checkedCount >= 3) {
+        cb.disabled = true;
+        cb.closest('.eksemplar-item').style.opacity = '0.5';
+      } else {
+        cb.disabled = false;
+        cb.closest('.eksemplar-item').style.opacity = '1';
+      }
+    });
+  }
+
+  checkboxes.forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      let count = 0;
+      checkboxes.forEach(function(c) { if (c.checked) count++; });
+      if (count > 3) {
+        this.checked = false;
+        alert('Maksimal peminjaman mandiri adalah 3 buku sekaligus.');
+      }
+      updateCount();
+    });
+  });
+
+  // Validasi form submit
+  form.addEventListener('submit', function(e) {
+    let count = 0;
+    checkboxes.forEach(function(c) { if (c.checked) count++; });
+    if (count === 0) {
+      e.preventDefault();
+      alert('Pilih minimal 1 eksemplar buku yang akan dipinjam.');
+    }
+  });
+
+  updateCount();
+});
+</script>

@@ -1,0 +1,171 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h3 class="fw-bold text-dark mb-1">Proses Pengembalian Buku</h3>
+    <p class="text-muted small mb-0">Periksa kondisi fisik eksemplar, hitung denda keterlambatan, dan selesaikan sirkulasi</p>
+  </div>
+  <a href="/sirkulasi/peminjaman/detail/<%= item.id_peminjaman %>" class="btn btn-outline-secondary rounded-pill px-3">
+    <i class="bi bi-arrow-left me-1"></i> Kembali ke Transaksi
+  </a>
+</div>
+
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+      <!-- Info Ringkas -->
+      <div class="bg-light p-3 rounded-4 mb-4 d-flex justify-content-between align-items-center">
+        <div>
+          <span class="badge bg-primary text-white font-monospace mb-1"><%= item.kode_eksemplar %></span>
+          <h5 class="fw-bold text-dark mb-0"><%= item.judul_buku %></h5>
+          <small class="text-muted">Peminjam: <strong><%= item.nama_anggota %></strong> (<%= item.nomor_anggota %>)</small>
+        </div>
+        <div class="text-end small">
+          <div>Tgl Pinjam: <strong><%= new Date(item.tanggal_pinjam).toLocaleDateString('id-ID') %></strong></div>
+          <div>Jatuh Tempo: <strong class="text-danger"><%= new Date(item.tanggal_jatuh_tempo).toLocaleDateString('id-ID') %></strong></div>
+        </div>
+      </div>
+
+      <form action="/sirkulasi/pengembalian/proses/<%= item.id_detail %>" method="POST" id="formPengembalian">
+        <div class="row g-3">
+          <!-- Tanggal Kembali -->
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold text-secondary">Tanggal Pengembalian <span class="text-danger">*</span></label>
+            <input type="date" name="tanggal_kembali" id="tglKembali" class="form-control rounded-3" value="<%= today %>" required>
+          </div>
+
+          <!-- Keterlambatan & Sanksi Edukatif Non-Moneter SMA 5 Kupang -->
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold text-secondary">Hari Terlambat</label>
+            <input type="number" name="hari_terlambat" id="hariTerlambat" class="form-control rounded-3 bg-light fw-bold <%= lateDays > 0 ? 'text-danger' : 'text-dark' %>" value="<%= lateDays %>" readonly>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold text-secondary">Sanksi Edukatif Pemustaka</label>
+            <div class="form-control rounded-3 bg-light <%= lateDays > 0 ? 'text-danger' : 'text-success' %> fw-bold small">
+              <% if (lateDays > 0) { %>
+                <i class="bi bi-dash-circle me-1"></i> -<%= lateDays * 5 %> Poin Kepatuhan
+              <% } else { %>
+                <i class="bi bi-plus-circle me-1"></i> +2 Poin (Tepat Waktu)
+              <% } %>
+            </div>
+            <small class="text-muted d-block mt-1" style="font-size: 0.72rem;">*Sesuai kebijakan SMAN 5: Bebas Denda Uang</small>
+          </div>
+
+          <!-- Kondisi Fisik Saat Kembali -->
+          <div class="col-12">
+            <label class="form-label small fw-semibold text-secondary">Kondisi Fisik Saat Dikembalikan <span class="text-danger">*</span></label>
+            <select name="kondisi_saat_kembali" id="kondisiKembali" class="form-select rounded-3" required>
+              <option value="Baik" selected>Baik (Tidak ada cacat/rusak)</option>
+              <option value="Rusak Ringan">Rusak Ringan (Halaman terlipat/lecek/coretan)</option>
+              <option value="Rusak Sedang">Rusak Sedang (Halaman robek/lepas)</option>
+              <option value="Rusak Berat">Rusak Berat (Basah/rusak parah)</option>
+              <option value="Hilang">Buku Hilang</option>
+            </select>
+          </div>
+
+          <!-- Section Kerusakan Tambahan -->
+          <div class="col-12 mt-4">
+            <div class="form-check form-switch mb-3">
+              <input class="form-check-input" type="checkbox" role="switch" name="ada_kerusakan" id="toggleKerusakan">
+              <label class="form-check-label fw-bold text-dark" for="toggleKerusakan">
+                Catat Kerusakan Fisik / Penggantian Buku (Denda Kerusakan)
+              </label>
+            </div>
+
+            <div id="kerusakanFields" class="border border-warning-subtle bg-warning-subtle bg-opacity-25 rounded-4 p-3 d-none">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold text-secondary">Tingkat Kerusakan</label>
+                  <select name="tingkat_kerusakan" class="form-select rounded-3">
+                    <option value="Ringan">Ringan</option>
+                    <option value="Sedang">Sedang</option>
+                    <option value="Berat">Berat</option>
+                    <option value="Hilang">Hilang</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold text-secondary">Biaya Ganti Rugi / Denda Rusak (Rp)</label>
+                  <input type="number" name="biaya_ganti" id="biayaGanti" class="form-control rounded-3" value="0" min="0">
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label small fw-semibold text-secondary">Keterangan / Deskripsi Kerusakan</label>
+                  <textarea name="deskripsi_kerusakan" class="form-control rounded-3" rows="2" placeholder="Contoh: Cover belakang robek atau 3 halaman bab 4 hilang..."></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Status Pembayaran Denda -->
+          <div class="col-md-6 mt-4">
+            <label class="form-label small fw-semibold text-secondary">Status Pembayaran Denda</label>
+            <select name="status_denda" class="form-select rounded-3">
+              <option value="Lunas" selected>Lunas (Sudah Dibayarkan)</option>
+              <option value="Belum Lunas">Belum Lunas (Tunggakan)</option>
+              <option value="Bebas Denda">Bebas Denda (Dispensasi Petugas)</option>
+            </select>
+          </div>
+
+          <div class="col-md-6 mt-4">
+            <div class="card bg-light border p-3 rounded-4">
+              <div class="text-muted small">Total Keseluruhan Denda:</div>
+              <h4 class="fw-bold text-danger mb-0" id="displayTotalDenda">
+                Rp <%= Number(lateFine).toLocaleString('id-ID') %>
+              </h4>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-top d-flex justify-content-end gap-2">
+          <a href="/sirkulasi/peminjaman/detail/<%= item.id_peminjaman %>" class="btn btn-light rounded-pill px-4">Batal</a>
+          <button type="submit" class="btn btn-success rounded-pill px-4 shadow-sm">
+            <i class="bi bi-check2-circle me-1"></i> Konfirmasi Pengembalian
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const toggle = document.getElementById('toggleKerusakan');
+    const box = document.getElementById('kerusakanFields');
+    const kondisi = document.getElementById('kondisiKembali');
+    const biayaGanti = document.getElementById('biayaGanti');
+    const dendaTerlambat = document.getElementById('dendaKeterlambatan');
+    const displayTotal = document.getElementById('displayTotalDenda');
+
+    function updateTotal() {
+      const late = parseFloat(dendaTerlambat.value) || 0;
+      const damage = toggle.checked ? (parseFloat(biayaGanti.value) || 0) : 0;
+      const total = late + damage;
+      displayTotal.textContent = 'Rp ' + total.toLocaleString('id-ID');
+    }
+
+    if (toggle && box) {
+      toggle.addEventListener('change', function() {
+        if (this.checked) {
+          box.classList.remove('d-none');
+        } else {
+          box.classList.add('d-none');
+        }
+        updateTotal();
+      });
+    }
+
+    if (kondisi) {
+      kondisi.addEventListener('change', function() {
+        if (this.value !== 'Baik') {
+          toggle.checked = true;
+          box.classList.remove('d-none');
+        }
+        updateTotal();
+      });
+    }
+
+    if (biayaGanti) {
+      biayaGanti.addEventListener('input', updateTotal);
+    }
+  });
+</script>

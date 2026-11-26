@@ -1,0 +1,134 @@
+<div class="container py-4">
+  
+  <!-- Breadcrumbs -->
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb small">
+      <li class="breadcrumb-item"><a href="/portal" class="text-decoration-none" style="color: #25445c;"><i class="bi bi-house-door me-1"></i>Katalog Buku</a></li>
+      <li class="breadcrumb-item active" aria-current="page" style="color: #78716c;">Buku Tamu & Presensi Kunjungan</li>
+    </ol>
+  </nav>
+
+  <div class="row g-4 justify-content-center">
+    
+    <!-- Formulir Check-In Kunjungan -->
+    <div class="col-lg-5">
+      <div class="card border-0 shadow-sm rounded-4 p-4 bg-white" style="border: 1px solid #e5e0d4 !important;">
+        
+        <div class="d-flex align-items-center gap-3 mb-3 pb-2 border-bottom" style="border-color: #f1ede4 !important;">
+          <div class="rounded-3 text-white d-flex align-items-center justify-content-center shadow-xs" style="width: 46px; height: 46px; font-size: 1.4rem; background-color: #25445c;">
+            <i class="bi bi-person-check-fill text-warning"></i>
+          </div>
+          <div>
+            <h5 class="fw-bold mb-0" style="color: #182b3d;">Presensi Kunjungan Mandiri</h5>
+            <small class="text-muted">Buku Tamu Perpustakaan SMA Negeri 5</small>
+          </div>
+        </div>
+
+        <!-- Callout Sesuai Flowchart: Belum Anggota -> Daftar Anggota Baru -->
+        <div class="alert border-0 rounded-3 small mb-3 p-3 d-flex align-items-center justify-content-between flex-wrap gap-2" style="background-color: #fef3c7; color: #92400e;">
+          <div>
+            <div class="fw-bold"><i class="bi bi-info-circle-fill me-1 text-warning"></i> Belum terdaftar sebagai anggota?</div>
+            <small style="color: #b45309;">Sesuai alur perpustakaan, daftar dulu untuk meminjam buku.</small>
+          </div>
+          <a href="/portal/daftar" class="btn btn-sm rounded-pill fw-semibold px-3 text-white" style="background-color: #d97706;">
+            <i class="bi bi-person-plus-fill me-1"></i> Daftar Baru
+          </a>
+        </div>
+
+        <form action="/portal/presensi" method="POST">
+          <div class="mb-3">
+            <label class="form-label small fw-semibold text-secondary">Pilih Nama Anda <span class="text-danger">*</span></label>
+            <select name="id_anggota" class="form-select rounded-3 py-2 small" style="background-color: #fcfbfa; border-color: #ded9cd;" required autofocus>
+              <option value="">-- Cari Nama Murid / Guru Terdaftar --</option>
+              <% if (typeof members !== 'undefined' && members && members.length > 0) { %>
+                <% members.forEach(m => { %>
+                  <option value="<%= m.id_anggota %>"><%= m.nama %> (<%= m.nomor_anggota %>)</option>
+                <% }) %>
+              <% } else { %>
+                <option value="1">Alexander Reynaldi Sugo Talan (ANG-5-14663)</option>
+                <option value="496">Putri Cantika Nahak (ANG-5-14366)</option>
+                <option value="1230">Billy Williams Bani (ANG-5-14043)</option>
+              <% } %>
+            </select>
+            <div class="mt-1 d-flex justify-content-between align-items-center">
+              <small class="text-muted" style="font-size: 0.72rem;">Nama Anda belum tercantum?</small>
+              <a href="/portal/daftar" class="small fw-semibold text-decoration-none" style="font-size: 0.75rem; color: #25445c;">
+                + Daftar Anggota Baru Sekarang
+              </a>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label small fw-semibold text-secondary">Maksud & Keperluan Kunjungan <span class="text-danger">*</span></label>
+            <select name="keperluan" class="form-select rounded-3 py-2 small" style="background-color: #fcfbfa; border-color: #ded9cd;" required>
+              <option value="Membaca buku di tempat" selected>Membaca buku di tempat</option>
+              <option value="Meminjam buku">Meminjam buku</option>
+              <option value="Mengembalikan buku">Mengembalikan buku</option>
+              <option value="Mengerjakan tugas / Diskusi kelompok">Mengerjakan tugas / Diskusi kelompok</option>
+              <option value="Literasi digital / Komputer">Literasi digital / Komputer</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn w-100 py-2 rounded-pill fw-semibold shadow-xs text-white" style="background-color: #25445c;">
+            <i class="bi bi-check2-circle me-1"></i> Simpan Presensi Masuk (Check-In)
+          </button>
+        </form>
+
+      </div>
+    </div>
+
+    <!-- Live Pengunjung Hari Ini -->
+    <div class="col-lg-7">
+      <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100" style="border: 1px solid #e5e0d4 !important;">
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom" style="border-color: #f1ede4 !important;">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-people-fill fs-5" style="color: #25445c;"></i>
+            <div>
+              <h5 class="fw-bold mb-0" style="color: #182b3d;">Daftar Pengunjung Hari Ini</h5>
+              <small class="text-muted">Buku Tamu Digital &bull; <%= new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) %></small>
+            </div>
+          </div>
+          <span class="badge rounded-pill px-3 py-2 text-dark" style="background-color: #ede8dc; border: 1px solid #ddd7c9;"><%= recentVisits.length %> Pengunjung</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle small mb-0">
+            <thead class="table-light" style="background-color: #f7f5f0;">
+              <tr>
+                <th style="width: 15%;">Waktu</th>
+                <th style="width: 50%;">Nama & Nomor Anggota</th>
+                <th style="width: 35%;">Keperluan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (recentVisits && recentVisits.length > 0) { %>
+                <% recentVisits.forEach(v => { %>
+                  <tr>
+                    <td>
+                      <span class="badge font-monospace" style="background-color: #f4f2ec; color: #57534e; border: 1px solid #e5e0d4;">
+                        <%= new Date(v.waktu).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) %>
+                      </span>
+                    </td>
+                    <td>
+                      <div class="fw-bold" style="color: #182b3d;"><%= v.nama_anggota %></div>
+                      <small class="text-muted font-monospace"><%= v.nomor_anggota %></small>
+                    </td>
+                    <td>
+                      <span class="badge" style="background-color: #f0fdf4; color: #166534; border: 1px solid #bbf7d0;"><%= v.keperluan %></span>
+                    </td>
+                  </tr>
+                <% }) %>
+              <% } else { %>
+                <tr>
+                  <td colspan="3" class="text-center py-4 text-muted">Belum ada kunjungan yang tercatat hari ini.</td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

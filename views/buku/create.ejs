@@ -1,0 +1,109 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h3 class="fw-bold text-dark mb-1">Tambah Buku Baru</h3>
+    <p class="text-muted small mb-0">Lengkapi data bibliografi buku dan jumlah eksemplar fisik awal</p>
+  </div>
+  <a href="/buku" class="btn btn-outline-secondary rounded-pill px-3">
+    <i class="bi bi-arrow-left me-1"></i> Kembali
+  </a>
+</div>
+
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+      <form action="/buku/create" method="POST" enctype="multipart/form-data">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label small fw-semibold text-secondary">Judul Buku <span class="text-danger">*</span></label>
+            <input type="text" name="judul" class="form-control rounded-3" placeholder="Contoh: Matematika Tingkat Lanjut SMA Kelas XI" required>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold text-secondary">Pengarang / Penulis <span class="text-danger">*</span></label>
+            <input type="text" name="pengarang" class="form-control rounded-3" placeholder="Contoh: Kemendikbudristek RI" required>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold text-secondary">Nomor ISBN</label>
+            <input type="text" name="isbn" class="form-control rounded-3" placeholder="Contoh: 978-602-244-320-1">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold text-secondary">Kategori Buku <span class="text-danger">*</span></label>
+            <select name="id_kategori" class="form-select rounded-3" required>
+              <option value="">-- Pilih Kategori --</option>
+              <% kategoris.forEach(k => { %>
+                <option value="<%= k.id_kategori %>"><%= k.nama_kategori %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold text-secondary">Lokasi Rak / Tingkat Kelas <span class="text-danger">*</span></label>
+            <select name="lokasi_rak" class="form-select rounded-3" required>
+              <% (raks || ['Rak Buku Kelas X', 'Rak Buku Kelas XI', 'Rak Buku Kelas XII', 'Rak Fiksi']).forEach(r => { %>
+                <option value="<%= r %>"><%= r %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold text-secondary">Tahun Terbit</label>
+            <input type="number" name="tahun_terbit" class="form-control rounded-3" placeholder="Contoh: 2024" min="1900" max="2099" value="2024">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold text-secondary">Jumlah Eksemplar Fisik Awal <span class="text-danger">*</span></label>
+            <input type="number" name="jumlah_buku" class="form-control rounded-3" placeholder="Contoh: 3" min="1" max="100" value="3" required>
+            <small class="text-muted" style="font-size: 0.75rem;">Sistem akan membuat kode eksemplar unik otomatis.</small>
+          </div>
+
+          
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold text-secondary">Jenis Koleksi Perpustakaan</label>
+            <select name="jenis_koleksi" class="form-select rounded-3">
+              <option value="Buku Cetak Fisik" selected>Buku Cetak Fisik</option>
+              <option value="Buku Digital (E-Book)">Buku Digital (E-Book)</option>
+              <option value="Koleksi Hybrid (Fisik + E-Book)">Koleksi Hybrid (Fisik + E-Book)</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold text-secondary">Tautan / Link Berkas E-Book (Digital)</label>
+            <input type="text" name="link_ebook" class="form-control rounded-3" placeholder="https://... atau /uploads/ebooks/buku.pdf">
+            <small class="text-muted" style="font-size: 0.72rem;">Isi URL atau file jika buku memiliki versi digital.</small>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label small fw-semibold text-secondary">Cover Buku (Gambar JPG/PNG)</label>
+            <input type="file" name="cover" class="form-control rounded-3" accept="image/*">
+          </div>
+
+          <div class="col-12">
+            <label class="form-label small fw-semibold text-secondary">Deskripsi / Sinopsis Buku</label>
+            <textarea name="deskripsi" class="form-control rounded-3" rows="4" placeholder="Tulis ringkasan isi buku atau catatan rak penyimpanan..."></textarea>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-top d-flex justify-content-end gap-2">
+          <a href="/buku" class="btn btn-light rounded-pill px-4">Batal</a>
+          <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm">
+            <i class="bi bi-save me-1"></i> Simpan Buku & Eksemplar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm rounded-4 p-4 bg-primary text-white">
+      <h5 class="fw-bold mb-3"><i class="bi bi-lightbulb me-2"></i> Petunjuk Input</h5>
+      <p class="small text-white-50 lh-base">
+        Saat menambahkan buku, sistem akan secara otomatis membuat <strong>kode eksemplar fisik</strong> (misal: <code>BK-001-A</code>, <code>BK-001-B</code>, dst.) sesuai dengan jumlah yang diinput.
+      </p>
+      <div class="small text-white-50">
+        Kode eksemplar ini akan digunakan pada barcode saat proses peminjaman dan pengembalian oleh pustakawan.
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+{
+  "name": "sistem-perpustakaan-sma5-kupang",
+  "version": "1.0.0",
+  "description": "Sistem Informasi Manajemen Perpustakaan SMA Negeri 5 Kupang",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node database/seed.js"
+  },
+  "keywords": [
+    "perpustakaan",
+    "library-system",
+    "sma5-kupang",
+    "nodejs",
+    "mysql"
+  ],
+  "author": "SMA Negeri 5 Kupang",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-flash": "^0.1.1",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-ejs-layouts": "^2.5.1",
+    "express-session": "^1.18.1",
+    "method-override": "^3.0.0",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.12.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

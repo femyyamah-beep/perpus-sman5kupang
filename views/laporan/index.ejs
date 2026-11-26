@@ -1,0 +1,118 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h3 class="fw-bold text-dark mb-1">Rekapitulasi & Laporan Perpustakaan</h3>
+    <p class="text-muted small mb-0">Cetak laporan resmi sirkulasi, pengembalian, kerusakan buku, kunjungan, dan inventaris</p>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <!-- Form Cetak Laporan -->
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+      <h5 class="fw-bold text-dark mb-3"><i class="bi bi-printer text-primary me-2"></i> Cetak Laporan Baru</h5>
+      <form action="/laporan/cetak" method="GET" target="_blank">
+        <div class="mb-3">
+          <label class="form-label small fw-semibold text-secondary">Jenis Laporan <span class="text-danger">*</span></label>
+          <select name="jenis" id="selectJenisLaporan" class="form-select rounded-3" required onchange="handleJenisChange(this.value)">
+            <option value="peminjaman" selected>Laporan Transaksi Peminjaman Mandiri Buku</option>
+            <option value="paket_kelas">Laporan Peminjaman Pelajaran (Paket Kelas)</option>
+            <option value="pengembalian">Laporan Pengembalian Buku & Denda</option>
+            <option value="kerusakan">Laporan Kerusakan & Penggantian Buku</option>
+            <option value="kunjungan">Laporan Presensi Kunjungan Anggota</option>
+            <option value="buku">Laporan Inventaris Seluruh Koleksi Buku</option>
+          </select>
+        </div>
+
+        <div class="mb-3" id="filterKelasContainer" style="display: none;">
+          <label class="form-label small fw-semibold text-secondary">Filter Rombel Kelas (Opsional)</label>
+          <select name="kelas" class="form-select rounded-3">
+            <option value="Semua" selected>Semua Kelas (Rekapitulasi Seluruh Rombel)</option>
+            <% if (typeof daftarKelas !== 'undefined' && daftarKelas) { %>
+              <% daftarKelas.forEach(k => { %>
+                <option value="<%= k %>">Kelas <%= k %></option>
+              <% }) %>
+            <% } %>
+          </select>
+          <small class="text-muted" style="font-size: 0.72rem;">Pilih rombel kelas tertentu atau biarkan "Semua Kelas" untuk rekapitulasi menyeluruh.</small>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold text-secondary">Periode Awal</label>
+            <input type="date" name="tgl_mulai" class="form-control rounded-3" value="<%= startDate %>" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold text-secondary">Periode Akhir</label>
+            <input type="date" name="tgl_selesai" class="form-control rounded-3" value="<%= endDate %>" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm w-100 py-2">
+          <i class="bi bi-file-earmark-pdf me-2"></i> Buat & Buka Laporan Cetak
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-light">
+      <h6 class="fw-bold text-dark mb-2"><i class="bi bi-shield-check text-success me-2"></i> Format Standar Cetak Resmi</h6>
+      <p class="small text-muted mb-3">
+        Laporan yang dihasilkan telah disesuaikan dengan format administrasi sekolah <strong>SMA Negeri 5 Kupang</strong>, lengkap dengan:
+      </p>
+      <ul class="small text-muted ps-3 mb-0 lh-lg">
+        <li>Kop Surat Resmi Pemerintah Provinsi NTT & Dinas Pendidikan.</li>
+        <li>Periode laporan yang dapat disaring per hari, bulan, atau semester.</li>
+        <li>Lengkap mencakup Rekap Peminjaman Pelajaran (Paket Kelas) & Peminjaman Mandiri.</li>
+        <li>Kolom tanda tangan resmi Kepala Perpustakaan dan Petugas Pelaksana.</li>
+        <li>Dapat langsung dicetak ke kertas (Print) atau disimpan sebagai PDF.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Log Riwayat Laporan Yang Pernah Dibuat -->
+<div class="card-table">
+  <div class="card-header-custom">
+    <h5 class="fw-bold text-dark mb-0">Riwayat Pembuatan Laporan Terakhir</h5>
+    <span class="badge bg-light text-muted border">Tersimpan di Sistem</span>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Jenis Laporan</th>
+          <th>Periode</th>
+          <th>Dibuat Oleh</th>
+          <th>Waktu Generate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (pastReports && pastReports.length > 0) { %>
+          <% pastReports.forEach(l => { %>
+            <tr>
+              <td>
+                <div class="fw-bold text-dark"><%= l.jenis_laporan %></div>
+              </td>
+              <td>
+                <small class="badge bg-light text-primary border">
+                  <%= new Date(l.periode_awal).toLocaleDateString('id-ID') %> s/d <%= new Date(l.periode_akhir).toLocaleDateString('id-ID') %>
+                </small>
+              </td>
+              <td>
+                <small class="text-muted"><%= l.nama_petugas || 'Petugas' %></small>
+              </td>
+              <td>
+                <small class="text-muted"><%= new Date(l.tanggal_dibuat).toLocaleString('id-ID') %></small>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="4" class="text-center py-4 text-muted small">Belum ada riwayat pembuatan laporan.</td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>

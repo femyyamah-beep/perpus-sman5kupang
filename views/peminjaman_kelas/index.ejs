@@ -1,0 +1,426 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+  <div>
+    <div class="d-flex align-items-center gap-2 mb-1">
+      <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-3 py-1 rounded-pill small fw-semibold">
+        <i class="bi bi-building me-1"></i> Sirkulasi Jam Pelajaran
+      </span>
+      <span class="text-muted small">• SMAN 5 Kupang</span>
+    </div>
+    <h3 class="fw-bold text-dark mb-1">Buku Catatan Peminjaman Pelajaran (Paket Kelas)</h3>
+    <p class="text-muted small mb-0">Digitalisasi buku sirkulasi manual pengambilan buku paket untuk jam mengajar di kelas</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="/sirkulasi/paket-kelas/cetak<%= selectedTanggal ? '?tanggal=' + selectedTanggal : '' %>" target="_blank" class="btn btn-outline-secondary rounded-pill px-3 shadow-sm">
+      <i class="bi bi-printer me-1"></i> Cetak Rekap Lembar Kelas
+    </a>
+    <button class="btn btn-primary rounded-pill px-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalTambahPinjamKelas">
+      <i class="bi bi-plus-circle me-1"></i> Catat Peminjaman Kelas
+    </button>
+  </div>
+</div>
+
+<!-- KPI Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-xl-3 col-sm-6">
+    <div class="card-stat">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <span class="text-muted small fw-semibold text-uppercase">Buku Sedang di Kelas</span>
+          <h3 class="fw-bold text-dark my-1"><%= stats.bukuDiKelas %> <small class="fs-6 text-muted fw-normal">Buku</small></h3>
+          <small class="text-primary fw-medium"><i class="bi bi-book-half me-1"></i> Sedang Dipakai Belajar</small>
+        </div>
+        <div class="stat-icon icon-blue">
+          <i class="bi bi-journal-text"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-3 col-sm-6">
+    <div class="card-stat">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <span class="text-muted small fw-semibold text-uppercase">Kelas Sedang Meminjam</span>
+          <h3 class="fw-bold text-dark my-1"><%= stats.kelasAktif %> <small class="fs-6 text-muted fw-normal">Kelas</small></h3>
+          <small class="text-warning fw-medium"><i class="bi bi-clock-history me-1"></i> Belum Dikembalikan</small>
+        </div>
+        <div class="stat-icon icon-amber">
+          <i class="bi bi-building"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-3 col-sm-6">
+    <div class="card-stat">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <span class="text-muted small fw-semibold text-uppercase">Selesai Hari Ini</span>
+          <h3 class="fw-bold text-dark my-1"><%= stats.selesaiHariIni %></h3>
+          <small class="text-success fw-medium"><i class="bi bi-check-circle me-1"></i> Kembali Lengkap</small>
+        </div>
+        <div class="stat-icon icon-green">
+          <i class="bi bi-check2-all"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-3 col-sm-6">
+    <div class="card-stat">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <span class="text-muted small fw-semibold text-uppercase">Total Riwayat Catatan</span>
+          <h3 class="fw-bold text-dark my-1"><%= stats.totalTransaksi %></h3>
+          <small class="text-muted">Semua sesi kelas</small>
+        </div>
+        <div class="stat-icon icon-purple">
+          <i class="bi bi-archive"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Filter Card -->
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+  <div class="card-body p-3">
+    <form action="/sirkulasi/paket-kelas" method="GET" class="row g-2 align-items-center">
+      <div class="col-lg-3 col-md-6">
+        <label class="small text-muted mb-1">Tanggal Transaksi:</label>
+        <input type="date" name="tanggal" class="form-control bg-light" value="<%= selectedTanggal %>">
+      </div>
+      <div class="col-lg-2 col-md-6">
+        <label class="small text-muted mb-1">Pilih Kelas:</label>
+        <select name="kelas" class="form-select bg-light">
+          <option value="">Semua Kelas</option>
+          <% daftarKelas.forEach(k => { %>
+            <option value="<%= k %>" <%= selectedKelas === k ? 'selected' : '' %>><%= k %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <label class="small text-muted mb-1">Status Pengembalian:</label>
+        <select name="status" class="form-select bg-light">
+          <option value="">Semua Status</option>
+          <option value="Sedang Dipinjam di Kelas" <%= selectedStatus === 'Sedang Dipinjam di Kelas' ? 'selected' : '' %>>Sedang Dipinjam di Kelas</option>
+          <option value="Sudah Dikembalikan" <%= selectedStatus === 'Sudah Dikembalikan' ? 'selected' : '' %>>Sudah Dikembalikan Lengkap</option>
+        </select>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <label class="small text-muted mb-1">Cari Murid / Buku / Guru:</label>
+        <div class="input-group">
+          <input type="text" name="search" class="form-control bg-light" placeholder="Cari nama..." value="<%= searchQuery %>">
+          <button type="submit" class="btn btn-primary rounded-end-3 px-3"><i class="bi bi-search"></i></button>
+          <% if (selectedTanggal || selectedKelas || selectedStatus || searchQuery) { %>
+            <a href="/sirkulasi/paket-kelas" class="btn btn-light border" title="Reset"><i class="bi bi-arrow-clockwise"></i></a>
+          <% } %>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Form Pengembalian Massal Rombel Kelas -->
+<form action="/sirkulasi/paket-kelas/batch-kembali" method="POST" id="formBatchKembali"></form>
+
+<!-- Table Card (Format Fisik Buku SMAN 5 Kupang) -->
+<div class="card-table">
+  <div class="card-header-custom d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div>
+      <h5 class="fw-bold text-dark mb-0"><i class="bi bi-journal-bookmark text-primary me-2"></i> Lembar Catatan Sirkulasi Buku Pelajaran</h5>
+      <small class="text-muted">Data sesuai buku catatan harian meja sirkulasi perpustakaan</small>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <button type="submit" form="formBatchKembali" class="btn btn-success rounded-pill px-3 py-2 fw-bold shadow-sm btn-sm" id="btnBatchAction" disabled>
+        <i class="bi bi-lightning-charge-fill me-1"></i> ? Konfirmasi Pengembalian Terpilih (<span id="countSelected">0</span>)
+      </button>
+      <span class="badge bg-light text-dark border px-3 py-2 rounded-pill">
+        <%= records.length %> Catatan
+      </span>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th style="width: 40px;" class="text-center"><input type="checkbox" id="checkAllClasses" class="form-check-input" title="Pilih Semua Kelas Aktif"></th>
+          <th style="width: 50px;">No</th>
+          <th>Tgl & Jam</th>
+          <th>Nama Murid (Peminjam)</th>
+          <th>Kelas</th>
+          <th>Judul Buku Pelajaran</th>
+          <th>Guru Pengajar</th>
+          <th class="text-center">Jlh Buku</th>
+          <th>Status</th>
+          <th class="text-end" style="min-width: 140px;">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (records && records.length > 0) { %>
+          <% records.forEach((r, idx) => { %>
+            <tr>
+              <td class="text-center">
+                <% if (r.status === 'Sedang Dipinjam di Kelas') { %>
+                  <input type="checkbox" name="ids" value="<%= r.id_pinjam_kelas %>" form="formBatchKembali" class="form-check-input class-checkbox" onchange="updateBatchBtn()">
+                <% } else { %>
+                  <i class="bi bi-check-lg text-success opacity-50"></i>
+                <% } %>
+              </td>
+              <td>
+                <span class="text-muted small fw-bold">#<%= idx + 1 %></span>
+              </td>
+              <td>
+                <div class="fw-semibold text-dark">
+                  <%= (r.tanggal instanceof Date) ? r.tanggal.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : r.tanggal %>
+                </div>
+                <small class="text-muted"><i class="bi bi-clock me-1"></i><%= r.jam_pinjam || '08:00' %> WITA</small>
+              </td>
+              <td>
+                <div class="fw-bold text-dark"><%= r.nama_murid %></div>
+                <% if (r.catatan) { %>
+                  <small class="text-muted italic"><%= r.catatan %></small>
+                <% } %>
+              </td>
+              <td>
+                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-3 py-1 rounded-pill fw-bold">
+                  <%= r.kelas %>
+                </span>
+              </td>
+              <td>
+                <div class="fw-semibold text-dark"><%= r.judul_buku %></div>
+                <small class="text-muted">Buku Paket Pelajaran SMAN 5</small>
+              </td>
+              <td>
+                <div class="fw-medium text-dark"><i class="bi bi-person-check text-secondary me-1"></i><%= r.nama_guru %></div>
+              </td>
+              <td class="text-center">
+                <span class="badge bg-dark bg-opacity-10 text-dark border px-3 py-2 rounded-pill fw-bold fs-6">
+                  <%= r.jumlah %> <small class="text-muted fs-7">Eks</small>
+                </span>
+              </td>
+              <td>
+                <% if (r.status === 'Sedang Dipinjam di Kelas') { %>
+                  <span class="badge badge-soft-warning px-3 py-1 rounded-pill">
+                    <i class="bi bi-hourglass-split me-1"></i> Sedang di Kelas
+                  </span>
+                <% } else { %>
+                  <span class="badge badge-soft-success px-3 py-1 rounded-pill">
+                    <i class="bi bi-check2-circle me-1"></i> Sudah Kembali
+                  </span>
+                  <% if (r.waktu_kembali) { %>
+                    <div class="text-muted" style="font-size: 0.72rem;">
+                      <%= (r.waktu_kembali instanceof Date) ? r.waktu_kembali.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : String(r.waktu_kembali).slice(11, 16) %> WITA
+                    </div>
+                  <% } %>
+                <% } %>
+              </td>
+              <td class="text-end">
+                <div class="d-flex justify-content-end align-items-center gap-1">
+                  <% if (r.status === 'Sedang Dipinjam di Kelas') { %>
+                    <form action="/sirkulasi/paket-kelas/kembali/<%= r.id_pinjam_kelas %>" method="POST" class="d-inline">
+                      <button type="submit" class="btn btn-sm btn-success rounded-pill px-3 shadow-sm fw-semibold" title="Konfirmasi Terima Kembali Buku Lengkap">
+                        <i class="bi bi-check2-all me-1"></i> Kembali
+                      </button>
+                    </form>
+                  <% } else { %>
+                    <span class="badge bg-light text-success border px-2 py-1 rounded-pill small me-1">
+                      <i class="bi bi-check-lg"></i> Lengkap
+                    </span>
+                  <% } %>
+
+                  <form action="/sirkulasi/paket-kelas/delete/<%= r.id_pinjam_kelas %>" method="POST" class="d-inline" onsubmit="return confirm('Hapus catatan peminjaman kelas ini?')">
+                    <button type="submit" class="btn btn-sm btn-light border text-danger rounded-pill px-2" title="Hapus Catatan">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="9" class="text-center py-5 text-muted">
+              <i class="bi bi-journal-x fs-1 d-block mb-2 text-muted"></i>
+              Belum ada data peminjaman paket kelas yang sesuai dengan filter.
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal Tambah Catatan Peminjaman Paket Kelas -->
+<div class="modal fade" id="modalTambahPinjamKelas" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content border-0 shadow-lg rounded-4">
+      <form action="/sirkulasi/paket-kelas/create" method="POST">
+        <div class="modal-header border-bottom p-4">
+          <div>
+            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-3 py-1 rounded-pill small fw-semibold mb-1">
+              Formulir Meja Sirkulasi
+            </span>
+            <h5 class="modal-title fw-bold text-dark mb-0">Catat Peminjaman Buku Paket Pelajaran Kelas</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <div class="row g-3">
+            <!-- Tanggal & Jam -->
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold text-dark">Tanggal Peminjaman <span class="text-danger">*</span></label>
+              <input type="date" name="tanggal" class="form-control rounded-3" value="<%= new Date().toISOString().split('T')[0] %>" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold text-dark">Jam Pengambilan <span class="text-danger">*</span></label>
+              <input type="time" name="jam_pinjam" class="form-control rounded-3" value="<%= `${String(new Date().getHours()).padStart(2, '0')}:${String(new Date().getMinutes()).padStart(2, '0')}` %>" required>
+            </div>
+
+            <!-- Nama Murid Peminjam -->
+            <div class="col-md-7">
+              <label class="form-label small fw-semibold text-dark">Nama Murid (Ketua Kelas / Perwakilan) <span class="text-danger">*</span></label>
+              <input type="text" name="nama_murid" class="form-control rounded-3" placeholder="Contoh: Kezia Oea / Mikel Bani / Agnes Dei" list="listMuridSaran" required>
+              <datalist id="listMuridSaran">
+                <option value="Kezia Oea">
+                <option value="Mikel Bani">
+                <option value="Andriana J. Ndeko">
+                <option value="Agnes Dei">
+                <option value="Jinian H.">
+                <option value="Alira Ngoego">
+                <option value="Luciana">
+                <option value="Fabianus Nenggos">
+                <option value="Messi Poy">
+                <option value="Debra Datuolan">
+                <option value="Denurma Seba">
+                <option value="Fareel Awao">
+                <option value="Delfi">
+                <option value="Philip Laiskodat">
+                <option value="Vicky Lenuk">
+                <option value="Gisel Rajo">
+                <option value="Adistia Jacobus">
+                <option value="Philip Wisang">
+                <option value="Putri Cantika Nahak">
+                <option value="Billy Williams Bani">
+              </datalist>
+              <small class="text-muted">Ketik nama murid yang datang mengambil buku ke meja perpustakaan</small>
+            </div>
+
+            <!-- Kelas -->
+            <div class="col-md-5">
+              <label class="form-label small fw-semibold text-dark">Kelas Peminjam <span class="text-danger">*</span></label>
+              <select name="kelas" class="form-select rounded-3" required>
+                <option value="">-- Pilih Kelas --</option>
+                <optgroup label="Tingkat Kelas XI (Fase F)">
+                  <% daftarKelas.filter(k => k.startsWith('XI-')).forEach(k => { %>
+                    <option value="<%= k %>"><%= k %></option>
+                  <% }) %>
+                </optgroup>
+                <optgroup label="Tingkat Kelas X (Fase E)">
+                  <% daftarKelas.filter(k => k.startsWith('X-')).forEach(k => { %>
+                    <option value="<%= k %>"><%= k %></option>
+                  <% }) %>
+                </optgroup>
+                <optgroup label="Tingkat Kelas XII">
+                  <% daftarKelas.filter(k => k.startsWith('XII-')).forEach(k => { %>
+                    <option value="<%= k %>"><%= k %></option>
+                  <% }) %>
+                </optgroup>
+              </select>
+            </div>
+
+            <!-- Judul Buku -->
+            <div class="col-md-7">
+              <label class="form-label small fw-semibold text-dark">Judul Buku Pelajaran <span class="text-danger">*</span></label>
+              <input type="text" name="judul_buku" class="form-control rounded-3" placeholder="Contoh: Sejarah Indonesia / Kimia / Biologi" list="listBukuSaran" required>
+              <datalist id="listBukuSaran">
+                <% books.forEach(b => { %>
+                  <option value="<%= b.judul %>">
+                <% }) %>
+                <option value="Sejarah Indonesia">
+                <option value="Kimia SMA Kelas XI">
+                <option value="Biologi SMA Kelas XI">
+                <option value="Bahasa Indonesia Tingkat Lanjut">
+                <option value="Matematika SMA Kelas XI">
+                <option value="Pendidikan Pancasila & Kewarganegaraan (PPKn)">
+                <option value="Pendidikan Agama Katolik & Budi Pekerti">
+                <option value="PJOK Pendidikan Jasmani">
+                <option value="Sosiologi SMA Kelas XI">
+                <option value="Ekonomi SMA Kelas XI">
+                <option value="Geografi SMA Kelas XI">
+                <option value="Seni Budaya & Desain (SBD)">
+                <option value="Fisika SMA Kelas XI">
+              </datalist>
+            </div>
+
+            <!-- Jumlah Eksemplar -->
+            <div class="col-md-5">
+              <label class="form-label small fw-semibold text-dark">Jumlah Buku (Jlh) <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <input type="number" name="jumlah" class="form-control rounded-start-3" value="18" min="1" max="50" required>
+                <span class="input-group-text bg-light text-muted">Eksemplar</span>
+              </div>
+              <small class="text-muted">Sejumlah murid di kelas</small>
+            </div>
+
+            <!-- Nama Guru Mapel -->
+            <div class="col-md-12">
+              <label class="form-label small fw-semibold text-dark">Nama Guru Mata Pelajaran <span class="text-danger">*</span></label>
+              <input type="text" name="nama_guru" class="form-control rounded-3" placeholder="Contoh: Ibu Mirda / Pak Bobo / Ibu Yohana / Ibu Mia" list="listGuruSaran" required>
+              <datalist id="listGuruSaran">
+                <% daftarGuru.forEach(g => { %>
+                  <option value="<%= g %>">
+                <% }) %>
+              </datalist>
+              <small class="text-muted">Nama guru pengajar yang sedang memimpin jam pelajaran di kelas</small>
+            </div>
+
+            <!-- Catatan Tambahan -->
+            <div class="col-md-12">
+              <label class="form-label small fw-semibold text-dark">Catatan Khusus (Opsional)</label>
+              <input type="text" name="catatan" class="form-control rounded-3" placeholder="Contoh: Dipakai jam ke 3-4 di ruang kelas XI-B">
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer border-top p-3 bg-light rounded-bottom-4">
+          <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm fw-semibold">
+            <i class="bi bi-save me-1"></i> Simpan Peminjaman Kelas
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function updateBatchBtn() {
+    const checked = document.querySelectorAll('.class-checkbox:checked');
+    const count = checked.length;
+    const btn = document.getElementById('btnBatchAction');
+    const counter = document.getElementById('countSelected');
+    if (counter) counter.innerText = count;
+    if (btn) {
+      btn.disabled = count === 0;
+      if (count > 0) {
+        btn.classList.add('pulse');
+      } else {
+        btn.classList.remove('pulse');
+      }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const checkAll = document.getElementById('checkAllClasses');
+    if (checkAll) {
+      checkAll.addEventListener('change', function() {
+        const checkboxes = document.querySelectorAll('.class-checkbox');
+        checkboxes.forEach(cb => { cb.checked = checkAll.checked; });
+        updateBatchBtn();
+      });
+    }
+  });
+</script>

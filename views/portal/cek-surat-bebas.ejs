@@ -1,0 +1,158 @@
+<div class="container py-4">
+  
+  <!-- Breadcrumbs -->
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb small">
+      <li class="breadcrumb-item"><a href="/portal" class="text-decoration-none" style="color: #25445c;"><i class="bi bi-house-door me-1"></i>Katalog Perpustakaan</a></li>
+      <li class="breadcrumb-item active" aria-current="page" style="color: #78716c;">Cek Surat Bebas Pustaka</li>
+    </ol>
+  </nav>
+
+
+  <!-- Notification Banner for Logged-In Student -->
+  <% if (typeof currentStudent !== 'undefined' && currentStudent) { %>
+    <div class="alert border-0 rounded-4 shadow-sm mb-4 p-3 d-flex align-items-center justify-content-between flex-wrap gap-2" style="background-color: #ecfdf5; border: 1px solid #a7f3d0 !important; color: #065f46;">
+      <div class="d-flex align-items-center gap-3">
+        <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center shadow-xs" style="width: 42px; height: 42px; font-size: 1.25rem;">
+          <i class="bi bi-person-check-fill"></i>
+        </div>
+        <div>
+          <div class="fw-bold">Akun Murid Aktif: <%= currentStudent.nama %> (NISN: <%= currentStudent.nisn || currentStudent.nomor_anggota %>)</div>
+          <small class="text-secondary">Anda dapat langsung melihat dan mencetak surat bebas perpustakaan resmi milik Anda sekarang.</small>
+        </div>
+      </div>
+      <a href="/portal/surat-bebas?nisn=<%= currentStudent.nisn || currentStudent.nomor_anggota %>" class="btn btn-sm btn-success fw-bold rounded-pill px-4 shadow-xs">
+        <i class="bi bi-printer-fill me-1"></i> Buka Surat Saya Sekarang &rarr;
+      </a>
+    </div>
+  <% } %>
+
+  <div class="row g-4 justify-content-center">
+    
+    <!-- Kartu Pencarian Utama -->
+    <div class="col-lg-7">
+      <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white" style="border: 1px solid #e5e0d4 !important;">
+        
+        <div class="text-center mb-4">
+          <div class="d-inline-flex p-3 rounded-circle mb-3 shadow-xs" style="background-color: #fef3c7; color: #d97706; font-size: 2rem;">
+            <i class="bi bi-file-earmark-check-fill"></i>
+          </div>
+          <h4 class="fw-bold mb-1" style="color: #182b3d; letter-spacing: -0.02em;">Pengecekan Surat Bebas Perpustakaan</h4>
+          <p class="text-muted small mb-0">UPTD SMA Negeri 5 Kupang &bull; Syarat Ijazah / Kelulusan Murid & Administrasi Guru</p>
+        </div>
+
+        <% if (typeof errorSearch !== 'undefined' && errorSearch) { %>
+          <div class="alert alert-danger rounded-3 small mb-4 d-flex align-items-center gap-2">
+            <i class="bi bi-exclamation-octagon-fill fs-5"></i>
+            <div><%= errorSearch %></div>
+          </div>
+        <% } %>
+
+        <!-- Formulir Pencarian NISN / NIP -->
+        <form action="/portal/surat-bebas" method="GET" class="mb-4">
+          <label class="form-label fw-semibold small text-secondary">
+            Masukkan NISN Murid, NIP Guru ASN, atau Nama Guru Honor (Tanpa NIP):
+          </label>
+          <div class="input-group input-group-lg shadow-xs mb-2">
+            <span class="input-group-text bg-light border-end-0 text-muted" style="border-color: #ddd7c9;">
+              <i class="bi bi-search"></i>
+            </span>
+            <input type="text" name="nisn" class="form-control bg-light border-start-0 border-end-0 fw-semibold" placeholder="Ketik NISN Murid, NIP Guru ASN, atau Nama Guru Honor..." style="border-color: #ddd7c9;" required autofocus>
+            <button class="btn text-white fw-bold px-4" type="submit" style="background-color: #25445c;">
+              <i class="bi bi-arrow-right-circle me-1"></i> Cek Status
+            </button>
+          </div>
+          <div class="form-text small text-muted">
+            <i class="bi bi-info-circle me-1"></i> Guru yang memiliki NIP wajib ketik NIP 18 digit. Guru honorer yang belum memiliki NIP ketik <strong>Nama Lengkap</strong>.
+          </div>
+        </form>
+
+        <!-- Quick Demo Chips (Simulasi Berdasarkan Data Murid Resmi SMAN 5 Kupang) -->
+        <div class="p-3 rounded-3 mb-4" style="background-color: #fcfbfa; border: 1px dashed #ded9cd;">
+          <div class="fw-bold small text-secondary mb-2">
+            <i class="bi bi-lightning-charge-fill text-warning me-1"></i> Klik Contoh Pengujian Murid:
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="/portal/surat-bebas?nisn=0116010671" class="btn btn-sm btn-outline-success rounded-pill fw-semibold shadow-xs">
+              <i class="bi bi-check-circle-fill me-1"></i> Alexander (0116010671) &bull; Murid Bebas Pustaka
+            </a>
+            <a href="/portal/surat-bebas?nisn=0106149627" class="btn btn-sm btn-outline-danger rounded-pill fw-semibold shadow-xs">
+              <i class="bi bi-exclamation-triangle-fill me-1"></i> Putri Cantika (0106149627) &bull; Ada Pinjaman
+            </a>
+            <a href="/portal/surat-bebas?nisn=Aprimandini%20Rachman" class="btn btn-sm btn-outline-primary rounded-pill fw-semibold shadow-xs">
+              <i class="bi bi-person-heart me-1"></i> Aprimandini Rachman &bull; Guru Honor (Cek Pakai Nama)
+            </a>
+            <a href="/portal/surat-bebas?nisn=199301182025212032" class="btn btn-sm btn-outline-secondary rounded-pill fw-semibold shadow-xs">
+              <i class="bi bi-person-workspace me-1"></i> Adeledy Alberthina Pada &bull; Guru ASN (Pakai NIP)
+            </a>
+          </div>
+        </div>
+
+        <!-- Ketentuan & Alur Surat Bebas Pustaka -->
+        <div class="border-top pt-4" style="border-color: #f1ede4 !important;">
+          <h6 class="fw-bold mb-3" style="color: #182b3d;">
+            <i class="bi bi-patch-check-fill text-success me-2"></i>Ketentuan & Persyaratan Penerbitan:
+          </h6>
+          <div class="row g-3 small">
+            <div class="col-md-6">
+              <div class="p-3 rounded-3 h-100" style="background-color: #f8fafc; border: 1px solid #e2e8f0;">
+                <div class="fw-bold text-primary mb-1"><i class="bi bi-mortarboard-fill me-1"></i> Peserta Didik (Murid):</div>
+                <ul class="ps-3 mb-0 text-secondary">
+                  <li>Wajib mengembalikan seluruh buku paket Kurikulum Merdeka & fiksi (pinjaman aktif = 0).</li>
+                  <li>Tidak memiliki penanda tanggungan buku rusak/hilang.</li>
+                  <li>Dipergunakan untuk syarat pengambilan <strong>Ijazah / SKL / Pindah Sekolah</strong>.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 rounded-3 h-100" style="background-color: #f8fafc; border: 1px solid #e2e8f0;">
+                <div class="fw-bold text-success mb-1"><i class="bi bi-person-badge-fill me-1"></i> Tenaga Pendidik (Guru):</div>
+                <ul class="ps-3 mb-0 text-secondary">
+                  <li>Wajib mengembalikan pegangan bahan ajar & buku referensi guru.</li>
+                  <li>Sanksi guru: Pemblokiran peminjaman baru & kewajiban ganti buku fisik (BMD), bukan ijazah.</li>
+                  <li>Dipergunakan untuk kelengkapan <strong>Kenaikan Pangkat / Mutasi / Purna Tugas</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Informasi Samping / FAQ Layanan -->
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4" style="border: 1px solid #e5e0d4 !important;">
+        <h6 class="fw-bold mb-3" style="color: #182b3d;">
+          <i class="bi bi-qr-code text-warning me-2"></i>Verifikasi Keaslian Digital
+        </h6>
+        <p class="small text-muted mb-3">
+          Setiap Surat Keterangan Bebas Perpustakaan SMAN 5 Kupang yang diterbitkan sistem dilengkapi dengan <strong>QR Code Keaslian Digital</strong> dan nomor surat resmi berstandar Dinas Pendidikan Provinsi NTT.
+        </p>
+        <div class="alert alert-light border small text-secondary rounded-3 mb-0">
+          <i class="bi bi-printer me-1 text-primary"></i> <strong>Format Cetak:</strong> Siap cetak langsung ke kertas A4 atau disimpan ke format <strong>PDF</strong>.
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm rounded-4 p-4 bg-white" style="border: 1px solid #e5e0d4 !important;">
+        <h6 class="fw-bold mb-3" style="color: #182b3d;">
+          <i class="bi bi-question-circle text-info me-2"></i>Buku Masih Tertinggal?
+        </h6>
+        <p class="small text-secondary mb-2">
+          Jika status Anda masih <strong>Terkunci</strong>:
+        </p>
+        <ol class="ps-3 small text-muted mb-3">
+          <li>Kunjungi meja sirkulasi Perpustakaan SMAN 5 Kupang.</li>
+          <li>Serahkan buku fisik kepada petugas sirkulasi.</li>
+          <li>Setelah petugas mencentang pengembalian, status bebas pustaka langsung terbuka seketika.</li>
+        </ol>
+        <div class="text-center pt-2">
+          <a href="/portal/presensi" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-semibold">
+            <i class="bi bi-check2-circle me-1"></i> Isi Presensi Kunjungan Mandiri
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

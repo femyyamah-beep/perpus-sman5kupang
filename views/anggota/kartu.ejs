@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Caveat:wght@600&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <style>
+    body {
+      background-color: #2b3542;
+      font-family: 'Times New Roman', Times, serif;
+      padding: 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* KARTU FISIK KUNING (PERSIS FOTO SMAN 5 KUPANG) */
+    .yellow-library-card {
+      width: 148mm;
+      min-height: 210mm;
+      background-color: #fffdec;
+      color: #1a1a1a;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      padding: 12mm 10mm;
+      border: 1px solid #d4cca6;
+      border-radius: 2px;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .card-header-manual {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .card-header-manual h5 {
+      font-size: 13pt;
+      font-weight: bold;
+      letter-spacing: 1.2px;
+      margin-bottom: 2px;
+      font-family: Arial, sans-serif;
+    }
+
+    .card-header-manual h6 {
+      font-size: 11pt;
+      font-weight: bold;
+      letter-spacing: 0.8px;
+      margin-bottom: 2px;
+      font-family: Arial, sans-serif;
+    }
+
+    .card-header-manual p {
+      font-size: 9pt;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      margin-bottom: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .emblem-box {
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #555;
+      border-radius: 5px;
+      font-size: 1.5rem;
+      color: #444;
+      background: #fbf8db;
+    }
+
+    .student-meta {
+      font-family: Arial, sans-serif;
+      font-size: 10.5pt;
+      font-weight: bold;
+      margin-top: 10px;
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    .student-meta .dots-line {
+      border-bottom: 1px dotted #333;
+      display: inline-block;
+      min-width: 180px;
+      padding-left: 5px;
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+      font-size: 11.5pt;
+    }
+
+    /* Tabel Bergaris Kartu */
+    table.card-table-grid {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1.5px solid #000;
+      font-family: Arial, sans-serif;
+      font-size: 9.5pt;
+    }
+
+    table.card-table-grid th, table.card-table-grid td {
+      border: 1px solid #000;
+      padding: 3px 6px;
+      height: 24px;
+    }
+
+    table.card-table-grid th {
+      background-color: #f7f3cb;
+      text-align: center;
+      font-weight: bold;
+      font-size: 9.5pt;
+    }
+
+    .handwriting {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 10pt;
+      font-weight: normal;
+    }
+
+    .paraf-sign {
+      font-family: 'Caveat', cursive;
+      font-size: 13pt;
+      font-weight: bold;
+      color: #0d47a1;
+      display: block;
+      text-align: center;
+      line-height: 1;
+    }
+
+    /* MODE KTA DIGITAL (ID CARD MODERN) */
+    .digital-badge-card {
+      display: none;
+      width: 500px;
+      height: 300px;
+      border-radius: 1rem;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: white;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media print {
+      body {
+        background: transparent;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .yellow-library-card {
+        box-shadow: none;
+        border: 1px solid #999;
+        margin: 0 auto;
+        padding: 8mm 6mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Controls -->
+  <div class="no-print mb-4 d-flex flex-wrap gap-2 align-items-center justify-content-center">
+    <div class="btn-group shadow-sm" role="group">
+      <button type="button" class="btn btn-warning fw-bold px-3 active" id="btnModeKuning" onclick="switchMode('kuning')">
+        <i class="bi bi-file-earmark-text me-1"></i> Kartu Kuning Peminjaman Fisik (Sesuai Asli)
+      </button>
+      <button type="button" class="btn btn-outline-light px-3" id="btnModeDigital" onclick="switchMode('digital')">
+        <i class="bi bi-person-vcard me-1"></i> Kartu Tanda Anggota (KTA Digital)
+      </button>
+    </div>
+
+    <button onclick="window.print()" class="btn btn-success rounded-pill px-4 shadow-sm fw-bold">
+      <i class="bi bi-printer me-1"></i> Cetak Kartu (Print / PDF)
+    </button>
+    <button onclick="window.close()" class="btn btn-outline-light rounded-pill px-3">
+      Tutup
+    </button>
+  </div>
+
+  <!-- 1. TAMPILAN KARTU KUNING PEMINJAMAN FISIK SMAN 5 KUPANG (PERSIS 100% FOTO ASLI) -->
+  <div class="yellow-library-card" id="cardKuning">
+    
+    <!-- Kop Kartu dengan Logo di Kiri dan Kanan -->
+    <div class="d-flex align-items-center justify-content-between mb-2">
+      <img src="/img/logo-sman5.png" alt="Logo SMAN 5 Kupang" style="width: 50px; height: 50px; object-fit: contain;">
+      <div class="card-header-manual flex-grow-1 px-2">
+        <h5 class="text-uppercase">KARTU PERPUSTAKAAN</h5>
+        <h6 class="text-uppercase">SMAN 5 KUPANG</h6>
+        <p class="text-uppercase">JALAN THAMRIN 7 - KUPANG</p>
+      </div>
+      <div class="emblem-box" title="Logo Pemprov NTT / Kemdikbud">
+        <i class="bi bi-book-half text-primary"></i>
+      </div>
+    </div>
+
+    <!-- Identitas Siswa -->
+    <div class="student-meta">
+      <div class="row g-0">
+        <div class="col-12 mb-1">
+          <span>NO.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:</span>
+          <span class="dots-line" style="min-width: 150px;"><%= member.nomor_anggota %></span>
+        </div>
+        <div class="col-12 mb-1">
+          <span>NAMA&nbsp;&nbsp;:</span>
+          <span class="dots-line" style="min-width: 250px;"><%= member.nama %></span>
+        </div>
+        <div class="col-12">
+          <span>KELAS&nbsp;:</span>
+          <span class="dots-line" style="min-width: 100px;"><%= kelasSiswa %></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabel Garis Riwayat Peminjaman (Persis Kolom di Buku Kartu) -->
+    <table class="card-table-grid mt-2">
+      <thead>
+        <tr>
+          <th style="width: 7%;">NO</th>
+          <th style="width: 18%;">Tgl. Pinjam</th>
+          <th style="width: 18%;">Tgl. Kembali</th>
+          <th style="width: 44%;">Judul Buku</th>
+          <th style="width: 13%;">Paraf</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Baris Data dari Database -->
+        <% 
+          function formatDateIndo(dt) {
+            if (!dt) return '';
+            const d = new Date(dt);
+            if (isNaN(d.getTime())) return String(dt);
+            const day = String(d.getDate()).padStart(2, '0');
+            const mon = String(d.getMonth() + 1).padStart(2, '0');
+            const yr = String(d.getFullYear()).slice(-2);
+            return `${day}/${mon}/${yr}`;
+          }
+          const totalRowsTarget = 20;
+          let counter = 0;
+        %>
+
+        <% if (loans && loans.length > 0) { %>
+          <% loans.forEach((l, idx) => { counter++; %>
+            <tr>
+              <td class="text-center"><%= idx + 1 %>.</td>
+              <td class="text-center handwriting"><%= formatDateIndo(l.tanggal_pinjam) %></td>
+              <td class="text-center handwriting">
+                <%= l.tanggal_kembali ? formatDateIndo(l.tanggal_kembali) : (l.status_peminjaman === 'Dipinjam' ? 'Dipinjam' : formatDateIndo(l.tanggal_jatuh_tempo)) %>
+              </td>
+              <td class="handwriting"><%= l.judul_buku %></td>
+              <td class="text-center">
+                <% if (l.status_peminjaman === 'Selesai' || l.tanggal_kembali) { %>
+                  <span class="paraf-sign">Mola</span>
+                <% } else { %>
+                  <small class="text-muted" style="font-size: 7pt;">[Pinjam]</small>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        <% } %>
+
+        <!-- Sisa Baris Kosong Bergaris (Persis Seperti Fisik Kartu Manual) -->
+        <% for (let i = counter; i < totalRowsTarget; i++) { %>
+          <tr>
+            <td class="text-center text-muted" style="font-size: 8pt;"><%= i + 1 %>.</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+
+    <div class="mt-2 text-end text-muted" style="font-family: Arial, sans-serif; font-size: 7.5pt;">
+      Sistem Informasi Perpustakaan SMAN 5 Kupang • Dicetak: <%= new Date().toLocaleDateString('id-ID') %>
+    </div>
+  </div>
+
+  <!-- 2. TAMPILAN KTA DIGITAL (ID CARD MEMBER) -->
+  <div class="digital-badge-card" id="cardDigital">
+    <div class="d-flex align-items-center justify-content-between border-bottom border-white-50 pb-2">
+      <div class="d-flex align-items-center gap-3">
+        <img src="/img/logo-sman5.png" alt="Logo" style="width: 38px; height: 38px; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
+        <div>
+          <div class="fw-bold tracking-wide lh-1" style="font-size: 1rem;">KARTU PERPUSTAKAAN</div>
+          <small class="text-white-50" style="font-size: 0.75rem;">SMA NEGERI 5 KOTA KUPANG</small>
+        </div>
+      </div>
+      <div class="badge bg-warning text-dark px-3 py-1 rounded-pill fw-bold" style="font-size: 0.7rem;">ANGGOTA RESMI</div>
+    </div>
+
+    <div class="d-flex align-items-center gap-4 my-2">
+      <div class="rounded-3 bg-light text-primary d-flex align-items-center justify-content-center shadow-sm" style="width: 90px; height: 110px; font-size: 3rem;">
+        <i class="bi bi-person-fill"></i>
+      </div>
+      <div class="flex-grow-1" style="font-size: 0.85rem;">
+        <div class="text-white-50 small">Nomor Anggota:</div>
+        <div class="fw-bold fs-5 font-monospace text-warning"><%= member.nomor_anggota %></div>
+        
+        <div class="text-white-50 small mt-1">Nama Lengkap:</div>
+        <div class="fw-bold fs-6 text-white text-truncate" style="max-width: 250px;"><%= member.nama %></div>
+        
+        <div class="text-white-50 small mt-1">Kelas / Tingkat:</div>
+        <div class="text-white fw-bold"><%= kelasSiswa %></div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-end pt-2 border-top border-white-50" style="font-size: 0.72rem;">
+      <div class="text-white-50">
+        <div>Jl. Thamrin No. 7, Oebobo, Kota Kupang, NTT</div>
+        <div>Tunjukkan kartu ini saat meminjam buku mandiri.</div>
+      </div>
+      <div class="text-end">
+        <div class="font-monospace fw-bold tracking-wider fs-6 text-white"><%= member.nomor_anggota %></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchMode(mode) {
+      const cardKuning = document.getElementById('cardKuning');
+      const cardDigital = document.getElementById('cardDigital');
+      const btnKuning = document.getElementById('btnModeKuning');
+      const btnDigital = document.getElementById('btnModeDigital');
+
+      if (mode === 'kuning') {
+        cardKuning.style.display = 'block';
+        cardDigital.style.display = 'none';
+        btnKuning.className = 'btn btn-warning fw-bold px-3 active';
+        btnDigital.className = 'btn btn-outline-light px-3';
+      } else {
+        cardKuning.style.display = 'none';
+        cardDigital.style.display = 'flex';
+        btnKuning.className = 'btn btn-outline-light px-3';
+        btnDigital.className = 'btn btn-primary fw-bold px-3 active';
+      }
+    }
+  </script>
+</body>
+</html>

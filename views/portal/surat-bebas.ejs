@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; margin: 0; padding: 0; }
+      .surat-container { box-shadow: none !important; border: none !important; padding: 0 !important; width: 100% !important; max-width: 100% !important; }
+    }
+    body {
+      background-color: #f1f5f9;
+      font-family: 'Times New Roman', Times, serif;
+      color: #000;
+    }
+    .surat-container {
+      background: #ffffff;
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 50px 60px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      border-radius: 8px;
+    }
+    .kop-header {
+      border-bottom: 3px double #000;
+      padding-bottom: 15px;
+      margin-bottom: 25px;
+    }
+    .kop-text h6 { font-size: 14pt; margin: 0; font-weight: bold; letter-spacing: 0.5px; }
+    .kop-text h5 { font-size: 16pt; margin: 2px 0; font-weight: bold; }
+    .kop-text p { font-size: 10pt; margin: 0; font-family: Arial, sans-serif; }
+    .surat-title {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    .surat-title h4 {
+      font-size: 15pt;
+      font-weight: bold;
+      text-decoration: underline;
+      margin-bottom: 3px;
+      letter-spacing: 1px;
+    }
+    .surat-body {
+      font-size: 12pt;
+      line-height: 1.6;
+      text-align: justify;
+    }
+    .data-table td {
+      padding: 4px 8px;
+      vertical-align: top;
+      font-size: 12pt;
+    }
+    .ttd-box {
+      margin-top: 40px;
+      float: right;
+      width: 280px;
+      text-align: center;
+      font-size: 12pt;
+    }
+  </style>
+</head>
+<body>
+
+<% if (isLocked) { %>
+  <!-- TAMPILAN TERKUNCI (BELUM BEBAS PUSTAKA) -->
+  <div class="container py-5 no-print" style="max-width: 720px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+      <div class="card-header bg-danger text-white py-4 text-center">
+        <div class="display-4 mb-2"><i class="bi bi-shield-lock-fill"></i></div>
+        <h4 class="fw-bold mb-1">SURAT BEBAS PERPUSTAKAAN TERKUNCI</h4>
+        <small class="opacity-75">Status: Belum Memenuhi Syarat Bebas Pustaka</small>
+      </div>
+      <div class="card-body p-4 p-md-5">
+        <div class="alert alert-danger d-flex align-items-center mb-4 rounded-3 border-0" style="background-color: #fee2e2;">
+          <i class="bi bi-exclamation-triangle-fill fs-3 text-danger me-3"></i>
+          <div class="small text-danger-emphasis">
+            <strong>Perhatian:</strong> Sistem mendeteksi akun atas nama <strong><%= member.nama %> (NISN: <%= member.nisn || member.nomor_anggota %>)</strong> masih memiliki tanggungan di perpustakaan. Surat Keterangan Bebas Perpustakaan terkunci otomatis dan tidak dapat diterbitkan.
+          </div>
+        </div>
+
+        <h6 class="fw-bold text-dark mb-3"><i class="bi bi-card-checklist text-primary me-2"></i>Rincian Tanggungan yang Belum Diselesaikan:</h6>
+        
+        <% if (activeLoans && activeLoans.length > 0) { %>
+          <div class="table-responsive mb-4">
+            <table class="table table-bordered align-middle small">
+              <thead class="table-light">
+                <tr>
+                  <th>Judul Buku</th>
+                  <th>Kode Eksemplar</th>
+                  <th>Tanggal Jatuh Tempo</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% activeLoans.forEach(l => { %>
+                  <tr>
+                    <td class="fw-semibold"><%= l.judul_buku %></td>
+                    <td><code><%= l.kode_eksemplar %></code></td>
+                    <td><%= new Date(l.tanggal_jatuh_tempo).toLocaleDateString('id-ID') %></td>
+                    <td>
+                      <% if (new Date(l.tanggal_jatuh_tempo) < new Date()) { %>
+                        <span class="badge bg-danger">Terlambat Belum Kembali</span>
+                      <% } else { %>
+                        <span class="badge bg-warning text-dark">Sedang Dipinjam</span>
+                      <% } %>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+
+        <% if (member.flag_kerusakan === 1) { %>
+          <div class="alert alert-warning mb-4 small">
+            <strong><i class="bi bi-flag-fill text-danger me-1"></i> Penanda Kerusakan / Kehilangan Buku:</strong><br>
+            <%= member.keterangan_tanggungan || 'Tercatat ada buku yang belum diganti atau dikembalikan dalam kondisi rusak.' %>
+          </div>
+        <% } %>
+
+        <div class="card bg-light border-0 rounded-3 p-3 mb-4 small text-secondary">
+          <h6 class="fw-bold text-dark mb-1"><i class="bi bi-info-circle me-1"></i> Langkah Penyelesaian:</h6>
+          <ol class="ps-3 mb-0">
+            <li>Bawa buku fisik yang dipinjam ke meja sirkulasi Perpustakaan SMA Negeri 5 Kupang.</li>
+            <li>Petugas perpustakaan akan memeriksa kondisi fisik buku dan mencentang pengembalian.</li>
+            <li>Setelah tanggungan menjadi <strong>0 (NOL)</strong>, surat bebas perpustakaan akan otomatis terbuka dan dapat dicetak sebagai kelengkapan berkas ijazah (siswa) atau berkas kepegawaian dinas (guru).</li>
+          </ol>
+        </div>
+
+        <div class="d-flex gap-2 justify-content-center">
+          <a href="<%= typeof backUrl !== 'undefined' ? backUrl : '/portal/surat-bebas' %>" class="btn btn-secondary rounded-pill px-4 fw-semibold">
+            <i class="bi bi-arrow-left me-1"></i> Kembali ke Menu Surat Bebas
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<% } else { %>
+
+  <!-- TAMPILAN RESMI SURAT BEBAS PERPUSTAKAAN (BEBAS PUSTAKA SYARAT IJAZAH) -->
+  <div class="no-print text-center pt-4">
+    <button onclick="window.print()" class="btn btn-primary rounded-pill px-4 shadow fw-bold me-2">
+      <i class="bi bi-printer-fill me-1"></i> Cetak Surat Bebas Pustaka (Print / PDF)
+    </button>
+    <a href="<%= typeof backUrl !== 'undefined' ? backUrl : '/portal/surat-bebas' %>" class="btn btn-outline-secondary rounded-pill px-4 fw-semibold">
+      <i class="bi bi-arrow-left me-1"></i> Kembali
+    </a>
+  </div>
+
+  <div class="surat-container">
+    <!-- KOP SURAT RESMI -->
+    <div class="kop-header d-flex align-items-center gap-3">
+      <img src="/img/logo-sman5.png" alt="Logo SMAN 5 Kupang" style="width: 85px; height: 85px; object-fit: contain;">
+      <div class="kop-text text-center flex-grow-1">
+        <h6>PEMERINTAH PROVINSI NUSA TENGGARA TIMUR</h6>
+        <h6>DINAS PENDIDIKAN DAN KEBUDAYAAN</h6>
+        <h5>UPTD SMA NEGERI 5 KUPANG</h5>
+        <p>Jalan Adisucipto Penfui, Kel. Oesapa, Kec. Kelapa Lima, Kota Kupang - NTT 85001</p>
+        <p>Laman: www.sman5kupang.sch.id | Pos-el: perpustakaan@sman5kupang.sch.id</p>
+      </div>
+    </div>
+
+    <!-- JUDUL SURAT -->
+    <div class="surat-title">
+      <h4>SURAT KETERANGAN BEBAS PERPUSTAKAAN</h4>
+      <div>Nomor: <%= nomorSurat %></div>
+    </div>
+
+    <!-- ISI SURAT -->
+    <div class="surat-body">
+      <p>Yang bertanda tangan di bawah ini, Kepala Perpustakaan SMA Negeri 5 Kupang, menerangkan dengan sesungguhnya bahwa:</p>
+
+      <% 
+        const isGuru = (member.kelas && member.kelas.toLowerCase().includes('guru')) || (member.alamat && member.alamat.toLowerCase().includes('status: guru'));
+      %>
+      <table class="data-table my-3 ms-4">
+        <tr>
+          <td style="width: 180px;">Nama Lengkap</td>
+          <td style="width: 15px;">:</td>
+          <td><strong><%= member.nama %></strong></td>
+        </tr>
+        <tr>
+          <td><%= isGuru ? ((member.nisn && member.nisn.startsWith('HONOR-')) ? 'Status Kepegawaian' : 'NIP / NUPTK') : 'NISN' %></td>
+          <td>:</td>
+          <td>
+            <% if (isGuru && member.nisn && member.nisn.startsWith('HONOR-')) { %>
+              <strong>Guru Non-ASN / Tenaga Pendidik Honorer</strong>
+            <% } else { %>
+              <strong><%= member.nisn || member.nomor_anggota %></strong>
+            <% } %>
+          </td>
+        </tr>
+        <tr>
+          <td><%= isGuru ? 'Jabatan / Mata Pelajaran' : 'Kelas / Tingkat' %></td>
+          <td>:</td>
+          <td><%= member.kelas || (isGuru ? 'Tenaga Pendidik / Guru' : 'Siswa') %></td>
+        </tr>
+        <tr>
+          <td>Status Keanggotaan</td>
+          <td>:</td>
+          <td><strong><%= isGuru ? 'Tenaga Pendidik (Guru)' : 'Peserta Didik (Siswa)' %></strong></td>
+        </tr>
+        <tr>
+          <td>Indeks Kedisiplinan</td>
+          <td>:</td>
+          <td><%= member.skor_perilaku || 100 %> / 100 (<%= member.sentimen || 'Positif - Disiplin' %>)</td>
+        </tr>
+      </table>
+
+      <p>
+        Berdasarkan data catatan sirkulasi pada Sistem Informasi Perpustakaan SMA Negeri 5 Kupang sampai dengan tanggal <strong><%= todayStr %></strong>, <%= isGuru ? 'guru / tenaga pendidik' : 'murid' %> yang bersangkutan:
+      </p>
+
+      <div class="text-center my-3 p-2 border border-dark rounded" style="background: #fdfdfd;">
+        <h6 class="fw-bold mb-1" style="letter-spacing: 0.5px;">DINYATAKAN TELAH BEBAS DARI SEGALA TANGGUNGAN</h6>
+        <small style="font-family: Arial, sans-serif;">(Tidak memiliki pinjaman buku aktif, tanggungan administrasi, maupun kewajiban penggantian buku rusak/hilang)</small>
+      </div>
+
+      <p>
+        Surat Keterangan Bebas Perpustakaan ini diterbitkan secara sah oleh sistem dan dipergunakan sebagai salah satu kelengkapan berkas 
+        <strong><%= isGuru ? 'PERSYARATAN ADMINISTRASI KEPEGAWAIAN / KENAIKAN PANGKAT / MUTASI TUGAS / PURNA TUGAS (PENSIUN)' : 'PERSYARATAN PENGAMBILAN IJAZAH / KELULUSAN / PINDAH SEKOLAH MURID' %></strong>.
+      </p>
+
+      <p>Demikian surat keterangan ini dibuat dengan sebenar-benarnya untuk dapat dipergunakan sebagaimana mestinya.</p>
+    </div>
+
+    <!-- TANDA TANGAN & QR CODE -->
+    <% 
+      const isHonorGuru = isGuru && member.nisn && String(member.nisn).startsWith('HONOR-');
+      const qrDataText = [
+        'DOKUMEN RESMI PERPUSTAKAAN SMAN 5 KUPANG',
+        'STATUS: BEBAS PUSTAKA (VALID & SAH)',
+        `No. Surat: ${nomorSurat}`,
+        `Nama: ${member.nama}`,
+        `${isGuru ? (isHonorGuru ? 'Status: Guru Honorer' : 'NIP') : 'NISN'}: ${isHonorGuru ? (member.nomor_anggota || '-') : (member.nisn || member.nomor_anggota)}`,
+        `Tanggal: ${todayStr}`,
+        'Diverifikasi: Sistem Informasi Perpustakaan SMAN 5 Kupang'
+      ].join('\n');
+    %>
+    <div class="d-flex justify-content-between align-items-end mt-4">
+      <div style="font-family: Arial, sans-serif; font-size: 8pt; color: #555;">
+        <div class="p-2 border rounded text-center" style="width: 130px;">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=<%= encodeURIComponent(qrDataText) %>" alt="QR Validasi" style="width: 100px; height: 100px;">
+          <div class="mt-1 fw-bold">DIVERIFIKASI DIGITAL</div>
+          <div>SMAN 5 KUPANG</div>
+        </div>
+      </div>
+
+      <div class="ttd-box">
+        <div>Kupang, <%= todayStr %></div>
+        <div class="mb-4">Kepala Perpustakaan SMA Negeri 5 Kupang,</div>
+        <br><br>
+        <div class="fw-bold text-decoration-underline">LAURENSIUS H. HULER, S.Pd., MM</div>
+        <div>NIP. 19670712 199801 1 002</div>
+      </div>
+    </div>
+  </div>
+
+<% } %>
+
+</body>
+</html>

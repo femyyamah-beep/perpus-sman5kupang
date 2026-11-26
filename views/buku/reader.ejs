@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="icon" type="image/png" href="/img/logo-sman5.png">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --reader-bg: #e2e8f0;
+      --paper-bg: #ffffff;
+      --paper-text: #1e293b;
+      --paper-border: #cbd5e1;
+      --paper-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      --font-reading: 'Merriweather', Georgia, serif;
+    }
+
+    body.theme-sepia {
+      --reader-bg: #e8dfcf;
+      --paper-bg: #fbf7ee;
+      --paper-text: #3c3226;
+      --paper-border: #d8cbbb;
+    }
+
+    body.theme-dark {
+      --reader-bg: #0f172a;
+      --paper-bg: #1e293b;
+      --paper-text: #e2e8f0;
+      --paper-border: #334155;
+      --paper-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    body {
+      background-color: var(--reader-bg);
+      color: var(--paper-text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease;
+    }
+
+    .reader-navbar {
+      background: linear-gradient(135deg, #182b3d 0%, #203c54 100%);
+      color: #fff;
+      padding: 0.65rem 1.25rem;
+      border-bottom: 2px solid #d97706;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      z-index: 1030;
+    }
+
+    .book-container {
+      max-width: 860px;
+      margin: 25px auto 40px auto;
+      width: 100%;
+      padding: 0 15px;
+      flex-grow: 1;
+    }
+
+    .book-page {
+      background-color: var(--paper-bg);
+      color: var(--paper-text);
+      border: 1px solid var(--paper-border);
+      border-radius: 8px;
+      box-shadow: var(--paper-shadow);
+      padding: 55px 65px;
+      min-height: 980px;
+      font-family: var(--font-reading);
+      line-height: 1.85;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    @media (max-width: 768px) {
+      .book-page {
+        padding: 30px 22px;
+      }
+    }
+
+    .page-header-mark {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.6;
+      border-bottom: 1px solid var(--paper-border);
+      padding-bottom: 10px;
+      margin-bottom: 35px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .page-footer-mark {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8rem;
+      opacity: 0.6;
+      border-top: 1px solid var(--paper-border);
+      padding-top: 15px;
+      margin-top: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .toc-item {
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: all 0.2s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--paper-text);
+      text-decoration: none;
+    }
+
+    .toc-item:hover, .toc-item.active {
+      background-color: rgba(217, 119, 6, 0.15);
+      color: #d97706;
+      font-weight: 600;
+    }
+
+    .btn-reader {
+      color: rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      font-size: 0.85rem;
+    }
+
+    .btn-reader:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.2);
+    }
+  </style>
+</head>
+<body id="readerBody">
+
+  <!-- Reader Header Navigation -->
+  <header class="reader-navbar sticky-top">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+      
+      <!-- Left: Back & Title -->
+      <div class="d-flex align-items-center gap-3">
+        <a href="<%= backUrl %>" class="btn btn-reader rounded-pill px-3 py-1">
+          <i class="bi bi-arrow-left me-1"></i> Kembali
+        </a>
+        <div class="d-none d-sm-block">
+          <div class="fw-bold text-white lh-1 text-truncate" style="max-width: 380px;">
+            <i class="bi bi-book-half text-warning me-1"></i> <%= book.judul %>
+          </div>
+          <small class="text-white-50" style="font-size: 0.72rem;">
+            <%= book.pengarang || 'Kemendikbudristek' %> • <%= book.lokasi_rak || 'Rak Koleksi Digital' %>
+          </small>
+        </div>
+      </div>
+
+      <!-- Center & Right: Controls -->
+      <div class="d-flex align-items-center gap-2">
+        <!-- Button Table of Contents Drawer -->
+        <button class="btn btn-reader rounded-pill px-3 py-1" data-bs-toggle="offcanvas" data-bs-target="#offcanvasTOC">
+          <i class="bi bi-list-columns-reverse me-1"></i> Daftar Isi
+        </button>
+
+        <!-- Font Size Switcher -->
+        <div class="btn-group rounded-pill" role="group">
+          <button type="button" class="btn btn-reader py-1 px-2" onclick="changeFontSize(-1)" title="Perkecil Font">A-</button>
+          <button type="button" class="btn btn-reader py-1 px-2" onclick="resetFontSize()" title="Font Normal">A</button>
+          <button type="button" class="btn btn-reader py-1 px-2" onclick="changeFontSize(1)" title="Perbesar Font">A+</button>
+        </div>
+
+        <!-- Theme Switcher -->
+        <div class="dropdown">
+          <button class="btn btn-reader rounded-pill px-2 py-1 dropdown-toggle" type="button" data-bs-toggle="dropdown">
+            <i class="bi bi-palette"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+            <li><button class="dropdown-item py-2" onclick="setTheme('default')"><i class="bi bi-brightness-high me-2 text-warning"></i> Putih Bersih (Default)</button></li>
+            <li><button class="dropdown-item py-2" onclick="setTheme('sepia')"><i class="bi bi-cup-hot me-2 text-primary"></i> Sepia (Kertas Buku Kalem)</button></li>
+            <li><button class="dropdown-item py-2" onclick="setTheme('dark')"><i class="bi bi-moon-stars me-2 text-secondary"></i> Mode Malam (Dark)</button></li>
+          </ul>
+        </div>
+
+        <button class="btn btn-warning rounded-pill px-3 py-1 fw-bold text-dark d-none d-md-inline-block" onclick="window.print()">
+          <i class="bi bi-printer me-1"></i> Cetak / PDF
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Reader Body Container -->
+  <main class="book-container">
+    
+    <!-- Halaman 1: Cover & Info Edisi Resmi -->
+    <div class="book-page" id="page-1">
+      <div class="page-header-mark">
+        <span>Perpustakaan SMA Negeri 5 Kupang</span>
+        <span>Edisi Digital Resmi Kurikulum Merdeka</span>
+      </div>
+
+      <div class="text-center py-4">
+        <% if (book.cover) { %>
+          <img src="<%= book.cover %>" alt="Cover" class="img-fluid rounded-3 shadow mb-4" style="max-height: 320px; object-fit: cover;">
+        <% } %>
+        <h2 class="fw-bold mb-2" style="letter-spacing: -0.5px;"><%= book.judul %></h2>
+        <h5 class="text-secondary fw-normal mb-4"><%= book.pengarang || 'Tim Penulis Buku Sekolah' %></h5>
+
+        <div class="d-inline-flex flex-wrap gap-2 justify-content-center mb-4">
+          <span class="badge bg-primary px-3 py-2 rounded-pill font-monospace">ISBN: <%= book.isbn || '978-602-244-xxx-x' %></span>
+          <span class="badge bg-secondary px-3 py-2 rounded-pill"><%= book.nama_kategori || 'Buku Teks Utama' %></span>
+          <span class="badge bg-dark px-3 py-2 rounded-pill">Tahun Terbit: <%= book.tahun_terbit || '2024' %></span>
+        </div>
+
+        <div class="p-4 rounded-3 border text-start bg-light bg-opacity-25 my-4" style="font-size: 0.95rem; font-family: 'Plus Jakarta Sans', sans-serif;">
+          <h6 class="fw-bold text-dark mb-2"><i class="bi bi-info-circle-fill text-primary me-2"></i>Informasi Hak Cipta & Penerbitan</h6>
+          <p class="mb-1 text-secondary">Diterbitkan oleh: <strong><%= book.penerbit || 'Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi RI' %></strong></p>
+          <p class="mb-1 text-secondary">Lokasi Fisik: <strong><%= book.lokasi_rak || 'Rak Perpustakaan SMAN 5 Kupang' %></strong></p>
+          <p class="mb-0 text-secondary">Hak Cipta dilindungi Undang-Undang. Digunakan untuk keperluan pendidikan di lingkungan SMA Negeri 5 Kupang.</p>
+        </div>
+      </div>
+
+      <div class="page-footer-mark">
+        <span>Hak Cipta Kemendikbudristek & SMAN 5 Kupang • (Sampel Pratinjau Bab)</span>
+        <span>Halaman 1 dari 5 (Mendukung Full PDF Ratusan Hal)</span>
+      </div>
+    </div>
+
+    <!-- Halaman 2: Kata Pengantar & Peta Capaian Pembelajaran -->
+    <div class="book-page d-none" id="page-2">
+      <div class="page-header-mark">
+        <span><%= book.judul %></span>
+        <span>Peta Konsep & Capaian Pembelajaran</span>
+      </div>
+
+      <h3 class="fw-bold mb-3 border-bottom pb-2">Kata Pengantar & Capaian Pembelajaran</h3>
+      
+      <p class="mb-3">
+        Puji syukur kami panjatkan kepada Tuhan Yang Maha Esa atas tersusunnya bahan ajar digital terpadu untuk mata pelajaran <strong><%= book.judul %></strong>. Bahan pembelajaran ini disusun selaras dengan penerapan Kurikulum Merdeka di SMA Negeri 5 Kupang guna membekali peserta didik dengan kecakapan abad ke-21, kemampuan berpikir kritis, serta penguatan Profil Pelajar Pancasila.
+      </p>
+
+      <div class="p-3 my-4 rounded-3 border-start border-4 border-primary bg-light bg-opacity-50" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+        <h6 class="fw-bold text-primary mb-2"><i class="bi bi-compass me-2"></i>Capaian Pembelajaran Utama (Fase E & F)</h6>
+        <ul class="mb-0 small text-secondary ps-3">
+          <li>Memahami konsep dasar keilmuan dan keterkaitannya dengan kehidupan nyata masyarakat Kota Kupang dan Nusa Tenggara Timur.</li>
+          <li>Mengembangkan literasi kritis melalui penelaahan studi kasus kontekstual dan pemecahan masalah kolaboratif.</li>
+          <li>Mengaplikasikan pengetahuan teoritis dalam bentuk refleksi mandiri serta proyek berbasis aksi nyata di lingkungan sekolah.</li>
+        </ul>
+      </div>
+
+      <p class="mb-3">
+        Buku ini dirancang secara sistematis dengan menyajikan sintesis materi, ilustrasi kontekstual, studi kasus terapan, serta uji kompetensi formatif. Semoga edisi digital ini dapat mendukung terciptanya ekosistem belajar yang mandiri, fleksibel, dan bermakna.
+      </p>
+
+      <div class="text-end mt-4 font-monospace small">
+        Kupang, 2026<br>
+        <strong>Tim Pengembang Kurikulum SMAN 5 Kupang</strong>
+      </div>
+
+      <div class="page-footer-mark">
+        <span>Capaian Pembelajaran</span>
+        <span>Halaman 2 dari 5</span>
+      </div>
+    </div>
+
+    <!-- Halaman 3: Pembahasan Materi Inti Bab 1 -->
+    <div class="book-page d-none" id="page-3">
+      <div class="page-header-mark">
+        <span>Bab I: Konsep Dasar & Eksplorasi Keilmuan</span>
+        <span><%= book.judul %></span>
+      </div>
+
+      <div class="badge bg-warning text-dark px-3 py-1 rounded-pill mb-2 fw-bold font-monospace" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+        BAB I • PEMBAHASAN MATERI
+      </div>
+      <h3 class="fw-bold mb-4">Konsep Inti, Fenomena, dan Landasan Teori</h3>
+
+      <h5 class="fw-bold text-dark mt-4 mb-2">1.1 Ringkasan Materi & Sinopsis Pelajaran</h5>
+      <p class="mb-3">
+        <%= book.deskripsi || 'Pembahasan materi pada bab ini mengajak peserta didik untuk memahami pilar-pilar utama kajian keilmuan secara komprehensif. Melalui perpaduan antara penalaran analitis dan eksplorasi empiris, murid diharapkan mampu mengidentifikasi pola, relasi sebab-akibat, serta dinamika yang berkembang.' %>
+      </p>
+
+      <h5 class="fw-bold text-dark mt-4 mb-2">1.2 Karakteristik & Penerapan Prinsip Keilmuan</h5>
+      <p class="mb-3">
+        Dalam praktiknya di kehidupan sehari-hari, disiplin ilmu ini memiliki karakteristik interdisipliner. Penerapan konsep tidak hanya berhenti pada hafalan teoritis, melainkan menuntut pemahaman terhadap parameter operasional, etika keilmuan, dan pertimbangan keberlanjutan sosial kemasyarakatan.
+      </p>
+
+      <div class="p-3 my-4 rounded-3 border bg-light bg-opacity-50" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+        <h6 class="fw-bold text-dark mb-2"><i class="bi bi-lightbulb-fill text-warning me-2"></i>Poin Refleksi Kunci:</h6>
+        <p class="small text-secondary mb-0">
+          "Pengetahuan sejati lahir ketika murid tidak sekadar menerima informasi secara pasif, melainkan mampu mengonstruksi pemahaman melalui penyelidikan mandiri dan interaksi aktif bersama guru serta rekan sejawat."
+        </p>
+      </div>
+
+      <div class="page-footer-mark">
+        <span>Bab I • Materi Inti</span>
+        <span>Halaman 3 dari 5</span>
+      </div>
+    </div>
+
+    <!-- Halaman 4: Lembar Aktivitas & Studi Kasus Terapan -->
+    <div class="book-page d-none" id="page-4">
+      <div class="page-header-mark">
+        <span>Aktivitas Belajar Mandiri</span>
+        <span>Studi Kasus Kontekstual SMAN 5 Kupang</span>
+      </div>
+
+      <div class="badge bg-success text-white px-3 py-1 rounded-pill mb-2 fw-bold font-monospace" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+        LEMBAR AKTIVITAS MURID
+      </div>
+      <h3 class="fw-bold mb-4">Studi Kasus & Eksplorasi Kelompok</h3>
+
+      <p class="mb-3">
+        Kerjakan aktivitas terpadu berikut secara mandiri atau bersama kelompok belajar di ruang perpustakaan SMA Negeri 5 Kupang:
+      </p>
+
+      <div class="border rounded-4 p-4 my-3 bg-light bg-opacity-25" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+        <h6 class="fw-bold text-dark mb-2"><i class="bi bi-pencil-square text-primary me-2"></i>Instruksi Tugas Mandiri (Portofolio Digital):</h6>
+        <ol class="small text-secondary mb-0 ps-3 lh-lg">
+          <li>Identifikasi 3 (tiga) fenomena nyata di lingkungan Kota Kupang yang mencerminkan materi pembelajaran pada bab ini.</li>
+          <li>Analisis faktor pemicu serta dampak yang ditimbulkan terhadap aspek akademis dan sosial kemasyarakatan.</li>
+          <li>Rumuskan solusi berbasis data dan susun dalam laporan ringkas 1 (satu) halaman folio atau presentasi digital.</li>
+          <li>Diskusikan hasil analisis Anda bersama guru pendamping di jam pelajaran berikutnya.</li>
+        </ol>
+      </div>
+
+      <h5 class="fw-bold text-dark mt-4 mb-2">Rubrik Penilaian Mandiri</h5>
+      <div class="table-responsive my-3" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem;">
+        <table class="table table-bordered align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Kriteria Evaluasi</th>
+              <th>Skor Maksimal</th>
+              <th>Deskripsi Kinerja</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ketepatan Konsep</td>
+              <td>40 Poin</td>
+              <td>Mampu menguraikan teori dengan tepat dan sistematis.</td>
+            </tr>
+            <tr>
+              <td>Konteks Lokalitas NTT</td>
+              <td>35 Poin</td>
+              <td>Mampu mengaitkan contoh kasus dengan kearifan lokal.</td>
+            </tr>
+            <tr>
+              <td>Refleksi Kritis</td>
+              <td>25 Poin</td>
+              <td>Menyajikan rekomendasi solusi yang orisinal dan solutif.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="page-footer-mark">
+        <span>Aktivitas Mandiri</span>
+        <span>Halaman 4 dari 5</span>
+      </div>
+    </div>
+
+    <!-- Halaman 5: Rangkuman & Evaluasi Uji Kompetensi -->
+    <div class="book-page d-none" id="page-5">
+      <div class="page-header-mark">
+        <span>Rangkuman & Evaluasi</span>
+        <span>Perpustakaan SMA Negeri 5 Kupang</span>
+      </div>
+
+      <div class="badge bg-primary text-white px-3 py-1 rounded-pill mb-2 fw-bold font-monospace" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+        RANGKUMAN & UJI KOMPETENSI
+      </div>
+      <h3 class="fw-bold mb-4">Rangkuman Materi & Evaluasi Pembelajaran</h3>
+
+      <div class="p-3 my-3 rounded-3 border-start border-4 border-warning bg-light bg-opacity-50" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+        <h6 class="fw-bold text-dark mb-2">Ikhtisar Pembelajaran:</h6>
+        <p class="small text-secondary mb-0">
+          Penguasaan materi buku <strong><%= book.judul %></strong> menjadi fondasi esensial bagi murid SMA Negeri 5 Kupang untuk memperkuat daya saing akademis dan integritas literasi digital. Pemahaman mendalam diperoleh melalui keseimbangan membaca bahan bacaan fisik dan eksplorasi sumber daya digital resmi.
+        </p>
+      </div>
+
+      <h5 class="fw-bold text-dark mt-4 mb-3">Uji Pemahaman Singkat:</h5>
+      <div class="small text-secondary mb-4 lh-lg" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+        <p class="mb-2"><strong>1.</strong> Jelaskan kesimpulan terpenting yang Anda peroleh setelah menelaah pokok bahasan bab ini!</p>
+        <p class="mb-2"><strong>2.</strong> Bagaimana integrasi materi ini dapat mendukung peningkatan kompetensi belajar Anda di SMA Negeri 5 Kupang?</p>
+        <p class="mb-0"><strong>3.</strong> Berikan rekomendasi ulasan/rating buku ini di Portal Perpustakaan untuk membantu rekan murid lainnya!</p>
+      </div>
+
+      <div class="border-top pt-4 text-center mt-5" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+        <a href="<%= backUrl %>" class="btn btn-primary rounded-pill px-4 fw-semibold shadow-sm">
+          <i class="bi bi-check-circle-fill me-1"></i> Selesai Membaca • Kembali ke Katalog
+        </a>
+      </div>
+
+      <div class="page-footer-mark">
+        <span>Selesai Membaca</span>
+        <span>Halaman 5 dari 5</span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Bottom Reader Floating Navigation Bar -->
+  <footer class="bg-white border-top py-2 px-3 sticky-bottom shadow-lg" style="z-index: 1020;">
+    <div class="container d-flex justify-content-between align-items-center">
+      <button class="btn btn-outline-secondary rounded-pill px-3 btn-sm" id="btnPrevPage" onclick="prevPage()" disabled>
+        <i class="bi bi-chevron-left me-1"></i> Halaman Sebelumnya
+      </button>
+
+      <div class="text-center">
+        <span class="fw-bold text-dark small d-block" id="pageIndicatorText">Halaman 1 dari 5</span>
+        <small class="text-muted" style="font-size: 0.7rem;">*Mode Ringkasan Bab • File PDF Utuh dapat dimuat hingga ratusan halaman</small>
+      </div>
+
+      <button class="btn btn-primary rounded-pill px-3 btn-sm" id="btnNextPage" onclick="nextPage()">
+        Halaman Selanjutnya <i class="bi bi-chevron-right ms-1"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Offcanvas Drawer: Daftar Isi Interaktif -->
+  <div class="offcanvas offcanvas-start border-0 shadow-lg" tabindex="-1" id="offcanvasTOC" style="width: 340px;">
+    <div class="offcanvas-header bg-dark text-white p-3">
+      <h6 class="offcanvas-title fw-bold"><i class="bi bi-list-columns-reverse text-warning me-2"></i>Daftar Isi E-Book</h6>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body p-3">
+      <div class="small text-muted mb-3">Pilih bagian yang ingin Anda baca langsung:</div>
+      <div class="list-group list-group-flush">
+        <a class="toc-item active" onclick="goToPage(1)" data-bs-dismiss="offcanvas">
+          <span><i class="bi bi-bookmark-fill me-2 text-primary"></i> 1. Sampul & Edisi Resmi</span>
+          <span class="badge bg-light text-muted border">Hal 1</span>
+        </a>
+        <a class="toc-item" onclick="goToPage(2)" data-bs-dismiss="offcanvas">
+          <span><i class="bi bi-compass me-2 text-secondary"></i> 2. Capaian Pembelajaran</span>
+          <span class="badge bg-light text-muted border">Hal 2</span>
+        </a>
+        <a class="toc-item" onclick="goToPage(3)" data-bs-dismiss="offcanvas">
+          <span><i class="bi bi-journal-text me-2 text-warning"></i> 3. Materi Inti Bab I</span>
+          <span class="badge bg-light text-muted border">Hal 3</span>
+        </a>
+        <a class="toc-item" onclick="goToPage(4)" data-bs-dismiss="offcanvas">
+          <span><i class="bi bi-pencil-square me-2 text-success"></i> 4. Lembar Aktivitas Mandiri</span>
+          <span class="badge bg-light text-muted border">Hal 4</span>
+        </a>
+        <a class="toc-item" onclick="goToPage(5)" data-bs-dismiss="offcanvas">
+          <span><i class="bi bi-check2-all me-2 text-info"></i> 5. Rangkuman & Uji Pemahaman</span>
+          <span class="badge bg-light text-muted border">Hal 5</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    let currentPage = 1;
+    const totalPages = 5;
+    let currentFontSize = 100; // in percent
+
+    function updatePage() {
+      for (let i = 1; i <= totalPages; i++) {
+        const el = document.getElementById('page-' + i);
+        if (el) {
+          if (i === currentPage) {
+            el.classList.remove('d-none');
+          } else {
+            el.classList.add('d-none');
+          }
+        }
+      }
+      document.getElementById('pageIndicatorText').innerText = `Halaman ${currentPage} dari ${totalPages}`;
+      document.getElementById('btnPrevPage').disabled = (currentPage === 1);
+      document.getElementById('btnNextPage').disabled = (currentPage === totalPages);
+
+      // update TOC active
+      const tocItems = document.querySelectorAll('.toc-item');
+      tocItems.forEach((item, idx) => {
+        if (idx + 1 === currentPage) {
+          item.classList.add('active');
+        } else {
+          item.classList.remove('active');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextPage() {
+      if (currentPage < totalPages) {
+        currentPage++;
+        updatePage();
+      }
+    }
+
+    function prevPage() {
+      if (currentPage > 1) {
+        currentPage--;
+        updatePage();
+      }
+    }
+
+    function goToPage(pg) {
+      currentPage = pg;
+      updatePage();
+    }
+
+    function setTheme(theme) {
+      const body = document.getElementById('readerBody');
+      body.classList.remove('theme-sepia', 'theme-dark');
+      if (theme === 'sepia') body.classList.add('theme-sepia');
+      if (theme === 'dark') body.classList.add('theme-dark');
+    }
+
+    function changeFontSize(delta) {
+      currentFontSize = Math.max(80, Math.min(140, currentFontSize + (delta * 10)));
+      document.querySelectorAll('.book-page').forEach(el => {
+        el.style.fontSize = currentFontSize + '%';
+      });
+    }
+
+    function resetFontSize() {
+      currentFontSize = 100;
+      document.querySelectorAll('.book-page').forEach(el => {
+        el.style.fontSize = '100%';
+      });
+    }
+
+    // Keyboard shortcuts: Arrow Left / Arrow Right
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') nextPage();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevPage();
+    });
+  </script>
+</body>
+</html>

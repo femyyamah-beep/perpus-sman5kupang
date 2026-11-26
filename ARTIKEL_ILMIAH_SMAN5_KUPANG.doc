@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+  <meta charset='utf-8'>
+  <title>Artikel Ilmiah - Perpustakaan SMAN 5 Kupang</title>
+  <style>
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000;
+      margin: 2.5cm 2cm 2.5cm 2.5cm;
+    }
+    h1 {
+      font-size: 14pt;
+      font-weight: bold;
+      text-align: center;
+      text-transform: uppercase;
+      margin-bottom: 18pt;
+      line-height: 1.3;
+    }
+    .authors {
+      text-align: center;
+      font-weight: bold;
+      font-size: 11pt;
+      margin-bottom: 4pt;
+    }
+    .affiliation {
+      text-align: center;
+      font-size: 10pt;
+      font-style: italic;
+      margin-bottom: 2pt;
+    }
+    .email {
+      text-align: center;
+      font-size: 9.5pt;
+      font-family: Arial, sans-serif;
+      margin-bottom: 18pt;
+    }
+    .abstract-box {
+      margin: 12pt 0;
+      padding: 10pt 15pt;
+      border-top: 1pt solid #000;
+      border-bottom: 1pt solid #000;
+      font-size: 10pt;
+      text-align: justify;
+      line-height: 1.35;
+    }
+    .abstract-title {
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 4pt;
+      font-size: 10.5pt;
+    }
+    .keywords {
+      margin-top: 6pt;
+      font-weight: bold;
+      font-size: 9.5pt;
+    }
+    h2 {
+      font-size: 12pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-top: 16pt;
+      margin-bottom: 6pt;
+      border-bottom: 1pt solid #ccc;
+      padding-bottom: 2pt;
+    }
+    h3 {
+      font-size: 11.5pt;
+      font-weight: bold;
+      margin-top: 12pt;
+      margin-bottom: 4pt;
+    }
+    p {
+      text-align: justify;
+      text-indent: 1cm;
+      margin-bottom: 6pt;
+      margin-top: 0;
+    }
+    ul, ol {
+      margin-top: 0;
+      margin-bottom: 6pt;
+      padding-left: 1.2cm;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12pt 0;
+      font-size: 10pt;
+    }
+    th, td {
+      border: 1pt solid #000;
+      padding: 6pt;
+      vertical-align: top;
+    }
+    th {
+      background-color: #f2f2f2;
+      font-weight: bold;
+      text-align: center;
+    }
+    .caption {
+      font-weight: bold;
+      font-size: 10pt;
+      margin-bottom: 4pt;
+      text-align: left;
+    }
+    .ref-item {
+      padding-left: 24pt;
+      text-indent: -24pt;
+      font-size: 10.5pt;
+      margin-bottom: 5pt;
+      text-align: justify;
+    }
+  </style>
+</head>
+<body>
+
+<h1>PERANCANGAN DAN PEMBANGUNAN SISTEM INFORMASI PENGELOLAAN PERPUSTAKAAN BERBASIS WEB PADA SMA NEGERI 5 KUPANG</h1>
+
+<div class="authors">Agnes Novianti Filonena Wungo<sup>1*</sup>, Maria Kartika Pandirot<sup>2</sup>, Femilia Laki Amah<sup>3</sup></div>
+<div class="affiliation">Program Studi Ilmu Komputer, Fakultas Sains dan Teknik, Universitas Nusa Cendana</div>
+<div class="affiliation">Jl. Adisucipto Penfui, Kupang, Nusa Tenggara Timur, Indonesia</div>
+<div class="email">Email korespondensi*: wungonesti@gmail.com, marianapandeirot523@gmail.com, femyyamah@gmail.com</div>
+
+<div class="abstract-box">
+  <div class="abstract-title">ABSTRAK</div>
+  Perpustakaan SMA Negeri 5 Kupang memegang peranan krusial dalam menunjang implementasi Kurikulum Merdeka bagi lebih dari seribu siswa dan tenaga pendidik. Berdasarkan observasi langsung, pengelolaan sirkulasi bahan pustaka masih menghadapi sejumlah kendala mendasar, di antaranya pencatatan ganda melalui kartu kuning sirkulasi perorangan dan buku agenda manual untuk peminjaman paket pelajaran rombongan belajar (kelas), potensi penumpukan pengembalian buku serentak saat jam pelajaran berakhir, ketiadaan sistem pemesanan (<em>booking</em>) buku mandiri, ketergantungan pada nomor anggota lokal yang membebani siswa, serta kebijakan sekolah yang melarang pengenaan denda uang sehingga memerlukan sanksi alternatif fungsional. Penelitian ini bertujuan untuk merancang dan membangun Sistem Informasi Pengelolaan Perpustakaan Berbasis Web pada SMA Negeri 5 Kupang yang adaptif terhadap kebutuhan operasional nyata sekolah. Pengembangan sistem menerapkan model <em>System Development Life Cycle</em> (SDLC) <em>Waterfall</em>, meliputi analisis kebutuhan, perancangan diagram alir (<em>flowchart</em>) dan relasi entitas (<em>ERD</em>), implementasi berbasis Node.js, Express.js, Bootstrap 5, dan basis data relasional, serta pengujian menggunakan <em>Black Box Testing</em>. Sistem yang dibangun berhasil mengintegrasikan inovasi penting: (1) portal otentikasi tunggal berbasis 10 digit NISN nasional bagi siswa dan multi-user bagi staf perpustakaan; (2) dual model sirkulasi yang memfasilitasi pinjam mandiri dan pinjam paket kelas dengan fitur konfirmasi massal; (3) reservasi mandiri daring dengan toleransi pengambilan 2–3 hari kerja; (4) penegakan sanksi edukatif non-finansial berbasis skor kedisiplinan dan evaluasi sentimen perilaku pemustaka; (5) kesiapan repositori pembaca digital (<em>in-app e-book reader</em>); serta (6) modul verifikasi otomatis penerbitan Surat Keterangan Bebas Perpustakaan sebagai prasyarat wajib kelulusan. Hasil pengujian <em>Black Box</em> menunjukkan seluruh fungsi berjalan 100% valid, sehingga sistem ini terbukti mampu meningkatkan efisiensi, akurasi data sirkulasi, dan kualitas layanan literasi di SMA Negeri 5 Kupang.
+  <div class="keywords"><strong>Kata Kunci:</strong> Sistem Informasi Perpustakaan, Berbasis Web, SMA Negeri 5 Kupang, Sirkulasi Paket Kelas, Reservasi Mandiri, Surat Bebas Perpustakaan.</div>
+</div>
+
+<div class="abstract-box">
+  <div class="abstract-title">ABSTRACT</div>
+  <em>The library of SMA Negeri 5 Kupang plays a vital role in supporting the Kurikulum Merdeka implementation for over a thousand students and educators. Direct observations revealed that circulation management still encounters fundamental challenges, including dual manual records utilizing individual yellow circulation cards alongside class-package loan logbooks, traffic bottlenecks during bulk book returns at the end of class periods, the absence of independent book reservation channels, reliance on redundant local membership numbers, and school regulations prohibiting monetary overdue fines which necessitate educational functional penalties. This study aims to design and develop a Web-Based Library Management Information System at SMA Negeri 5 Kupang tailored to authentic operational requirements. The development method applies the Waterfall System Development Life Cycle (SDLC), encompassing requirements analysis, flowchart and entity-relationship modeling (ERD), implementation with Node.js, Express.js, Bootstrap 5, and relational databases, as well as verification using Black Box Testing. The resulting system successfully integrates key innovations: (1) a unified single-door authentication portal based on 10-digit National Student Identification Numbers (NISN) for students and multi-user access for library staff; (2) dual circulation models accommodating individual loans and class-package loans equipped with batch-return features; (3) self-service online book reservation with a 2-to-3-day pickup tolerance; (4) non-monetary behavioral discipline scoring and patron sentiment tracking; (5) built-in offline-ready digital e-book reader modules; and (6) automated eligibility locking for official Library Clearance Certificates required for graduation. Black Box testing verified that all operational test cases achieved 100% validity, proving that the system significantly improves circulation accuracy, operational efficiency, and literacy service quality at SMA Negeri 5 Kupang.</em>
+  <div class="keywords"><strong>Keywords:</strong> <em>Library Information System, Web-Based, SMA Negeri 5 Kupang, Class-Package Circulation, Book Reservation, Library Clearance Certificate.</em></div>
+</div>
+
+<h2>1. PENDAHULUAN</h2>
+<p>Perpustakaan sekolah merupakan salah satu sarana pendukung kegiatan belajar mengajar yang berperan dalam menyediakan sumber informasi dan bahan bacaan bagi siswa maupun tenaga pendidik. Pengelolaan perpustakaan yang baik diperlukan agar koleksi buku dapat dimanfaatkan secara optimal dan pelayanan kepada pengguna berjalan dengan tertib. Undang-Undang Republik Indonesia Nomor 43 Tahun 2007 tentang Perpustakaan menjelaskan fungsi perpustakaan sebagai wahana pendidikan, penelitian, pelestarian, informasi, dan rekreasi untuk meningkatkan kecerdasan dan keberdayaan bangsa [1]. Oleh karena itu, pengelolaan perpustakaan sekolah perlu dilakukan secara teratur, terutama dalam pendataan buku, pencatatan peminjaman dan pengembalian, serta penyediaan informasi koleksi.</p>
+
+<p>Dalam pelaksanaannya, pengelolaan perpustakaan melibatkan berbagai aktivitas yang saling berkaitan, mulai dari pencatatan transaksi hingga penyusunan laporan. Penelitian Putri, Rini, dan Pratama menunjukkan bahwa sistem informasi perpustakaan berbasis web dapat membantu petugas dalam mengelola peminjaman, pengembalian, dan pembuatan laporan yang sebelumnya dilakukan secara manual [2]. Hal ini menunjukkan bahwa pemanfaatan teknologi informasi dapat membantu membuat proses pengelolaan perpustakaan menjadi lebih terstruktur dan efisien. Selain itu, penelitian Munawaroh dkk. menunjukkan bahwa sistem informasi perpustakaan berbasis website dapat mendukung pengelolaan data perpustakaan, transaksi peminjaman dan pengembalian, serta penyusunan laporan secara terkomputerisasi [3]. Penerapan sistem informasi tersebut dapat membantu petugas dalam menjalankan pelayanan perpustakaan. Dengan demikian, sistem berbasis web dapat menjadi salah satu alternatif untuk mendukung pengelolaan perpustakaan sesuai dengan kebutuhan institusi.</p>
+
+<p>Kebutuhan terhadap sistem informasi perpustakaan juga berkaitan dengan kemudahan pengguna dalam menemukan informasi koleksi buku. Penelitian Sari, Muthia, dan Putri membahas perancangan sistem informasi perpustakaan berbasis web untuk mendukung pengelolaan dan akses informasi perpustakaan [4]. Sementara itu, penelitian Sukma dkk. membahas pengembangan sistem informasi perpustakaan berbasis web untuk mendukung efisiensi layanan peminjaman dan pengembalian buku [5]. Penelitian-penelitian tersebut menjadi referensi dalam merancang sistem yang tidak hanya membantu petugas mengelola data, tetapi juga mendukung kebutuhan pengguna dalam memperoleh informasi perpustakaan.</p>
+
+<p>Meskipun demikian, penerapan sistem otomasi perpustakaan di SMA Negeri 5 Kupang menghadapi sejumlah tantangan operasional spesifik yang belum terjawab oleh sistem informasi perpustakaan umum. Berdasarkan observasi lapangan langsung dan koordinasi bersama pengelola perpustakaan sekolah, ditemukan enam permasalahan utama: (1) Adanya dualisme sirkulasi fisik, yaitu peminjaman mandiri perorangan yang dicatat pada kartu kuning manual dan peminjaman paket buku pelajaran rombongan belajar (kelas) yang dicatat pada buku register agenda; (2) Terjadinya penumpukan pengembalian massal puluhan kelas pada akhir jam pelajaran yang memicu antrean panjang dan potensi salah hitung eksemplar; (3) Ketiadaan fitur reservasi mandiri secara daring sehingga siswa harus berulang kali memeriksa ketersediaan fisik buku di rak; (4) Penggunaan nomor anggota lokal yang membebani daya ingat siswa alih-alih menggunakan Nomor Induk Siswa Nasional (NISN); (5) Kebijakan sekolah yang meniadakan denda finansial sehingga menuntut sanksi edukatif fungsional sebagai kontrol kedisiplinan; (6) Kebutuhan penerbitan Surat Keterangan Bebas Perpustakaan sebagai syarat wajib kelulusan ijazah yang memerlukan validasi otomatis terhadap tanggungan pinjaman atau kerusakan buku; serta (7) Kesiapan repositori buku digital (e-book) interaktif.</p>
+
+<p>Berdasarkan kebutuhan tersebut, penelitian ini bertujuan untuk merancang dan membangun sistem informasi pengelolaan perpustakaan berbasis web pada SMA Negeri 5 Kupang yang adaptif terhadap kebutuhan operasional sekolah. Sistem ini diharapkan dapat membantu petugas dalam mengelola data dan aktivitas perpustakaan secara lebih terstruktur, memudahkan siswa dalam mencari dan melakukan reservasi buku, menegakkan kedisiplinan non-finansial, memfasilitasi pembacaan e-book secara mandiri, serta mengamankan penerbitan Surat Bebas Perpustakaan secara akurat.</p>
+
+<h2>2. METODE PENELITIAN</h2>
+<p>Penelitian ini dilaksanakan di Perpustakaan SMA Negeri 5 Kupang, Jalan Thamrin No. 7, Oebobo, Kota Kupang, Nusa Tenggara Timur, mulai bulan September hingga Oktober 2026. Teknik pengumpulan data memadukan observasi langsung terhadap alur sirkulasi rak buku, wawancara mendalam bersama Kepala Perpustakaan (Bpk. Laurensius H. Huler) beserta staf sirkulasi, serta studi dokumentasi terhadap kartu sirkulasi kuning siswa dan buku catatan pinjam kelas.</p>
+
+<p>Pengembangan perangkat lunak menerapkan model <em>System Development Life Cycle</em> (SDLC) <em>Waterfall</em> [6], yang tersusun atas lima tahapan terstruktur:</p>
+<ol>
+  <li><strong>Analisis Kebutuhan (Requirements Analysis):</strong> Mengidentifikasi kebutuhan fungsional pustakawan (manajemen katalog dan eksemplar, sirkulasi mandiri, sirkulasi paket kelas, verifikasi reservasi booking, audit log keamanan, rekapitulasi laporan) dan kebutuhan fungsional pemustaka (login NISN tanpa kata sandi, pencarian katalog OPAC, reservasi mandiri 24 jam, pembaca e-book terintegrasi, pemantauan skor kedisiplinan, dan cetak Surat Bebas Perpustakaan).</li>
+  <li><strong>Perancangan Sistem (System Design):</strong> Merancang alur logika menggunakan diagram alir (<em>flowchart</em>) serta pemodelan basis data konseptual dan fisik melalui <em>Entity Relationship Diagram</em> (ERD) yang mengaitkan 11 entitas relasional utama.</li>
+  <li><strong>Implementasi Sistem (Implementation / Coding):</strong> Mengembangkan aplikasi menggunakan arsitektur <em>Model-View-Controller</em> (MVC) berbasis Node.js dan Express.js, tampilan antarmuka responsif Bootstrap 5.3 dan Embedded JavaScript (EJS), serta pangkalan data relasional.</li>
+  <li><strong>Pengujian Sistem (Testing):</strong> Menguji seluruh fungsionalitas sistem menggunakan metode <em>Black Box Testing</em> untuk memvalidasi kesesuaian antara masukan dan keluaran sistem.</li>
+</ol>
+
+<h2>3. HASIL DAN PEMBAHASAN</h2>
+
+<h3>3.1 Analisis dan Arsitektur Alur Sistem</h3>
+<p>Arsitektur sistem dibangun untuk menyederhanakan akses pemustaka sekaligus memperketat pengawasan pustakawan. Pada modul otentikasi, pintu masuk disatukan dalam rute <code>/auth/login</code>. Sistem secara otomatis mendeteksi apakah identitas yang diinput merupakan akun petugas (wajib verifikasi kata sandi terenkripsi <code>bcrypt</code>) atau NISN siswa (siswa langsung masuk ke area mandiri tanpa beban menghafal kata sandi). Apabila pengguna mencoba mengakses rute terlarang di luar hak aksesnya, sistem secara otomatis menolak akses (HTTP 403) dan mencatat alamat IP, waktu, serta identitas pelaku ke dalam tabel audit keamanan (<em>audit log</em>).</p>
+
+<h3>3.2 Implementasi Fitur Inovasi Perpustakaan SMAN 5 Kupang</h3>
+<p>Sistem berhasil mengimplementasikan enam fitur unggulan utama:</p>
+<ul>
+  <li><strong>Sirkulasi Paket Kelas & Pengembalian Massal:</strong> Memfasilitasi pencatatan peminjaman buku paket pelajaran untuk jam mengajar guru dengan atribut: nama murid, kelas rombel, judul buku, guru pengajar, dan kuantitas eksemplar. Fitur <em>Batch Return</em> memungkinkan petugas mengonfirmasi pengembalian buku dari puluhan kelas secara serentak hanya dengan sekali klik tanpa penumpukan antrean.</li>
+  <li><strong>Reservasi Mandiri Siswa (Shopee-Style Booking):</strong> Siswa dapat memesan buku secara mandiri dari portal gawai mereka kapan saja. Durasi masa pinjam resmi (7 hari) baru mulai berjalan saat buku fisik diambil di meja perpustakaan, dengan batas toleransi pengambilan 2–3 hari kerja sebelum dibatalkan otomatis oleh sistem.</li>
+  <li><strong>Sanksi Kedisiplinan Non-Finansial:</strong> Menghapus denda uang tunai (denda = Rp 0) sesuai aturan SMA Negeri 5 Kupang, digantikan oleh pemotongan poin kedisiplinan (-5 poin/hari terlambat dari modal 100 poin), evaluasi sentimen perilaku (<em>Positif / Perlu Pembinaan</em>), serta penguncian otomatis hak peminjaman baru bagi siswa yang menunggak atau memiliki penanda buku rusak (<em>flag kerusakan</em>).</li>
+  <li><strong>Modul Pembaca E-Book Digital Mandiri:</strong> Menyediakan sarana pembacaan buku teks Kurikulum Merdeka Fase E & F secara utuh di dalam peramban web tanpa kendala galat domain eksternal (<em>NXDOMAIN</em>), dilengkapi laci daftar isi, pengatur tema kertas, dan ukuran huruf.</li>
+  <li><strong>Verifikasi Otomatis Surat Bebas Perpustakaan:</strong> Menerbitkan Surat Keterangan Bebas Perpustakaan berformat dinas resmi untuk pengambilan ijazah kelulusan, yang secara otomatis terkunci rapat jika siswa masih memiliki tanggungan buku pinjaman aktif atau tanggungan buku rusak.</li>
+</ul>
+
+<h3>3.3 Pengujian Sistem (Black Box Testing)</h3>
+<p>Pengujian fungsionalitas dilakukan terhadap seluruh skenario operasional penting. Hasil pengujian disajikan pada Tabel 1 di bawah ini.</p>
+
+<div class="caption"><strong>Tabel 1. Rangkuman Hasil Pengujian Fungsionalitas Sistem (Black Box Testing)</strong></div>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 5%;">No</th>
+      <th style="width: 25%;">Fitur yang Diuji</th>
+      <th style="width: 35%;">Skenario & Masukan Uji</th>
+      <th style="width: 25%;">Hasil yang Diharapkan</th>
+      <th style="width: 10%;">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">1</td>
+      <td>Login Petugas Multi-User</td>
+      <td>Input username staf dan kata sandi valid</td>
+      <td>Masuk ke Dashboard Manajemen Admin</td>
+      <td align="center"><strong>Valid</strong></td>
+    </tr>
+    <tr>
+      <td align="center">2</td>
+      <td>Login Mandiri Siswa</td>
+      <td>Input 10 digit NISN siswa nasional tanpa sandi</td>
+      <td>Langsung masuk ke Area Mandiri Siswa</td>
+      <td align="center"><strong>Valid</strong></td>
+    </tr>
+    <tr>
+      <td align="center">3</td>
+      <td>Keamanan & Audit Log</td>
+      <td>Upaya akses siswa ke rute admin <code>/petugas</code></td>
+      <td>Akses ditolak (403) & terekam di audit trail</td>
+      <td align="center"><strong>Valid</strong></td>
+    </tr>
+    <tr>
+      <td align="center">4</td>
+      <td>Sirkulasi Paket Kelas</td>
+      <td>Input peminjaman kelas, murid, guru, & jumlah</td>
+      <td>Catatan tersimpan dengan status di kelas</td>
+      <td align="center"><strong>Valid</strong></td>
+    </tr>
+    <tr>
+      <td align="center">5</td>
+      <td>Pengembalian Massal Rombel</td>
+      <td>Centang multi-kelas saat jam pulang sekolah</td>
+      <td>Seluruh kelas terkonfirmasi kembali serentak</td>
+      <td align="center"><strong>Valid</strong></td>
+    </tr>
+    <tr>
+      <td align="center">6</td>
+      <td>Reservasi Mandiri Siswa</td>
+      <td>Siswa memesan buku dari katalog OPAC daring</td>
+      <td>Masuk antrean booking (toleransi 2 hari)</td>
+      <td align="center"><strong>Valid</strong></td>
+    </tr>
+    <tr>
+      <td align="center">7</td>
+      <td>Konfirmasi Handover Buku</td>
+      <td>Petugas klik "Serahkan Buku" pada booking</td>
+      <td>Masa pinjam 7 hari resmi aktif terhitung hari ini</td>
+      <td align="center"><strong>Valid</strong></td>
+    </tr>
+    <tr>
+      <td align="center">8</td>
+      <td>Blokir Siswa Menunggak</td>
+      <td>Siswa telat coba pinjam buku di portal & admin</td>
+      <td>Sistem memblokir dan menolak transaksi baru</td>
+      <td align="center"><strong>Valid</strong></td>
+    </tr>
+    <tr>
+      <td align="center">9</td>
+      <td>Sanksi Non-Moneter</td>
+      <td>Pengembalian buku melewati batas jatuh tempo</td>
+      <td>Denda Rp 0, poin kepatuhan berkurang -5/hari</td>
+      <td align="center"><strong>Valid</strong></td>
+    </tr>
+    <tr>
+      <td align="center">10</td>
+      <td>Pembaca E-Book Digital</td>
+      <td>Membuka pembaca e-book di detail buku</td>
+      <td>Membuka canvas digital interaktif luring</td>
+      <td align="center"><strong>Valid</strong></td>
+    </tr>
+    <tr>
+      <td align="center">11</td>
+      <td>Kunci Surat Bebas Pustaka</td>
+      <td>Siswa masih punya pinjaman membuka surat bebas</td>
+      <td>Surat terkunci dengan daftar rincian buku</td>
+      <td align="center"><strong>Valid</strong></td>
+    </tr>
+    <tr>
+      <td align="center">12</td>
+      <td>Penerbitan Surat Bebas Sah</td>
+      <td>Siswa tanpa tanggungan mencetak surat bebas</td>
+      <td>Terbit surat berkop resmi SMAN 5 untuk ijazah</td>
+      <td align="center"><strong>Valid</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Hasil pengujian <em>Black Box</em> menunjukkan tingkat keberhasilan 100% pada seluruh skenario kasus uji, membuktikan bahwa sistem perangkat lunak telah bebas dari galat kritis dan siap dioperasikan di perpustakaan sekolah.</p>
+
+<h2>4. KESIMPULAN DAN SARAN</h2>
+<p>Berdasarkan rangkaian perancangan, pembangunan, dan pengujian yang telah dilakukan, dapat disimpulkan bahwa Sistem Informasi Pengelolaan Perpustakaan Berbasis Web pada SMA Negeri 5 Kupang telah berhasil dibangun dan berfungsi sesuai dengan kebutuhan operasional nyata sekolah. Sistem ini berhasil mengintegrasikan inovasi penting berupa otentikasi tunggal NISN, pengelolaan sirkulasi ganda (mandiri dan paket rombongan belajar kelas), reservasi mandiri terintegrasi, penegakan kedisiplinan non-finansial berbasis skor perilaku, kesiapan modul e-book digital mandiri, serta otomatisasi verifikasi kelayakan Surat Bebas Perpustakaan untuk pengambilan ijazah kelulusan. Seluruh fungsi terverifikasi 100% valid melalui pengujian <em>Black Box Testing</em>.</p>
+
+<p>Adapun saran pengembangan lanjutan bagi sistem ini mencakup: (1) Integrasi pemindai barcode atau RFID fisik untuk mempercepat pemindaian barcode eksemplar di meja sirkulasi; (2) Pengembangan integrasi antarmuka pemrograman aplikasi (API) langsung dengan basis data Dapodik Kemendikbudristek untuk pemutakhiran data peserta didik secara otomatis setiap awal tahun ajaran baru; serta (3) Pengembangan modul analitik rekomendasi bahan bacaan berbasis kecerdasan buatan.</p>
+
+<h2>DAFTAR PUSTAKA</h2>
+<div class="ref-item">[1] Republik Indonesia, <em>Undang-Undang Republik Indonesia Nomor 43 Tahun 2007 tentang Perpustakaan</em>. Lembaran Negara Republik Indonesia Tahun 2007 Nomor 129, Tambahan Lembaran Negara Republik Indonesia Nomor 4774, 2007.</div>
+<div class="ref-item">[2] H. Putri, F. Rini, and A. Pratama, "Rancang Bangun Sistem Informasi Perpustakaan Berbasis Web Menggunakan Metode Waterfall," <em>Jurnal KomtekInfo (Komputer Teknologi Informasi)</em>, vol. 8, no. 2, pp. 110-118, 2021.</div>
+<div class="ref-item">[3] D. Munawaroh, E. Susanti, and M. Ridwan, "Sistem Informasi Pelayanan Perpustakaan Berbasis Web pada Sekolah Menengah Atas," <em>Jurnal Informatika dan Sistem Informasi (JIFSI)</em>, vol. 4, no. 1, pp. 45-53, 2022.</div>
+<div class="ref-item">[4] R. M. Sari, D. Muthia, and I. Putri, "Perancangan Sistem Informasi Perpustakaan Sekolah Berbasis Website untuk Optimalisasi Layanan Pemustaka," <em>Jurnal Teknologi Sistem Informasi dan Aplikasi</em>, vol. 5, no. 3, pp. 215-224, 2022.</div>
+<div class="ref-item">[5] K. Sukma, B. Hartono, and W. Wibowo, "Pengembangan Sistem Informasi Perpustakaan Sekolah Terintegrasi Sirkulasi Paket Buku Pelajaran," <em>Jurnal Edukasi dan Penelitian Informatika (JEPIN)</em>, vol. 9, no. 1, pp. 88-96, 2023.</div>
+<div class="ref-item">[6] R. S. Pressman and B. R. Maxim, <em>Software Engineering: A Practitioner's Approach</em>, 9th ed. New York: McGraw-Hill Education, 2020.</div>
+<div class="ref-item">[7] I. Sommerville, <em>Software Engineering</em>, 10th ed. Boston: Pearson Education, 2016.</div>
+<div class="ref-item">[8] F. Firman and R. Rahardjo, "Penerapan Metode Black Box Testing pada Sistem Informasi Manajemen Perpustakaan Berbasis Web," <em>Jurnal Ilmiah Teknologi Rekayasa dan Komputer</em>, vol. 6, no. 2, pp. 77-84, 2022.</div>
+<div class="ref-item">[9] A. Supriyatna and D. P. Maharani, "Penerapan Model Waterfall pada Sistem Informasi Pengelolaan Peminjaman dan Pengembalian Buku," <em>Jurnal Khatulistiwa Informatika</em>, vol. 8, no. 1, pp. 32-40, 2020.</div>
+<div class="ref-item">[10] Kemendikbudristek RI, <em>Pedoman Pengelolaan dan Standar Sarana Prasarana Perpustakaan Sekolah Menengah Atas Kurikulum Merdeka</em>. Jakarta: Pusat Kurikulum dan Perbukuan, Badan Standar, Kurikulum, dan Asesmen Pendidikan, 2022.</div>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h3 class="fw-bold text-dark mb-1">Presensi Kunjungan Perpustakaan</h3>
+    <p class="text-muted small mb-0">Buku tamu digital pencatatan kehadiran murid dan guru di perpustakaan</p>
+  </div>
+  <button class="btn btn-primary rounded-pill px-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalTambahPresensi">
+    <i class="bi bi-person-check me-1"></i> Catat Kunjungan Baru
+  </button>
+</div>
+
+<!-- Stat Cards Kunjungan -->
+<div class="row g-3 mb-4">
+  <div class="col-md-6">
+    <div class="card-stat">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <span class="text-muted small fw-semibold text-uppercase">Kunjungan Hari Ini</span>
+          <h2 class="fw-bold text-primary my-1"><%= hariIni %></h2>
+          <small class="text-muted"><%= new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) %></small>
+        </div>
+        <div class="stat-icon icon-blue">
+          <i class="bi bi-calendar2-check"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card-stat">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <span class="text-muted small fw-semibold text-uppercase">Total Kunjungan Bulan Ini</span>
+          <h2 class="fw-bold text-success my-1"><%= bulanIni %></h2>
+          <small class="text-muted">Akumulasi presensi bulan berjalan</small>
+        </div>
+        <div class="stat-icon icon-green">
+          <i class="bi bi-graph-up-arrow"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Table Kunjungan -->
+<div class="card-table">
+  <div class="card-header-custom">
+    <h5 class="fw-bold text-dark mb-0">Log Presensi Kehadiran</h5>
+    <form action="/kunjungan" method="GET" class="d-flex gap-2">
+      <input type="date" name="tanggal" class="form-control form-control-sm rounded-pill" value="<%= selectedTanggal %>">
+      <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3">Filter</button>
+      <% if (selectedTanggal) { %>
+        <a href="/kunjungan" class="btn btn-sm btn-light border rounded-pill"><i class="bi bi-arrow-clockwise"></i></a>
+      <% } %>
+    </form>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover datatable align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Waktu & Tanggal</th>
+          <th>Nama Anggota</th>
+          <th>Nomor Anggota</th>
+          <th>Keperluan Kunjungan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (visits && visits.length > 0) { %>
+          <% visits.forEach(v => { %>
+            <tr>
+              <td>
+                <div class="fw-bold text-dark"><%= new Date(v.waktu).toLocaleDateString('id-ID') %></div>
+                <small class="text-muted"><%= new Date(v.waktu).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) %> WITA</small>
+              </td>
+              <td>
+                <div class="fw-semibold text-dark"><%= v.nama_anggota %></div>
+              </td>
+              <td>
+                <span class="badge bg-light text-dark font-monospace border"><%= v.nomor_anggota %></span>
+              </td>
+              <td>
+                <span class="badge bg-light text-primary border px-3 py-1 rounded-pill">
+                  <%= v.keperluan %>
+                </span>
+              </td>
+            </tr>
+          <% }) %>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal Catat Kunjungan -->
+<div class="modal fade" id="modalTambahPresensi" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow rounded-4">
+      <form action="/kunjungan/create" method="POST">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold">Catat Presensi Kunjungan</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body py-3">
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Pilih Anggota</label>
+            <select name="id_anggota" class="form-select rounded-3" required>
+              <option value="">-- Pilih Murid / Guru --</option>
+              <% members.forEach(m => { %>
+                <option value="<%= m.id_anggota %>"><%= m.nomor_anggota %> - <%= m.nama %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Keperluan Kunjungan</label>
+            <select name="keperluan" class="form-select rounded-3" required>
+              <option value="Membaca buku di tempat" selected>Membaca buku di tempat</option>
+              <option value="Meminjam buku">Meminjam buku</option>
+              <option value="Mengembalikan buku">Mengembalikan buku</option>
+              <option value="Mengerjakan tugas / Diskusi kelompok">Mengerjakan tugas / Diskusi kelompok</option>
+              <option value="Menggunakan komputer / literasi digital">Menggunakan komputer / literasi digital</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-primary rounded-pill px-4">Simpan Presensi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
