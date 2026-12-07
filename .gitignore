@@ -4,3 +4,22 @@ node_modules/
 *.log
 cloudflared.exe
 start-online-tunnel.bat
+
+# Dokumen non-sistem (laporan, artikel, panduan, diagram ERD/Flowchart) - jangan masuk GitHub
+docs/
+*.drawio
+*.doc
+*.docx
+*.pdf
+*.ppt
+*.pptx
+ARTIKEL_*
+BERITA_ACARA_*
+PANDUAN_*
+LAPORAN_*
+
+# File cadangan & folder foto mentah pra-olah (sistem memakai public/uploads/)
+*.bak
+*_bak
+buku_fiksi*/
+buku_kelas_*/
