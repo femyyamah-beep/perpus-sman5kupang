@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../database/db');
+const { isUuid } = require('../database/uuid');
 
 // 1. Beranda Portal Publik & Pencarian Katalog (OPAC)
 router.get('/', async (req, res) => {
@@ -155,16 +156,16 @@ router.get('/buku/:id', async (req, res) => {
 router.get('/daftar', async (req, res) => {
   try {
     const year = new Date().getFullYear();
-    const result = await db.query('SELECT MAX(id_anggota) as lastId FROM anggota');
-    let lastId = 5;
+    const result = await db.query('SELECT COUNT(*) as totalAnggota FROM anggota');
+    let lastNum = 1405;
     if (result && result.length > 0) {
       if (Array.isArray(result[0]) && result[0][0]) {
-        lastId = result[0][0].lastId || 5;
-      } else if (result[0].lastId) {
-        lastId = result[0].lastId;
+        lastNum = result[0][0].totalAnggota || 1405;
+      } else if (result[0].totalAnggota) {
+        lastNum = result[0].totalAnggota;
       }
     }
-    const nextNumber = (parseInt(lastId, 10) || 5) + 1;
+    const nextNumber = (parseInt(lastNum, 10) || 1405) + 1;
     const generatedNumber = `ANG-${year}-${String(nextNumber).padStart(4, '0')}`;
 
     res.render('portal/daftar', {
@@ -564,12 +565,12 @@ router.get('/surat-bebas', async (req, res) => {
     let backUrl = '/portal/surat-bebas';
 
     if (queryIdentitas) {
-      const isExactId = /^\d+$/.test(queryIdentitas) || queryIdentitas.toUpperCase().startsWith('GUR-') || queryIdentitas.toUpperCase().startsWith('TDK-') || queryIdentitas.toUpperCase().startsWith('SIS-');
+      const isExactId = isUuid(queryIdentitas) || /^\d+$/.test(queryIdentitas) || queryIdentitas.toUpperCase().startsWith('GUR-') || queryIdentitas.toUpperCase().startsWith('TDK-') || queryIdentitas.toUpperCase().startsWith('SIS-');
 
       if (isExactId) {
         let members = [];
-        if (!isNaN(queryIdentitas) && queryIdentitas.length < 5) {
-          members = await db.query('SELECT * FROM anggota WHERE id_anggota = ? LIMIT 1', [parseInt(queryIdentitas, 10)]);
+        if (isUuid(queryIdentitas)) {
+          members = await db.query('SELECT * FROM anggota WHERE id_anggota = ? LIMIT 1', [queryIdentitas]);
         }
         if (!members || members.length === 0) {
           members = await db.query('SELECT * FROM anggota WHERE nisn = ? OR nomor_anggota = ? LIMIT 1', [queryIdentitas, queryIdentitas]);
@@ -664,7 +665,7 @@ router.get('/surat-bebas', async (req, res) => {
       isLocked,
       todayStr,
       backUrl,
-      nomorSurat: `421.3/PERPUS-SMAN5/BP/${new Date().getFullYear()}/${String(member.id_anggota).padStart(4, '0')}`
+      nomorSurat: `421.3/PERPUS-SMAN5/BP/${new Date().getFullYear()}/${String(member.nomor_anggota || String(member.id_anggota).slice(0, 8)).toUpperCase()}`
     });
   } catch (error) {
     console.error('Error load surat bebas perpustakaan:', error);

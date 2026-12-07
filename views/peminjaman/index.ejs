@@ -57,7 +57,7 @@
           <% loans.forEach(l => { %>
             <tr>
               <td>
-                <span class="badge bg-light text-primary border font-monospace">#<%= l.id_peminjaman %></span>
+                <span class="badge bg-light text-primary border font-monospace" title="UUID: <%= l.id_peminjaman %>">#<%= String(l.id_peminjaman).slice(0, 8).toUpperCase() %></span>
               </td>
               <td>
                 <div class="fw-bold text-dark"><%= l.nama_anggota %></div>

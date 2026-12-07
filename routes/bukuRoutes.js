@@ -3,8 +3,9 @@ const router = express.Router();
 const db = require('../database/db');
 const { isAuthenticated, hasRole } = require('../middleware/auth');
 
-function getMapelCode(judul, kategori) {
-  if (parseInt(kategori, 10) === 2) return 'NVL';
+function getMapelCode(judul, kategori, namaKategori = '') {
+  const isFiksi = String(kategori) === '2' || String(namaKategori).toLowerCase().includes('fiksi');
+  if (isFiksi) return 'NVL';
   const j = String(judul || '').toLowerCase();
   if (j.includes('matematika')) return 'MAT';
   if (j.includes('fisika')) return 'FIS';
@@ -25,21 +26,22 @@ function getMapelCode(judul, kategori) {
   return 'GEN';
 }
 
-function getTingkat(lokasi_rak, kategori) {
-  if (parseInt(kategori, 10) === 2) return 'FK';
+function getTingkat(lokasi_rak, kategori, namaKategori = '') {
+  const isFiksi = String(kategori) === '2' || String(namaKategori).toLowerCase().includes('fiksi') || String(lokasi_rak || '').toLowerCase().includes('fiksi');
+  if (isFiksi) return 'FK';
   if (lokasi_rak && lokasi_rak.includes('X') && !lokasi_rak.includes('XI') && !lokasi_rak.includes('XII')) return 'X';
   if (lokasi_rak && lokasi_rak.includes('XI') && !lokasi_rak.includes('XII')) return 'XI';
   if (lokasi_rak && lokasi_rak.includes('XII')) return 'XII';
   return 'UM';
 }
 
-function generateSman5Code(bookId, judul, kategoriId, lokasiRak, tahunTerbit, copyIndex) {
-  const mapel = getMapelCode(judul, kategoriId);
-  const tingkat = getTingkat(lokasiRak, kategoriId);
+function generateSman5Code(bookId, judul, kategoriId, lokasiRak, tahunTerbit, copyIndex, namaKategori = '') {
+  const mapel = getMapelCode(judul, kategoriId, namaKategori);
+  const tingkat = getTingkat(lokasiRak, kategoriId, namaKategori);
   const tahun = tahunTerbit || new Date().getFullYear();
-  const noPad = String(bookId).padStart(3, '0');
+  const shortCode = String(bookId).replace(/-/g, '').slice(0, 6).toUpperCase().padStart(3, '0');
   const letter = String.fromCharCode(64 + copyIndex);
-  return `SMAN5/${tahun}/${tingkat}/${mapel}/${noPad}-${letter}`;
+  return `SMAN5/${tahun}/${tingkat}/${mapel}/${shortCode}-${letter}`;
 }
 
 const multer = require('multer');
@@ -158,10 +160,12 @@ router.post('/create', isAuthenticated, upload.single('cover'), async (req, res)
     );
 
     const newBookId = result.insertId;
+    const [katRow] = id_kategori ? await db.query('SELECT nama_kategori FROM kategori WHERE id_kategori = ?', [id_kategori]) : [];
+    const katName = katRow ? katRow.nama_kategori : '';
 
     // Otomatis generate eksemplar fisik unik
     for (let i = 1; i <= qty; i++) {
-      const kode = generateSman5Code(newBookId, judul, id_kategori, lokasi_rak, tahun_terbit, i);
+      const kode = generateSman5Code(newBookId, judul, id_kategori, lokasi_rak, tahun_terbit, i, katName);
       await db.query(
         `INSERT INTO eksemplar (id_buku, kode_eksemplar, kondisi, status_ketersediaan) VALUES (?, ?, 'Baik', 'Tersedia')`,
         [newBookId, kode]
@@ -293,10 +297,10 @@ router.post('/detail/:id/add-eksemplar', isAuthenticated, async (req, res) => {
     const resTotal = await db.query('SELECT COUNT(*) as total FROM eksemplar WHERE id_buku = ?', [bookId]);
     const total = (resTotal && resTotal[0]) ? (resTotal[0].total || (resTotal[0][0] && resTotal[0][0].total) || 0) : 0;
 
+    const [currentB] = await db.query('SELECT b.*, k.nama_kategori FROM buku b LEFT JOIN kategori k ON b.id_kategori = k.id_kategori WHERE b.id_buku = ?', [bookId]);
     for (let i = 1; i <= qty; i++) {
       const nextIndex = total + i;
-      const [currentB] = await db.query('SELECT * FROM buku WHERE id_buku = ?', [bookId]);
-      const kode = generateSman5Code(bookId, currentB ? currentB.judul : '', currentB ? currentB.id_kategori : 1, currentB ? currentB.lokasi_rak : '', currentB ? currentB.tahun_terbit : 2024, nextIndex);
+      const kode = generateSman5Code(bookId, currentB ? currentB.judul : '', currentB ? currentB.id_kategori : '', currentB ? currentB.lokasi_rak : '', currentB ? currentB.tahun_terbit : 2024, nextIndex, currentB ? currentB.nama_kategori : '');
       await db.query(
         `INSERT INTO eksemplar (id_buku, kode_eksemplar, kondisi, status_ketersediaan) VALUES (?, ?, 'Baik', 'Tersedia')`,
         [bookId, kode]

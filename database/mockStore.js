@@ -1,4 +1,5 @@
 const bcrypt = require('bcryptjs');
+const { newUuid, isUuid, sameId } = require('./uuid');
 let realStudents = [];
 try {
   realStudents = require('./realStudents.json');
@@ -27,7 +28,7 @@ const defaultHash = hashPassword('admin123');
 const data = {
   petugas: [
     {
-      id_petugas: 1,
+      id_petugas: 'df2bf767-2f1b-4ac4-b680-7855afbf745d',
       nama: 'Administrator Perpus',
       username: 'admin',
       alias: ['admin'],
@@ -39,7 +40,7 @@ const data = {
       created_at: new Date('2026-01-01')
     },
     {
-      id_petugas: 2,
+      id_petugas: 'ed24dfb4-2793-480b-9573-85c6605e6991',
       nama: 'Laurensius H. Huler, S.Pd., MM',
       username: 'kepala',
       alias: ['laurensius', 'kepala'],
@@ -51,7 +52,7 @@ const data = {
       created_at: new Date('2026-01-01')
     },
     {
-      id_petugas: 3,
+      id_petugas: '9252d68f-6a8e-43e8-881b-c79478eceab5',
       nama: 'Maria Ermelinda Naru, SE',
       username: 'administrasi',
       alias: ['maria.naru', 'administrasi'],
@@ -63,7 +64,7 @@ const data = {
       created_at: new Date('2026-01-01')
     },
     {
-      id_petugas: 4,
+      id_petugas: '75eaac24-7db0-42aa-bb6a-15691bbecd66',
       nama: 'Nobertus Wadu Mola, S.Sos',
       username: 'sirkulasi',
       alias: ['nobertus', 'sirkulasi', 'pustakawan'],
@@ -75,7 +76,7 @@ const data = {
       created_at: new Date('2026-01-01')
     },
     {
-      id_petugas: 5,
+      id_petugas: '050f7df7-4661-4462-8cc5-f8a14f6685b7',
       nama: 'Ruben Djami',
       username: 'referensi',
       alias: ['ruben', 'referensi'],
@@ -87,7 +88,7 @@ const data = {
       created_at: new Date('2026-01-01')
     },
     {
-      id_petugas: 6,
+      id_petugas: '05f166ff-87da-44e7-aa54-deda5fafb9c0',
       nama: 'Maria Felisia Nay, SE',
       username: 'teknis',
       alias: ['maria.nay', 'teknis'],
@@ -100,8 +101,8 @@ const data = {
     }
   ],
   kategori: [
-    { id_kategori: 1, nama_kategori: 'Buku Mata Pelajaran' },
-    { id_kategori: 2, nama_kategori: 'Fiksi' }
+    { id_kategori: '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26', nama_kategori: 'Buku Mata Pelajaran' },
+    { id_kategori: '76af1967-f571-4c1c-9da0-984d845a48ae', nama_kategori: 'Fiksi' }
   ],
   anggota: [
     ...realStudents,
@@ -110,8 +111,8 @@ const data = {
   ],
   buku: [
   {
-    "id_buku": 1,
-    "id_kategori": 1,
+    "id_buku": '5873cda7-2d0b-4c71-b1e1-e403c307f4bc',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-488-821-3",
     "judul": "Matematika Tingkat Lanjut untuk SMA/MA Kelas XI (Fase F)",
     "pengarang": "Budi Usodo & Kurniawati",
@@ -129,8 +130,8 @@ const data = {
     "link_ebook": "/portal/baca"
   },
   {
-    "id_buku": 2,
-    "id_kategori": 1,
+    "id_buku": 'b0c03709-9107-468b-b77f-890eee1d229a',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-244-325-6",
     "judul": "Informatika untuk SMA Kelas X",
     "pengarang": "Mushthofa, dkk.",
@@ -148,8 +149,8 @@ const data = {
     "link_ebook": "/portal/baca"
   },
   {
-    "id_buku": 3,
-    "id_kategori": 1,
+    "id_buku": 'd104584f-c265-4748-bbc7-6262ade57926',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-488-823-7",
     "judul": "Fisika untuk SMA/MA Kelas XI (Fase F)",
     "pengarang": "Meyla Widya Utami & Firda Reza Agustina",
@@ -167,8 +168,8 @@ const data = {
     "link_ebook": "/portal/baca"
   },
   {
-    "id_buku": 6,
-    "id_kategori": 1,
+    "id_buku": 'df03e438-4e6d-4c89-95ec-bb767d5b97ea',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-623-288-901-2",
     "judul": "Kimia untuk SMA/MA Kelas X (Fase E)",
     "pengarang": "Siti Sholikhah & Ika Uswatun Hasanah",
@@ -186,8 +187,8 @@ const data = {
     "link_ebook": "/portal/baca"
   },
   {
-    "id_buku": 7,
-    "id_kategori": 1,
+    "id_buku": 'eb0636f8-e82f-4ef4-914a-e5e39e2d7980',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-623-288-905-0",
     "judul": "Ekonomi untuk SMA/MA Kelas X (Fase E)",
     "pengarang": "Diana Uyun Rahmawati & Sari Dwi Astuti",
@@ -205,8 +206,8 @@ const data = {
     "link_ebook": "/portal/baca"
   },
   {
-    "id_buku": 8,
-    "id_kategori": 1,
+    "id_buku": '18bb426a-55ca-4490-8d35-45e5d59ac928',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-232-841-4",
     "judul": "MAPS Ilmu Pengetahuan Alam untuk SMA/MA Kelas X",
     "pengarang": "Khairizar Sapwan, Lenny Sinaga, Septi Indah Pratiwi",
@@ -224,8 +225,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 9,
-    "id_kategori": 1,
+    "id_buku": '5767280b-9863-43d4-a2a4-c97031d654a1',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-623-288-912-8",
     "judul": "Pendidikan Pancasila untuk SMA/MA/SMK Kelas X (Fase E)",
     "pengarang": "Nur Fitriyani & Istiana Nen Arienti",
@@ -243,8 +244,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 10,
-    "id_kategori": 1,
+    "id_buku": 'b98cc443-5ddf-4528-854b-e86d36b9ef6b',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-623-288-920-3",
     "judul": "Koding dan Kecerdasan Artifisial (KA) Kelas X (Fase E)",
     "pengarang": "Rudy Setiawan & Linda Marwati",
@@ -262,8 +263,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 11,
-    "id_kategori": 1,
+    "id_buku": '76a51caf-2b0f-48e1-a177-c6f273f9d0a0',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-623-288-918-0",
     "judul": "Sosiologi untuk SMA/MA Kelas X (Fase E)",
     "pengarang": "Abdul Rahman & Lia Candra Rufikasari",
@@ -281,8 +282,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 12,
-    "id_kategori": 1,
+    "id_buku": '5ab2a0fd-70e6-49ee-aaaa-d5f55f38f178',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-623-288-916-6",
     "judul": "Geografi untuk SMA/MA Kelas X (Fase E)",
     "pengarang": "Moh. Gamal Rindarjono & Widhi Kurniawan Aprianto",
@@ -300,8 +301,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 13,
-    "id_kategori": 1,
+    "id_buku": '83878eba-8e3a-4879-9cb2-caee3f0a9880',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-232-850-6",
     "judul": "MAPS Lively English for Senior High School Grade X",
     "pengarang": "Anna Elyruspika Sipayung",
@@ -319,8 +320,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 14,
-    "id_kategori": 1,
+    "id_buku": '0721f536-3738-4531-a997-c9397eb0a397',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-244-380-5",
     "judul": "Ilmu Pengetahuan Alam untuk SMA Kelas X",
     "pengarang": "Ayuk Ratna Puspaningsih, dkk.",
@@ -338,8 +339,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 15,
-    "id_kategori": 1,
+    "id_buku": 'a7a83331-fbe9-4fc3-8b31-8622fdf09f63',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-244-324-9",
     "judul": "Cerdas Cergas Berbahasa dan Bersastra Indonesia SMA Kelas X",
     "pengarang": "Fadillah Tri Aulia & Sefi Indra Gumilar",
@@ -357,8 +358,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 16,
-    "id_kategori": 1,
+    "id_buku": '6d3b4cbc-4f08-4f11-b633-21e123749a27',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-623-288-914-2",
     "judul": "Informatika untuk SMA/MA Kelas X (Fase E) - Mediatama",
     "pengarang": "Iman Ahmad Ihsanuddin & Desi Suryaningsih",
@@ -376,8 +377,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 17,
-    "id_kategori": 1,
+    "id_buku": '4c2ecc92-714c-452a-b5df-8c148c8c8834',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-244-862-4",
     "judul": "Informatika untuk SMA/MA Kelas XII",
     "pengarang": "Paulina H. Prima Rosa, dkk.",
@@ -395,8 +396,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 18,
-    "id_kategori": 1,
+    "id_buku": '47afbb4b-46e1-4ae3-911d-cddd179ecfc8',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-623-180-210-1",
     "judul": "Sejarah untuk SMA/MA Kelas XI",
     "pengarang": "Ratna Hapsari & M. Adil",
@@ -414,8 +415,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 19,
-    "id_kategori": 1,
+    "id_buku": 'def3ee2f-00f4-492a-b8c7-53a290d24ad6',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-488-825-1",
     "judul": "Kimia untuk SMA/MA Kelas XI (Fase F)",
     "pengarang": "Siti Sholikhah & Ika Uswatun Hasanah",
@@ -433,8 +434,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 20,
-    "id_kategori": 1,
+    "id_buku": '59b9b343-96ca-4965-b2e8-92737798286a',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-488-831-2",
     "judul": "Sejarah untuk SMA/MA Kelas XI (Fase F)",
     "pengarang": "Musa Pelu & Esti Wulandari",
@@ -452,8 +453,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 21,
-    "id_kategori": 1,
+    "id_buku": 'e6a395b1-af05-4771-92fe-fef6df32e1c4',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-623-180-215-6",
     "judul": "Sosiologi untuk SMA/MA Kelas XI",
     "pengarang": "Kun Maryati, Juju Suryawati, Nina R. Suminar",
@@ -471,8 +472,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 22,
-    "id_kategori": 1,
+    "id_buku": '86468013-d412-407f-8a17-26000ef51461',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-623-180-220-0",
     "judul": "Seni Teater untuk SMA/MA Kelas XI (Jilid 2)",
     "pengarang": "T. Sapto Sayogo & Eka Permana",
@@ -490,8 +491,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 23,
-    "id_kategori": 1,
+    "id_buku": '82acd2ba-fe50-4c3b-bdbe-256439d2039b',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-488-820-6",
     "judul": "Matematika untuk SMA/MA Kelas XI (Fase F)",
     "pengarang": "Budi Usodo & Kurniawati",
@@ -509,8 +510,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 24,
-    "id_kategori": 1,
+    "id_buku": 'fb0e16bd-2263-4928-a254-d6b4c9981100',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-488-818-3",
     "judul": "Bahasa Inggris untuk SMA/MA Kelas XI (Fase F)",
     "pengarang": "Yuni Prihartanti & Risky Guswindari",
@@ -528,8 +529,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 25,
-    "id_kategori": 1,
+    "id_buku": '81b9fa58-29c2-47dc-ab8c-2514021a362e',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-488-829-9",
     "judul": "Geografi untuk SMA/MA Kelas XI (Fase F)",
     "pengarang": "Widhi Kurniawan Aprianto & Wahid Syahidin",
@@ -547,8 +548,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 26,
-    "id_kategori": 1,
+    "id_buku": '7fdd70f0-3bc7-4ac5-9f1b-d5f7a1dd0526',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-244-678-2",
     "judul": "Pendidikan Agama Katolik dan Budi Pekerti untuk SMA/SMK Kelas XI",
     "pengarang": "Kementerian Agama & Kemendikbudristek RI",
@@ -566,8 +567,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 27,
-    "id_kategori": 1,
+    "id_buku": '905a65fb-b171-4a76-8107-712e6ebaa3a9',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-623-180-212-5",
     "judul": "Ekonomi untuk SMA/MA Kelas XI",
     "pengarang": "Alam S. & Aristanti W.",
@@ -585,8 +586,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 28,
-    "id_kategori": 1,
+    "id_buku": '5edef00c-02e0-402b-93ec-e4daef88a0b0',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-244-672-0",
     "judul": "Sejarah untuk SMA/SMK Kelas XI",
     "pengarang": "Martina Safitry, Indah Wahyu Puji Utami, Zein Mufarrih Muktaf",
@@ -604,8 +605,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 29,
-    "id_kategori": 1,
+    "id_buku": '62d7393a-ee1e-4012-a43c-aac46037e72e',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-244-668-3",
     "judul": "Bahasa Indonesia Tingkat Lanjut: Cakap Berbahasa dan Bersastra Indonesia SMA Kelas XI",
     "pengarang": "Rahmah Purwahida & Maman",
@@ -623,8 +624,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 30,
-    "id_kategori": 1,
+    "id_buku": '397907b1-939d-48ea-8341-0167bce1db92',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-427-106-0",
     "judul": "Bahasa Inggris untuk SMA/MA/SMK/MAK Kelas XI",
     "pengarang": "Mahrukh Bashir",
@@ -642,8 +643,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 31,
-    "id_kategori": 1,
+    "id_buku": 'a44ce728-4fd6-43bf-8540-a2fea74a3b28',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-244-863-2",
     "judul": "Bahasa Inggris Tingkat Lanjut SMA Kelas XI",
     "pengarang": "Rida Afrilyasanti, dkk.",
@@ -661,8 +662,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 32,
-    "id_kategori": 1,
+    "id_buku": '7ebff364-8416-4dd9-ac2b-757735b54f62',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2940-2",
     "judul": "Seni Musik untuk SMA/MA Kelas XII (Fase F)",
     "pengarang": "Mirna Nurmala",
@@ -680,8 +681,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 33,
-    "id_kategori": 1,
+    "id_buku": 'b31f1ad3-76b9-4705-a769-aa2786ad1951',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2941-9",
     "judul": "Geografi untuk SMA/MA Kelas XII (Fase F)",
     "pengarang": "Yuvenalis Anggi Aditya & Rizky Tifa Amalia",
@@ -699,8 +700,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 34,
-    "id_kategori": 1,
+    "id_buku": '3b41c98c-5171-4eec-b9e0-1748c8ec2a65',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2942-6",
     "judul": "Seni Rupa untuk SMA/MA Kelas XII (Fase F)",
     "pengarang": "Muhammad Ihsan Maulana Januarizky",
@@ -718,8 +719,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 35,
-    "id_kategori": 1,
+    "id_buku": '36153608-acfc-4f70-a798-29622f3d7259',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2943-3",
     "judul": "Bahasa Indonesia untuk SMA/MA/SMK/MAK Kelas XII",
     "pengarang": "Seni Handiyani",
@@ -737,8 +738,8 @@ const data = {
     "link_ebook": "/portal/baca"
   },
   {
-    "id_buku": 36,
-    "id_kategori": 1,
+    "id_buku": 'a132b772-103b-49e1-8e0a-6e8765635f09',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2944-0",
     "judul": "Pendidikan Agama Islam dan Budi Pekerti untuk SMA/MA/SMK/MAK Kelas XII",
     "pengarang": "Udin Wahyudin & Fathurrahman",
@@ -756,8 +757,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 37,
-    "id_kategori": 1,
+    "id_buku": '70b0c1df-619b-4b04-a5dc-1833b45cccb3',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2945-7",
     "judul": "Matematika Tingkat Lanjut untuk SMA/MA Kelas XII",
     "pengarang": "Maisuri Pratiwi Suwardy, Sukardi, Yarits Hanifan Fakhruddin",
@@ -775,8 +776,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 38,
-    "id_kategori": 1,
+    "id_buku": 'c0edbe80-f2e0-4c39-a6e6-a40ac4ca4c39',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2946-4",
     "judul": "Fisika untuk SMA/MA Kelas XII (Fase F)",
     "pengarang": "Ganis Sanhaji & Rani Nopriyanti",
@@ -794,8 +795,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 39,
-    "id_kategori": 1,
+    "id_buku": '0dfae94e-7ebd-4470-b6c3-69bbebeac6e0',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-244-863-1",
     "judul": "Geografi untuk SMA/MA Kelas XII (Kemendikbud)",
     "pengarang": "Budi Handoyo",
@@ -813,8 +814,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 40,
-    "id_kategori": 1,
+    "id_buku": '1051326c-54d4-4147-b760-3fae29334efe',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-427-148-0",
     "judul": "Seni Budaya untuk SMA/MA/SMK/MAK Kelas XII Semester 2",
     "pengarang": "Sem Cornelyoes Bangun, dkk.",
@@ -832,8 +833,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 41,
-    "id_kategori": 1,
+    "id_buku": '8f3fa26b-e946-4137-a75f-4de037e88dd7',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2947-1",
     "judul": "Kimia untuk SMA/MA Kelas XII (Fase F)",
     "pengarang": "Rino Margayu",
@@ -851,8 +852,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 42,
-    "id_kategori": 1,
+    "id_buku": '19b2272d-707b-4068-ad13-b1f7812a4aa7',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2948-8",
     "judul": "Ekonomi untuk SMA/MA Kelas XII",
     "pengarang": "Bernadetta Aan Kuswaryanti",
@@ -870,8 +871,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 43,
-    "id_kategori": 1,
+    "id_buku": 'ab05c2c6-2442-40ed-8f34-4fdd1624382d',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2949-5",
     "judul": "Sejarah untuk SMA/MA Kelas XII",
     "pengarang": "Wildan Insan Fauzi",
@@ -889,8 +890,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 44,
-    "id_kategori": 1,
+    "id_buku": '5776601e-ea1c-4103-9f46-eb14b8b6ebe8',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-244-864-8",
     "judul": "Bahasa Indonesia Tingkat Lanjut: Cakap Berbahasa dan Bersastra Indonesia SMA Kelas XII",
     "pengarang": "Rahmah Purwahida & Maman",
@@ -908,8 +909,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 45,
-    "id_kategori": 1,
+    "id_buku": '1922dbd4-d4cb-4a49-a97c-f724929757b8',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-488-825-1",
     "judul": "Esensi PJOK (Pendidikan Jasmani, Olahraga, dan Kesehatan) untuk SMA/MA Kelas XII (Fase F)",
     "pengarang": "Agung Sudaryono & Khoirudin",
@@ -927,8 +928,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 46,
-    "id_kategori": 1,
+    "id_buku": 'ea79c4ad-d14c-4f39-a908-75ce00302377',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2950-1",
     "judul": "Biologi untuk SMA/MA Kelas XII (Fase F)",
     "pengarang": "Elis Djubaedah & Sri Endang Purnami",
@@ -946,8 +947,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 47,
-    "id_kategori": 1,
+    "id_buku": 'db63927c-ee51-47f1-b636-8bf75766c830',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2951-8",
     "judul": "Sosiologi untuk SMA/MA Kelas XII",
     "pengarang": "Ulfah Kurniawaty, Harni Marisa, Asia Nurul Fitri",
@@ -965,8 +966,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 48,
-    "id_kategori": 1,
+    "id_buku": '0e67ac42-2b38-430b-a1a6-54165a24fbe3',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-244-865-5",
     "judul": "Pendidikan Pancasila dan Kewarganegaraan untuk SMA/SMK/MA Kelas XII",
     "pengarang": "Kemendikbudristek RI",
@@ -984,8 +985,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 49,
-    "id_kategori": 1,
+    "id_buku": '43959f28-94f6-4e13-aecd-e13631355152',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2952-5",
     "judul": "Seni Rupa untuk SMA/MA Kelas XII (Edisi Khusus Pembelajaran Praktek)",
     "pengarang": "Muhammad Ihsan Maulana Januarizky",
@@ -1003,8 +1004,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 50,
-    "id_kategori": 1,
+    "id_buku": 'bb5d4daf-47f6-4201-acd3-a200a195a153',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2953-2",
     "judul": "Pendidikan Agama Islam dan Budi Pekerti untuk SMA/MA/SMK/MAK Kelas XII (Edisi Khusus)",
     "pengarang": "Udin Wahyudin & Fathurrahman",
@@ -1022,8 +1023,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 51,
-    "id_kategori": 1,
+    "id_buku": '77941ea2-66f2-4e68-830c-54a3ebc1c130',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2954-9",
     "judul": "Fisika Robotika & Instrumentasi untuk SMA/MA Kelas XII",
     "pengarang": "Ganis Sanhaji & Rani Nopriyanti",
@@ -1041,8 +1042,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 52,
-    "id_kategori": 1,
+    "id_buku": '7a0168e5-0c72-4e5a-99a0-04f603f41ceb',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2955-6",
     "judul": "Biologi Floristika & Ekologi untuk SMA/MA Kelas XII",
     "pengarang": "Elis Djubaedah & Sri Endang Purnami",
@@ -1060,8 +1061,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 53,
-    "id_kategori": 1,
+    "id_buku": '30188eb3-4ba9-4967-b7b1-b00a4676e2e2',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2956-3",
     "judul": "Bahasa Inggris untuk SMA/MA/SMK/MAK Kelas XII",
     "pengarang": "Windi Asariastika",
@@ -1079,8 +1080,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 54,
-    "id_kategori": 1,
+    "id_buku": '1a011179-0524-402a-ba8b-0bd14b5a6b06',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2957-0",
     "judul": "Ekonomi Makro & Perdagangan Internasional untuk SMA/MA Kelas XII",
     "pengarang": "Bernadetta Aan Kuswaryanti",
@@ -1098,8 +1099,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 55,
-    "id_kategori": 1,
+    "id_buku": '6b0c9251-1966-43a0-8d75-c5e057543341',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2958-7",
     "judul": "Kimia Terapan & Industri untuk SMA/MA Kelas XII",
     "pengarang": "Rino Margayu",
@@ -1117,8 +1118,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 56,
-    "id_kategori": 1,
+    "id_buku": 'b72c51d9-a98e-4ad5-a8c1-f0120d12d451',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2959-4",
     "judul": "Pendidikan Pancasila untuk SMA/MA/SMK/MAK Kelas XII",
     "pengarang": "Silvan Egistian Nugraha",
@@ -1136,8 +1137,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 57,
-    "id_kategori": 1,
+    "id_buku": '1ae56529-6dd4-447c-8dfc-04a2128f0a4d',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2960-0",
     "judul": "PJOK (Pendidikan Jasmani, Olahraga, dan Kesehatan) untuk SMA/MA/SMK/MAK Kelas XII",
     "pengarang": "Pury Mulyani",
@@ -1155,8 +1156,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 58,
-    "id_kategori": 1,
+    "id_buku": '6d067aa3-d33b-40a8-bfda-ef5defc4f8cd',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2961-7",
     "judul": "Informatika Rekayasa Perangkat Keras & IoT untuk SMA/MA Kelas XII",
     "pengarang": "Willdan Aprizal Arifin",
@@ -1174,8 +1175,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 59,
-    "id_kategori": 1,
+    "id_buku": '78d6bb8f-7390-47fb-8312-4eb54fda4903',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2962-4",
     "judul": "Geografi Sumber Daya Alam & Perkebunan untuk SMA/MA Kelas XII",
     "pengarang": "Yuvenalis Anggi Aditya & Rizky Tifa Amalia",
@@ -1193,8 +1194,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 60,
-    "id_kategori": 1,
+    "id_buku": '950936c3-091e-4fe5-be1a-7d940affb250',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2281-6",
     "judul": "Buku Siswa Aktif dan Kreatif Belajar Fisika untuk SMA/MA Kelas XII Peminatan MIPA",
     "pengarang": "Ketut Kamajaya & Wawan Purnama",
@@ -1212,8 +1213,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 61,
-    "id_kategori": 1,
+    "id_buku": 'fdc7262a-58df-4aa6-9bb2-dfbfe19045eb',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2282-3",
     "judul": "Buku Siswa Aktif dan Kreatif Belajar Matematika untuk SMA/MA Kelas XII Peminatan MIPA",
     "pengarang": "Nanang Priatna & Tito Sukamto",
@@ -1231,8 +1232,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 62,
-    "id_kategori": 1,
+    "id_buku": '047465f0-ec2c-4a88-ac3c-66d391dfccd7',
+    "id_kategori": '8c6e0b2c-6e85-4da1-a7a8-cb9d4f58df26',
     "isbn": "978-602-01-2283-0",
     "judul": "Buku Siswa Aktif dan Kreatif Belajar Sosiologi untuk SMA/MA Kelas XII Peminatan IPS",
     "pengarang": "Janu Murdiyatmoko, Citra Handayani, Hariyadi",
@@ -1250,8 +1251,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 63,
-    "id_kategori": 2,
+    "id_buku": '1368e1b4-9e77-47ad-b0e7-20266f84f93b',
+    "id_kategori": '76af1967-f571-4c1c-9da0-984d845a48ae',
     "isbn": "978-623-93821-0-1",
     "judul": "Ziarah Merah Muda",
     "pengarang": "Buzairi, Eltri Susanti Djo Talo, Gabriela Juces Dasilva, Gradiana Abuk, dkk.",
@@ -1269,8 +1270,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 64,
-    "id_kategori": 2,
+    "id_buku": '192a704e-e63c-4e91-83fa-00b15eb6a9ed',
+    "id_kategori": '76af1967-f571-4c1c-9da0-984d845a48ae',
     "isbn": "978-602-53210-4-7",
     "judul": "Ensiklopedia Pengetahuan Umum: seri Pelestarian Lingkungan dan Tempat-tempat Bersejarah",
     "pengarang": "Pratiwi",
@@ -1288,8 +1289,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 65,
-    "id_kategori": 2,
+    "id_buku": '64ee554a-c1d2-4531-9f66-f48185c806e5',
+    "id_kategori": '76af1967-f571-4c1c-9da0-984d845a48ae',
     "isbn": "978-623-7419-55-2",
     "judul": "Pena Pengabdian: Kumpulan Artikel Pendidik dan Tenaga Kependidikan SMA Negeri 5 Kota Kupang (Jilid 1)",
     "pengarang": "Reinhard L. Meo & Gusty Rikarno",
@@ -1307,8 +1308,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 66,
-    "id_kategori": 2,
+    "id_buku": '4828f715-e284-4e9f-b68f-d89b2db05727',
+    "id_kategori": '76af1967-f571-4c1c-9da0-984d845a48ae',
     "isbn": "978-623-92144-8-8",
     "judul": "Memberi Inspirasi untuk Negeri: Antologi Kisah WIT 2020 Bersama Bunda Lilis Sutikno",
     "pengarang": "Dra. Lilis Ika Herpianti Sutikno, S.H., dkk.",
@@ -1326,8 +1327,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 67,
-    "id_kategori": 2,
+    "id_buku": 'ae509b53-0479-4c3e-92d9-5c52f2a571a9',
+    "id_kategori": '76af1967-f571-4c1c-9da0-984d845a48ae',
     "isbn": "978-623-95112-3-5",
     "judul": "Pesan Guru Lintas Abad: Antologi Cerita Tentang Guruku",
     "pengarang": "Thomas Akaraya Sogen, dkk.",
@@ -1345,8 +1346,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 68,
-    "id_kategori": 2,
+    "id_buku": 'f4eb1854-efd2-441b-aa72-f794d3e5193d',
+    "id_kategori": '76af1967-f571-4c1c-9da0-984d845a48ae',
     "isbn": "978-623-93821-2-5",
     "judul": "Wanita Karier #Jilid 1",
     "pengarang": "Eltri Susanti Djo Talo, Yublina Fay, Janrida Nahak Muti, Muh. Natsir Ede, dkk.",
@@ -1364,8 +1365,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 69,
-    "id_kategori": 2,
+    "id_buku": '69117cf6-eb2c-484c-909f-4a4c9facea8d',
+    "id_kategori": '76af1967-f571-4c1c-9da0-984d845a48ae',
     "isbn": "978-623-98834-1-7",
     "judul": "Menenun Masa Depan Indonesia Dari Bumi Pancasila",
     "pengarang": "Wilfrid K. Nono, dkk.",
@@ -1383,8 +1384,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 70,
-    "id_kategori": 2,
+    "id_buku": '16e97833-bf9c-4b64-b3c7-01656ae59d82',
+    "id_kategori": '76af1967-f571-4c1c-9da0-984d845a48ae',
     "isbn": "978-0-312-38308-4",
     "judul": "Tempted (Tergoda): A House of Night Novel",
     "pengarang": "P. C. Cast & Kristin Cast",
@@ -1402,8 +1403,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 71,
-    "id_kategori": 2,
+    "id_buku": 'd63134fc-165c-4b20-bb0f-679977be6031',
+    "id_kategori": '76af1967-f571-4c1c-9da0-984d845a48ae',
     "isbn": "978-623-98834-3-1",
     "judul": "Gerak Langkah Pemimpin di Bumi Flobamorata (100 Hari Kerja Melki-Johni)",
     "pengarang": "Wilfrid K. Nono, dkk.",
@@ -1421,8 +1422,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 72,
-    "id_kategori": 2,
+    "id_buku": '24b8f4ec-879e-4b2f-be40-07a93ca47f5f',
+    "id_kategori": '76af1967-f571-4c1c-9da0-984d845a48ae',
     "isbn": "978-979-015-840-5",
     "judul": "Yang Terakhir Masuk Surga: Kisah-Kisah Hikmah Terbaik dalam Khazanah Kitab Klasik Islam",
     "pengarang": "Ismatillah Nouad",
@@ -1440,8 +1441,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 73,
-    "id_kategori": 2,
+    "id_buku": 'b18ecab3-85a3-460a-8bf5-ddc56c0e0961',
+    "id_kategori": '76af1967-f571-4c1c-9da0-984d845a48ae',
     "isbn": "978-623-93821-5-6",
     "judul": "Hadiah untuk Bundaku (Jilid II)",
     "pengarang": "Carolina Jovika Sigi, Skolastika Lebo, Inocentia Imelda Doe Nuga, dkk.",
@@ -1459,8 +1460,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 74,
-    "id_kategori": 2,
+    "id_buku": 'c16a05e4-317e-40a2-a716-75e7e34ccd58',
+    "id_kategori": '76af1967-f571-4c1c-9da0-984d845a48ae',
     "isbn": "978-623-98834-5-5",
     "judul": "Jejak Langkah 67 Tahun NTT",
     "pengarang": "Herman Musakabe & Wilfrid K. Nono, dkk.",
@@ -1478,8 +1479,8 @@ const data = {
     "link_ebook": null
   },
   {
-    "id_buku": 75,
-    "id_kategori": 2,
+    "id_buku": '72f85209-483e-4602-85ee-c760cb5ae000',
+    "id_kategori": '76af1967-f571-4c1c-9da0-984d845a48ae',
     "isbn": "978-979-3725-77-2",
     "judul": "Ruah 2020: Sabda Allah Menyegarkan Jiwa",
     "pengarang": "Karmelindo",
@@ -1499,2045 +1500,2045 @@ const data = {
 ],
   eksemplar: [
   {
-    "id_eksemplar": 125,
-    "id_buku": 1,
+    "id_eksemplar": 'c227f4a2-c315-4c20-8d4b-31001000e1b4',
+    "id_buku": '5873cda7-2d0b-4c71-b1e1-e403c307f4bc',
     "kode_eksemplar": "SMAN5/2024/XI/MAT/001-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 2,
-    "id_buku": 1,
+    "id_eksemplar": 'c3616280-5f88-4e0d-a27c-36620feb873f',
+    "id_buku": '5873cda7-2d0b-4c71-b1e1-e403c307f4bc',
     "kode_eksemplar": "SMAN5/2024/XI/MAT/001-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 3,
-    "id_buku": 1,
+    "id_eksemplar": '09ddcc1e-72ba-4e92-82b2-e53f810c1e20',
+    "id_buku": '5873cda7-2d0b-4c71-b1e1-e403c307f4bc',
     "kode_eksemplar": "SMAN5/2024/XI/MAT/001-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 4,
-    "id_buku": 1,
+    "id_eksemplar": '70c0a30c-4b72-45bb-a115-267b8787e087',
+    "id_buku": '5873cda7-2d0b-4c71-b1e1-e403c307f4bc',
     "kode_eksemplar": "SMAN5/2024/XI/MAT/001-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 5,
-    "id_buku": 2,
+    "id_eksemplar": 'b958d8da-174a-4ae8-bfd1-44befd0c4f36',
+    "id_buku": 'b0c03709-9107-468b-b77f-890eee1d229a',
     "kode_eksemplar": "SMAN5/2021/X/INF/002-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Dipinjam"
   },
   {
-    "id_eksemplar": 6,
-    "id_buku": 2,
+    "id_eksemplar": '75cd0bea-b3d8-40cb-8534-0abc2b3920ef',
+    "id_buku": 'b0c03709-9107-468b-b77f-890eee1d229a',
     "kode_eksemplar": "SMAN5/2021/X/INF/002-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 7,
-    "id_buku": 2,
+    "id_eksemplar": '3f198c67-f08f-4000-a8f7-4ecbe2ed7c08',
+    "id_buku": 'b0c03709-9107-468b-b77f-890eee1d229a',
     "kode_eksemplar": "SMAN5/2021/X/INF/002-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 8,
-    "id_buku": 2,
+    "id_eksemplar": '8b1ecba6-1e72-40c0-91c1-7f1155f8e950',
+    "id_buku": 'b0c03709-9107-468b-b77f-890eee1d229a',
     "kode_eksemplar": "SMAN5/2021/X/INF/002-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 9,
-    "id_buku": 3,
+    "id_eksemplar": '4c4b19b5-7814-4fc4-b1df-f2ebfa1987db',
+    "id_buku": 'd104584f-c265-4748-bbc7-6262ade57926',
     "kode_eksemplar": "SMAN5/2024/XI/FIS/003-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 10,
-    "id_buku": 3,
+    "id_eksemplar": 'abbb7849-9868-435d-870f-9137a4c22a87',
+    "id_buku": 'd104584f-c265-4748-bbc7-6262ade57926',
     "kode_eksemplar": "SMAN5/2024/XI/FIS/003-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 11,
-    "id_buku": 3,
+    "id_eksemplar": 'f5587def-0aa9-4d38-bf26-873f2aaefa21',
+    "id_buku": 'd104584f-c265-4748-bbc7-6262ade57926',
     "kode_eksemplar": "SMAN5/2024/XI/FIS/003-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 12,
-    "id_buku": 3,
+    "id_eksemplar": 'a4415afd-3f0e-4a66-b902-ad19a16dadd1',
+    "id_buku": 'd104584f-c265-4748-bbc7-6262ade57926',
     "kode_eksemplar": "SMAN5/2024/XI/FIS/003-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 21,
-    "id_buku": 6,
+    "id_eksemplar": '98fa9062-b01e-4fa8-af5b-97b106c6d248',
+    "id_buku": 'df03e438-4e6d-4c89-95ec-bb767d5b97ea',
     "kode_eksemplar": "SMAN5/2023/X/KIM/006-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 22,
-    "id_buku": 6,
+    "id_eksemplar": '15f163c7-a459-476e-a189-6610f3fe194c',
+    "id_buku": 'df03e438-4e6d-4c89-95ec-bb767d5b97ea',
     "kode_eksemplar": "SMAN5/2023/X/KIM/006-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 23,
-    "id_buku": 6,
+    "id_eksemplar": '51e48891-03b3-4866-b032-9ab07a7e6d0c',
+    "id_buku": 'df03e438-4e6d-4c89-95ec-bb767d5b97ea',
     "kode_eksemplar": "SMAN5/2023/X/KIM/006-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 24,
-    "id_buku": 6,
+    "id_eksemplar": '85f76e29-bee2-49b6-9a7d-5cea8643673f',
+    "id_buku": 'df03e438-4e6d-4c89-95ec-bb767d5b97ea',
     "kode_eksemplar": "SMAN5/2023/X/KIM/006-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 25,
-    "id_buku": 7,
+    "id_eksemplar": '84c0adcb-1d0c-49ef-b929-12bab185a341',
+    "id_buku": 'eb0636f8-e82f-4ef4-914a-e5e39e2d7980',
     "kode_eksemplar": "SMAN5/2023/X/EKO/007-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 26,
-    "id_buku": 7,
+    "id_eksemplar": '538162b6-63d4-49d4-b5db-bdce13148d65',
+    "id_buku": 'eb0636f8-e82f-4ef4-914a-e5e39e2d7980',
     "kode_eksemplar": "SMAN5/2023/X/EKO/007-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 27,
-    "id_buku": 7,
+    "id_eksemplar": '3f9950b8-7510-4988-88ae-95dc02e2f4c4',
+    "id_buku": 'eb0636f8-e82f-4ef4-914a-e5e39e2d7980',
     "kode_eksemplar": "SMAN5/2023/X/EKO/007-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 28,
-    "id_buku": 7,
+    "id_eksemplar": '27315515-ba5d-44b6-9d25-e22307257981',
+    "id_buku": 'eb0636f8-e82f-4ef4-914a-e5e39e2d7980',
     "kode_eksemplar": "SMAN5/2023/X/EKO/007-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 29,
-    "id_buku": 8,
+    "id_eksemplar": '4fad52b3-caba-4843-8348-dde9b1869e33',
+    "id_buku": '18bb426a-55ca-4490-8d35-45e5d59ac928',
     "kode_eksemplar": "SMAN5/2022/X/GEN/008-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 30,
-    "id_buku": 8,
+    "id_eksemplar": '86f56864-0626-4dfd-bab3-6165d01e3cb4',
+    "id_buku": '18bb426a-55ca-4490-8d35-45e5d59ac928',
     "kode_eksemplar": "SMAN5/2022/X/GEN/008-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 31,
-    "id_buku": 8,
+    "id_eksemplar": '86a265d6-ae3f-42fe-b0e9-709326f83395',
+    "id_buku": '18bb426a-55ca-4490-8d35-45e5d59ac928',
     "kode_eksemplar": "SMAN5/2022/X/GEN/008-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 32,
-    "id_buku": 8,
+    "id_eksemplar": '6a17c316-d0f8-480a-8555-0e42d0f0bba3',
+    "id_buku": '18bb426a-55ca-4490-8d35-45e5d59ac928',
     "kode_eksemplar": "SMAN5/2022/X/GEN/008-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 33,
-    "id_buku": 9,
+    "id_eksemplar": 'b8457b59-c32a-406e-806b-b249c6b01520',
+    "id_buku": '5767280b-9863-43d4-a2a4-c97031d654a1',
     "kode_eksemplar": "SMAN5/2023/X/PKN/009-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 34,
-    "id_buku": 9,
+    "id_eksemplar": '1a9b18d2-4a1d-4710-9171-f82ac1e74c80',
+    "id_buku": '5767280b-9863-43d4-a2a4-c97031d654a1',
     "kode_eksemplar": "SMAN5/2023/X/PKN/009-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 35,
-    "id_buku": 9,
+    "id_eksemplar": '7ed046a1-7684-4f84-bdbc-07d73d6a4e60',
+    "id_buku": '5767280b-9863-43d4-a2a4-c97031d654a1',
     "kode_eksemplar": "SMAN5/2023/X/PKN/009-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 36,
-    "id_buku": 9,
+    "id_eksemplar": '13edb62d-d6e1-4f07-a973-a7f48fbf349d',
+    "id_buku": '5767280b-9863-43d4-a2a4-c97031d654a1',
     "kode_eksemplar": "SMAN5/2023/X/PKN/009-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 37,
-    "id_buku": 10,
+    "id_eksemplar": '44c9996a-a0d7-4efe-b883-fb874059e7a6',
+    "id_buku": 'b98cc443-5ddf-4528-854b-e86d36b9ef6b',
     "kode_eksemplar": "SMAN5/2024/X/INF/010-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 38,
-    "id_buku": 10,
+    "id_eksemplar": 'b6959b83-9559-4514-b8f2-6edab0034133',
+    "id_buku": 'b98cc443-5ddf-4528-854b-e86d36b9ef6b',
     "kode_eksemplar": "SMAN5/2024/X/INF/010-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 39,
-    "id_buku": 10,
+    "id_eksemplar": '5f9a43e6-d1e5-4afa-b9fa-eff835f4b592',
+    "id_buku": 'b98cc443-5ddf-4528-854b-e86d36b9ef6b',
     "kode_eksemplar": "SMAN5/2024/X/INF/010-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 40,
-    "id_buku": 10,
+    "id_eksemplar": '97172d65-48f6-4537-93ac-3210fd8728e8',
+    "id_buku": 'b98cc443-5ddf-4528-854b-e86d36b9ef6b',
     "kode_eksemplar": "SMAN5/2024/X/INF/010-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 41,
-    "id_buku": 11,
+    "id_eksemplar": 'd13cfb9f-2ad4-46fe-a346-e23dd17b6c43',
+    "id_buku": '76a51caf-2b0f-48e1-a177-c6f273f9d0a0',
     "kode_eksemplar": "SMAN5/2023/X/SOS/011-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 42,
-    "id_buku": 11,
+    "id_eksemplar": 'df3def56-fa76-4697-9af2-3fbf386a8842',
+    "id_buku": '76a51caf-2b0f-48e1-a177-c6f273f9d0a0',
     "kode_eksemplar": "SMAN5/2023/X/SOS/011-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 43,
-    "id_buku": 11,
+    "id_eksemplar": '0175943b-6122-476c-b89d-4b786c918156',
+    "id_buku": '76a51caf-2b0f-48e1-a177-c6f273f9d0a0',
     "kode_eksemplar": "SMAN5/2023/X/SOS/011-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 44,
-    "id_buku": 11,
+    "id_eksemplar": 'f372413c-28e0-4c2c-9b17-1be78e29d2f7',
+    "id_buku": '76a51caf-2b0f-48e1-a177-c6f273f9d0a0',
     "kode_eksemplar": "SMAN5/2023/X/SOS/011-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 45,
-    "id_buku": 12,
+    "id_eksemplar": '6713afaf-3bb0-41d4-80d6-6849b10e13fb',
+    "id_buku": '5ab2a0fd-70e6-49ee-aaaa-d5f55f38f178',
     "kode_eksemplar": "SMAN5/2023/X/GEO/012-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 46,
-    "id_buku": 12,
+    "id_eksemplar": '60387c25-2a01-4704-a299-b75829735e76',
+    "id_buku": '5ab2a0fd-70e6-49ee-aaaa-d5f55f38f178',
     "kode_eksemplar": "SMAN5/2023/X/GEO/012-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 47,
-    "id_buku": 12,
+    "id_eksemplar": '66210892-8b9d-4665-9485-1dedff7bf594',
+    "id_buku": '5ab2a0fd-70e6-49ee-aaaa-d5f55f38f178',
     "kode_eksemplar": "SMAN5/2023/X/GEO/012-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 48,
-    "id_buku": 12,
+    "id_eksemplar": '077f578e-4213-4790-be3d-f0374241ab55',
+    "id_buku": '5ab2a0fd-70e6-49ee-aaaa-d5f55f38f178',
     "kode_eksemplar": "SMAN5/2023/X/GEO/012-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 49,
-    "id_buku": 13,
+    "id_eksemplar": '810f539f-9c8c-43ec-b634-a8147b5c9d34',
+    "id_buku": '83878eba-8e3a-4879-9cb2-caee3f0a9880',
     "kode_eksemplar": "SMAN5/2022/X/SBD/013-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 50,
-    "id_buku": 13,
+    "id_eksemplar": '479f6078-19e0-4ceb-915c-2ca1b394455c',
+    "id_buku": '83878eba-8e3a-4879-9cb2-caee3f0a9880',
     "kode_eksemplar": "SMAN5/2022/X/SBD/013-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 51,
-    "id_buku": 13,
+    "id_eksemplar": '3b0a8826-cfce-4a08-a137-44cb91a47340',
+    "id_buku": '83878eba-8e3a-4879-9cb2-caee3f0a9880',
     "kode_eksemplar": "SMAN5/2022/X/SBD/013-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 52,
-    "id_buku": 13,
+    "id_eksemplar": '4b604121-9f3b-474f-b887-178ce2ebfc6e',
+    "id_buku": '83878eba-8e3a-4879-9cb2-caee3f0a9880',
     "kode_eksemplar": "SMAN5/2022/X/SBD/013-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 53,
-    "id_buku": 14,
+    "id_eksemplar": 'ca6e7c54-5be1-4a22-97eb-9406157ebd61',
+    "id_buku": '0721f536-3738-4531-a997-c9397eb0a397',
     "kode_eksemplar": "SMAN5/2021/X/GEN/014-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 54,
-    "id_buku": 14,
+    "id_eksemplar": 'd13da102-44e2-4b30-82a6-321ecc73a0bc',
+    "id_buku": '0721f536-3738-4531-a997-c9397eb0a397',
     "kode_eksemplar": "SMAN5/2021/X/GEN/014-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 55,
-    "id_buku": 14,
+    "id_eksemplar": 'd1d39fbb-ede0-4702-b3ea-394cde42a5be',
+    "id_buku": '0721f536-3738-4531-a997-c9397eb0a397',
     "kode_eksemplar": "SMAN5/2021/X/GEN/014-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 56,
-    "id_buku": 14,
+    "id_eksemplar": '342fdc49-c078-4f96-9f9a-810a64b5126c',
+    "id_buku": '0721f536-3738-4531-a997-c9397eb0a397',
     "kode_eksemplar": "SMAN5/2021/X/GEN/014-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 57,
-    "id_buku": 15,
+    "id_eksemplar": '15261792-1d91-4434-a610-95142261b455',
+    "id_buku": 'a7a83331-fbe9-4fc3-8b31-8622fdf09f63',
     "kode_eksemplar": "SMAN5/2021/X/GEN/015-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 58,
-    "id_buku": 15,
+    "id_eksemplar": 'a2abf8ed-ea7f-4adb-8152-f1f379640777',
+    "id_buku": 'a7a83331-fbe9-4fc3-8b31-8622fdf09f63',
     "kode_eksemplar": "SMAN5/2021/X/GEN/015-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 59,
-    "id_buku": 15,
+    "id_eksemplar": '83baabd3-2cab-495e-a6fd-672338d8d8da',
+    "id_buku": 'a7a83331-fbe9-4fc3-8b31-8622fdf09f63',
     "kode_eksemplar": "SMAN5/2021/X/GEN/015-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 60,
-    "id_buku": 15,
+    "id_eksemplar": '932d107b-9f9b-44f5-b757-5af9b6e09d11',
+    "id_buku": 'a7a83331-fbe9-4fc3-8b31-8622fdf09f63',
     "kode_eksemplar": "SMAN5/2021/X/GEN/015-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 61,
-    "id_buku": 16,
+    "id_eksemplar": 'd1fa4f18-1e2b-41ef-8bde-4dcb19aaaf72',
+    "id_buku": '6d3b4cbc-4f08-4f11-b633-21e123749a27',
     "kode_eksemplar": "SMAN5/2023/X/INF/016-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 62,
-    "id_buku": 16,
+    "id_eksemplar": '5539c5b2-efd8-4b2e-a169-9e307675bdcf',
+    "id_buku": '6d3b4cbc-4f08-4f11-b633-21e123749a27',
     "kode_eksemplar": "SMAN5/2023/X/INF/016-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 63,
-    "id_buku": 16,
+    "id_eksemplar": 'a1b72851-07aa-438a-9778-1c458ac35308',
+    "id_buku": '6d3b4cbc-4f08-4f11-b633-21e123749a27',
     "kode_eksemplar": "SMAN5/2023/X/INF/016-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 64,
-    "id_buku": 16,
+    "id_eksemplar": '414e31d3-7534-4643-aff1-2f2e007733e4',
+    "id_buku": '6d3b4cbc-4f08-4f11-b633-21e123749a27',
     "kode_eksemplar": "SMAN5/2023/X/INF/016-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 65,
-    "id_buku": 17,
+    "id_eksemplar": '4d0bda8c-ef3a-4128-891a-371062c13aa7',
+    "id_buku": '4c2ecc92-714c-452a-b5df-8c148c8c8834',
     "kode_eksemplar": "SMAN5/2022/XII/INF/017-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 66,
-    "id_buku": 17,
+    "id_eksemplar": '38620bcf-f9a6-4d60-baf7-4652bcaf90ac',
+    "id_buku": '4c2ecc92-714c-452a-b5df-8c148c8c8834',
     "kode_eksemplar": "SMAN5/2022/XII/INF/017-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 67,
-    "id_buku": 17,
+    "id_eksemplar": '17fceb54-03d4-4a0f-a3c6-96145fc1ec28',
+    "id_buku": '4c2ecc92-714c-452a-b5df-8c148c8c8834',
     "kode_eksemplar": "SMAN5/2022/XII/INF/017-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 68,
-    "id_buku": 17,
+    "id_eksemplar": 'e1f5ca20-00ab-44d1-8a6c-8cb8cf978ce2',
+    "id_buku": '4c2ecc92-714c-452a-b5df-8c148c8c8834',
     "kode_eksemplar": "SMAN5/2022/XII/INF/017-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 69,
-    "id_buku": 18,
+    "id_eksemplar": 'e0b82e63-fff9-48d3-8a50-d10f917cda6f',
+    "id_buku": '47afbb4b-46e1-4ae3-911d-cddd179ecfc8',
     "kode_eksemplar": "SMAN5/2023/XI/SEJ/018-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 70,
-    "id_buku": 18,
+    "id_eksemplar": '32f944e2-86a6-4f81-8cfa-d282e6f0b632',
+    "id_buku": '47afbb4b-46e1-4ae3-911d-cddd179ecfc8',
     "kode_eksemplar": "SMAN5/2023/XI/SEJ/018-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 71,
-    "id_buku": 18,
+    "id_eksemplar": '35db9189-63a7-44aa-a98a-e883daf2792f',
+    "id_buku": '47afbb4b-46e1-4ae3-911d-cddd179ecfc8',
     "kode_eksemplar": "SMAN5/2023/XI/SEJ/018-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 72,
-    "id_buku": 18,
+    "id_eksemplar": 'd52c9633-0cba-4eb3-a474-2eb30c0ae052',
+    "id_buku": '47afbb4b-46e1-4ae3-911d-cddd179ecfc8',
     "kode_eksemplar": "SMAN5/2023/XI/SEJ/018-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 73,
-    "id_buku": 19,
+    "id_eksemplar": '02314a98-7d8c-46b1-85bb-977921f66ce9',
+    "id_buku": 'def3ee2f-00f4-492a-b8c7-53a290d24ad6',
     "kode_eksemplar": "SMAN5/2024/XI/KIM/019-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 74,
-    "id_buku": 19,
+    "id_eksemplar": '628daa0b-9502-43f8-aade-7195753f1e91',
+    "id_buku": 'def3ee2f-00f4-492a-b8c7-53a290d24ad6',
     "kode_eksemplar": "SMAN5/2024/XI/KIM/019-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 75,
-    "id_buku": 19,
+    "id_eksemplar": 'c5d87300-72db-4e2c-a6ef-088d8ffb9328',
+    "id_buku": 'def3ee2f-00f4-492a-b8c7-53a290d24ad6',
     "kode_eksemplar": "SMAN5/2024/XI/KIM/019-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 76,
-    "id_buku": 19,
+    "id_eksemplar": '29668afa-671c-4c74-bf05-625d17a4a709',
+    "id_buku": 'def3ee2f-00f4-492a-b8c7-53a290d24ad6',
     "kode_eksemplar": "SMAN5/2024/XI/KIM/019-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 77,
-    "id_buku": 20,
+    "id_eksemplar": '2bbbe4b8-fe8b-4176-8fdc-8f8e5cdebfeb',
+    "id_buku": '59b9b343-96ca-4965-b2e8-92737798286a',
     "kode_eksemplar": "SMAN5/2024/XI/SEJ/020-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 78,
-    "id_buku": 20,
+    "id_eksemplar": '7cc490f1-6a49-49ef-8a0d-7515b5836d84',
+    "id_buku": '59b9b343-96ca-4965-b2e8-92737798286a',
     "kode_eksemplar": "SMAN5/2024/XI/SEJ/020-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 79,
-    "id_buku": 20,
+    "id_eksemplar": 'ffca00e1-6a64-42a7-89d9-42c6d26fb908',
+    "id_buku": '59b9b343-96ca-4965-b2e8-92737798286a',
     "kode_eksemplar": "SMAN5/2024/XI/SEJ/020-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 80,
-    "id_buku": 20,
+    "id_eksemplar": '5f398588-e4d7-42dc-a3e1-ffd5f65f5b28',
+    "id_buku": '59b9b343-96ca-4965-b2e8-92737798286a',
     "kode_eksemplar": "SMAN5/2024/XI/SEJ/020-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 81,
-    "id_buku": 21,
+    "id_eksemplar": '8acf6418-8338-4510-a36c-536439638d02',
+    "id_buku": 'e6a395b1-af05-4771-92fe-fef6df32e1c4',
     "kode_eksemplar": "SMAN5/2023/XI/SOS/021-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 82,
-    "id_buku": 21,
+    "id_eksemplar": '0589f9e7-051b-44fc-95eb-19f134ae3a75',
+    "id_buku": 'e6a395b1-af05-4771-92fe-fef6df32e1c4',
     "kode_eksemplar": "SMAN5/2023/XI/SOS/021-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 83,
-    "id_buku": 21,
+    "id_eksemplar": '7e28244a-9fdb-449e-9439-aaecf5ab0682',
+    "id_buku": 'e6a395b1-af05-4771-92fe-fef6df32e1c4',
     "kode_eksemplar": "SMAN5/2023/XI/SOS/021-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 84,
-    "id_buku": 21,
+    "id_eksemplar": 'ab6b8271-8403-4156-b1ec-c1036d85e8df',
+    "id_buku": 'e6a395b1-af05-4771-92fe-fef6df32e1c4',
     "kode_eksemplar": "SMAN5/2023/XI/SOS/021-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 85,
-    "id_buku": 22,
+    "id_eksemplar": '8f14785b-a370-43ee-977b-955563a4ccdd',
+    "id_buku": '86468013-d412-407f-8a17-26000ef51461',
     "kode_eksemplar": "SMAN5/2023/XI/SBD/022-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 86,
-    "id_buku": 22,
+    "id_eksemplar": 'e8f10264-5b0b-482d-bb00-b786543d4c90',
+    "id_buku": '86468013-d412-407f-8a17-26000ef51461',
     "kode_eksemplar": "SMAN5/2023/XI/SBD/022-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 87,
-    "id_buku": 22,
+    "id_eksemplar": '9846971e-9bea-4bb8-b04b-1825a9906071',
+    "id_buku": '86468013-d412-407f-8a17-26000ef51461',
     "kode_eksemplar": "SMAN5/2023/XI/SBD/022-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 88,
-    "id_buku": 22,
+    "id_eksemplar": '3fcf44ef-595f-4469-a87b-417d0a1dea49',
+    "id_buku": '86468013-d412-407f-8a17-26000ef51461',
     "kode_eksemplar": "SMAN5/2023/XI/SBD/022-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 89,
-    "id_buku": 23,
+    "id_eksemplar": '27ffb758-2640-4c84-93b7-db9457f82195',
+    "id_buku": '82acd2ba-fe50-4c3b-bdbe-256439d2039b',
     "kode_eksemplar": "SMAN5/2024/XI/MAT/023-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 90,
-    "id_buku": 23,
+    "id_eksemplar": '2c66f2d6-0d7b-4766-920a-b13f648bb703',
+    "id_buku": '82acd2ba-fe50-4c3b-bdbe-256439d2039b',
     "kode_eksemplar": "SMAN5/2024/XI/MAT/023-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 91,
-    "id_buku": 23,
+    "id_eksemplar": 'c2a00f65-9ba6-4920-adaa-bebbdb352e34',
+    "id_buku": '82acd2ba-fe50-4c3b-bdbe-256439d2039b',
     "kode_eksemplar": "SMAN5/2024/XI/MAT/023-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 92,
-    "id_buku": 23,
+    "id_eksemplar": 'bdcf169c-cf84-4228-b7b7-d4995e4ea0c2',
+    "id_buku": '82acd2ba-fe50-4c3b-bdbe-256439d2039b',
     "kode_eksemplar": "SMAN5/2024/XI/MAT/023-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 93,
-    "id_buku": 24,
+    "id_eksemplar": '4d9261f5-6c11-48bc-9c48-337b7ae48c4c',
+    "id_buku": 'fb0e16bd-2263-4928-a254-d6b4c9981100',
     "kode_eksemplar": "SMAN5/2024/XI/ING/024-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 94,
-    "id_buku": 24,
+    "id_eksemplar": 'e04bed57-8988-4c27-b4b6-22ed4df1ab93',
+    "id_buku": 'fb0e16bd-2263-4928-a254-d6b4c9981100',
     "kode_eksemplar": "SMAN5/2024/XI/ING/024-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 95,
-    "id_buku": 24,
+    "id_eksemplar": 'bb9cd6b1-a9e2-4a71-b54d-1601cc30a0d4',
+    "id_buku": 'fb0e16bd-2263-4928-a254-d6b4c9981100',
     "kode_eksemplar": "SMAN5/2024/XI/ING/024-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 96,
-    "id_buku": 24,
+    "id_eksemplar": '4e03a9f7-3ff6-4c12-88df-298bef248393',
+    "id_buku": 'fb0e16bd-2263-4928-a254-d6b4c9981100',
     "kode_eksemplar": "SMAN5/2024/XI/ING/024-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 97,
-    "id_buku": 25,
+    "id_eksemplar": '74d9d81d-2875-4014-b320-c773c8e39637',
+    "id_buku": '81b9fa58-29c2-47dc-ab8c-2514021a362e',
     "kode_eksemplar": "SMAN5/2024/XI/GEO/025-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 98,
-    "id_buku": 25,
+    "id_eksemplar": '551fdfcf-23bc-49f4-8187-4ae52d61a879',
+    "id_buku": '81b9fa58-29c2-47dc-ab8c-2514021a362e',
     "kode_eksemplar": "SMAN5/2024/XI/GEO/025-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 99,
-    "id_buku": 25,
+    "id_eksemplar": '2decc74a-fa5d-4198-8e65-d1d1322fd7d5',
+    "id_buku": '81b9fa58-29c2-47dc-ab8c-2514021a362e',
     "kode_eksemplar": "SMAN5/2024/XI/GEO/025-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 100,
-    "id_buku": 25,
+    "id_eksemplar": '4fe8dff6-0be5-4de4-b5fa-1507946ed589',
+    "id_buku": '81b9fa58-29c2-47dc-ab8c-2514021a362e',
     "kode_eksemplar": "SMAN5/2024/XI/GEO/025-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 101,
-    "id_buku": 26,
+    "id_eksemplar": 'db6cfb2a-3832-4645-82dd-9c8db0262e07',
+    "id_buku": '7fdd70f0-3bc7-4ac5-9f1b-d5f7a1dd0526',
     "kode_eksemplar": "SMAN5/2021/XI/PAK/026-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 102,
-    "id_buku": 26,
+    "id_eksemplar": '4f59748f-fc62-42bb-88db-ee8daf048e43',
+    "id_buku": '7fdd70f0-3bc7-4ac5-9f1b-d5f7a1dd0526',
     "kode_eksemplar": "SMAN5/2021/XI/PAK/026-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 103,
-    "id_buku": 26,
+    "id_eksemplar": 'bb0923be-7bcb-4991-a594-fd5b35c2e057',
+    "id_buku": '7fdd70f0-3bc7-4ac5-9f1b-d5f7a1dd0526',
     "kode_eksemplar": "SMAN5/2021/XI/PAK/026-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 104,
-    "id_buku": 26,
+    "id_eksemplar": '53f47c42-5acd-48b2-91f8-a1828e24115c',
+    "id_buku": '7fdd70f0-3bc7-4ac5-9f1b-d5f7a1dd0526',
     "kode_eksemplar": "SMAN5/2021/XI/PAK/026-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 105,
-    "id_buku": 27,
+    "id_eksemplar": '91aa3a77-6ba6-4ebc-8ada-7c531818abc7',
+    "id_buku": '905a65fb-b171-4a76-8107-712e6ebaa3a9',
     "kode_eksemplar": "SMAN5/2023/XI/EKO/027-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 106,
-    "id_buku": 27,
+    "id_eksemplar": '259961af-1ccb-4c1d-9372-09b80a8c969b',
+    "id_buku": '905a65fb-b171-4a76-8107-712e6ebaa3a9',
     "kode_eksemplar": "SMAN5/2023/XI/EKO/027-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 107,
-    "id_buku": 27,
+    "id_eksemplar": 'd2abd5d6-72a8-40e0-a403-8c6dd83f908b',
+    "id_buku": '905a65fb-b171-4a76-8107-712e6ebaa3a9',
     "kode_eksemplar": "SMAN5/2023/XI/EKO/027-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 108,
-    "id_buku": 27,
+    "id_eksemplar": 'e0cadff4-d4cf-4647-bb51-28ad9553488d',
+    "id_buku": '905a65fb-b171-4a76-8107-712e6ebaa3a9',
     "kode_eksemplar": "SMAN5/2023/XI/EKO/027-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 109,
-    "id_buku": 28,
+    "id_eksemplar": 'de81471d-f253-4038-9686-50199a5b2ffd',
+    "id_buku": '5edef00c-02e0-402b-93ec-e4daef88a0b0',
     "kode_eksemplar": "SMAN5/2021/XI/SEJ/028-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 110,
-    "id_buku": 28,
+    "id_eksemplar": 'bf496808-5307-4f39-b252-b3e646ae95d0',
+    "id_buku": '5edef00c-02e0-402b-93ec-e4daef88a0b0',
     "kode_eksemplar": "SMAN5/2021/XI/SEJ/028-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 111,
-    "id_buku": 28,
+    "id_eksemplar": '4221905a-327e-4c79-bc5f-a342f5889d89',
+    "id_buku": '5edef00c-02e0-402b-93ec-e4daef88a0b0',
     "kode_eksemplar": "SMAN5/2021/XI/SEJ/028-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 112,
-    "id_buku": 28,
+    "id_eksemplar": '0643e973-fd6d-48f0-9a72-c029816368dc',
+    "id_buku": '5edef00c-02e0-402b-93ec-e4daef88a0b0',
     "kode_eksemplar": "SMAN5/2021/XI/SEJ/028-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 113,
-    "id_buku": 29,
+    "id_eksemplar": '09d97b46-d693-44da-b1d2-1527c24f5233',
+    "id_buku": '62d7393a-ee1e-4012-a43c-aac46037e72e',
     "kode_eksemplar": "SMAN5/2021/XI/IND/029-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 114,
-    "id_buku": 29,
+    "id_eksemplar": 'dadc9b08-40de-46cb-af37-ff1aa5c876c4',
+    "id_buku": '62d7393a-ee1e-4012-a43c-aac46037e72e',
     "kode_eksemplar": "SMAN5/2021/XI/IND/029-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 115,
-    "id_buku": 29,
+    "id_eksemplar": 'bf1ddcc8-dcc1-45a1-803a-986105245759',
+    "id_buku": '62d7393a-ee1e-4012-a43c-aac46037e72e',
     "kode_eksemplar": "SMAN5/2021/XI/IND/029-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 116,
-    "id_buku": 29,
+    "id_eksemplar": '2495331a-7eba-404f-a8bb-853efafed62a',
+    "id_buku": '62d7393a-ee1e-4012-a43c-aac46037e72e',
     "kode_eksemplar": "SMAN5/2021/XI/IND/029-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 117,
-    "id_buku": 30,
+    "id_eksemplar": 'd2c49764-c954-4ef6-90cf-dcb004db5515',
+    "id_buku": '397907b1-939d-48ea-8341-0167bce1db92',
     "kode_eksemplar": "SMAN5/2017/XI/ING/030-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 118,
-    "id_buku": 30,
+    "id_eksemplar": '7cc97c7f-1fc5-4a3a-a2f2-9d455461e218',
+    "id_buku": '397907b1-939d-48ea-8341-0167bce1db92',
     "kode_eksemplar": "SMAN5/2017/XI/ING/030-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 119,
-    "id_buku": 30,
+    "id_eksemplar": 'ea26a006-9806-4be4-9b37-38ad24803ba5',
+    "id_buku": '397907b1-939d-48ea-8341-0167bce1db92',
     "kode_eksemplar": "SMAN5/2017/XI/ING/030-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 120,
-    "id_buku": 30,
+    "id_eksemplar": 'bc6531f5-0375-4084-80ef-d21de29fb5e0',
+    "id_buku": '397907b1-939d-48ea-8341-0167bce1db92',
     "kode_eksemplar": "SMAN5/2017/XI/ING/030-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 121,
-    "id_buku": 31,
+    "id_eksemplar": 'bfc06365-78cc-4a13-8e29-8bb68f7310a9',
+    "id_buku": 'a44ce728-4fd6-43bf-8540-a2fea74a3b28',
     "kode_eksemplar": "SMAN5/2021/XI/ING/031-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 122,
-    "id_buku": 31,
+    "id_eksemplar": 'fe7e3bbc-3385-4528-be26-46ad2f797049',
+    "id_buku": 'a44ce728-4fd6-43bf-8540-a2fea74a3b28',
     "kode_eksemplar": "SMAN5/2021/XI/ING/031-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 123,
-    "id_buku": 31,
+    "id_eksemplar": 'a8a12ee4-d98c-4685-9db8-b95b4141e70e',
+    "id_buku": 'a44ce728-4fd6-43bf-8540-a2fea74a3b28',
     "kode_eksemplar": "SMAN5/2021/XI/ING/031-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 124,
-    "id_buku": 31,
+    "id_eksemplar": '04a03f2b-9268-449b-b5f7-67c44e18b7a3',
+    "id_buku": 'a44ce728-4fd6-43bf-8540-a2fea74a3b28',
     "kode_eksemplar": "SMAN5/2021/XI/ING/031-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 126,
-    "id_buku": 32,
+    "id_eksemplar": '9b4d5d3b-cfd9-4ba5-a1e8-0fdee78e7656',
+    "id_buku": '7ebff364-8416-4dd9-ac2b-757735b54f62',
     "kode_eksemplar": "SMAN5/2024/XII/SBD/032-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 127,
-    "id_buku": 32,
+    "id_eksemplar": 'edc3e0c5-2ec0-4345-989c-97b0e1da74f6',
+    "id_buku": '7ebff364-8416-4dd9-ac2b-757735b54f62',
     "kode_eksemplar": "SMAN5/2024/XII/SBD/032-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 128,
-    "id_buku": 32,
+    "id_eksemplar": '9acb3c87-f7d9-4e30-82df-7df14ab21c88',
+    "id_buku": '7ebff364-8416-4dd9-ac2b-757735b54f62',
     "kode_eksemplar": "SMAN5/2024/XII/SBD/032-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 129,
-    "id_buku": 32,
+    "id_eksemplar": 'e27a4bf3-f10d-484d-b427-26f6a245fd41',
+    "id_buku": '7ebff364-8416-4dd9-ac2b-757735b54f62',
     "kode_eksemplar": "SMAN5/2024/XII/SBD/032-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 130,
-    "id_buku": 33,
+    "id_eksemplar": '8c5f233b-eb77-44e8-a4ea-76c5d02a4fd6',
+    "id_buku": 'b31f1ad3-76b9-4705-a769-aa2786ad1951',
     "kode_eksemplar": "SMAN5/2024/XII/GEO/033-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 131,
-    "id_buku": 33,
+    "id_eksemplar": '320655e6-fc2b-494f-ad88-750f0e141121',
+    "id_buku": 'b31f1ad3-76b9-4705-a769-aa2786ad1951',
     "kode_eksemplar": "SMAN5/2024/XII/GEO/033-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 132,
-    "id_buku": 33,
+    "id_eksemplar": 'fbc07f51-f91b-4ba5-8839-b7181407cf83',
+    "id_buku": 'b31f1ad3-76b9-4705-a769-aa2786ad1951',
     "kode_eksemplar": "SMAN5/2024/XII/GEO/033-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 133,
-    "id_buku": 33,
+    "id_eksemplar": '59a55133-c035-4909-8b02-79d891fdf7b9',
+    "id_buku": 'b31f1ad3-76b9-4705-a769-aa2786ad1951',
     "kode_eksemplar": "SMAN5/2024/XII/GEO/033-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 134,
-    "id_buku": 34,
+    "id_eksemplar": '4ad011c4-c011-4634-95a4-b46793df9e3f',
+    "id_buku": '3b41c98c-5171-4eec-b9e0-1748c8ec2a65',
     "kode_eksemplar": "SMAN5/2024/XII/SBD/034-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 135,
-    "id_buku": 34,
+    "id_eksemplar": '4de294c6-1671-4490-90bc-912ac8e05443',
+    "id_buku": '3b41c98c-5171-4eec-b9e0-1748c8ec2a65',
     "kode_eksemplar": "SMAN5/2024/XII/SBD/034-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 136,
-    "id_buku": 34,
+    "id_eksemplar": '42d496bf-8cd7-4cc0-9327-b879b829ee9b',
+    "id_buku": '3b41c98c-5171-4eec-b9e0-1748c8ec2a65',
     "kode_eksemplar": "SMAN5/2024/XII/SBD/034-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 137,
-    "id_buku": 34,
+    "id_eksemplar": 'f18536a5-e3f8-4312-acc8-e8bd062418db',
+    "id_buku": '3b41c98c-5171-4eec-b9e0-1748c8ec2a65',
     "kode_eksemplar": "SMAN5/2024/XII/SBD/034-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 138,
-    "id_buku": 35,
+    "id_eksemplar": '7629e766-50cf-4830-8259-03af23add8ec',
+    "id_buku": '36153608-acfc-4f70-a798-29622f3d7259',
     "kode_eksemplar": "SMAN5/2024/XII/IND/035-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 139,
-    "id_buku": 35,
+    "id_eksemplar": 'e77f996a-0229-441b-b94e-92c315074570',
+    "id_buku": '36153608-acfc-4f70-a798-29622f3d7259',
     "kode_eksemplar": "SMAN5/2024/XII/IND/035-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 140,
-    "id_buku": 35,
+    "id_eksemplar": 'f48bc2db-335f-401e-8c1d-a6a0f900d789',
+    "id_buku": '36153608-acfc-4f70-a798-29622f3d7259',
     "kode_eksemplar": "SMAN5/2024/XII/IND/035-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 141,
-    "id_buku": 35,
+    "id_eksemplar": '0a4a98b6-e4d2-4ec9-b5ea-3c09d76edc3c',
+    "id_buku": '36153608-acfc-4f70-a798-29622f3d7259',
     "kode_eksemplar": "SMAN5/2024/XII/IND/035-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 142,
-    "id_buku": 36,
+    "id_eksemplar": '6c221bca-a363-447c-8041-315f6c91cedd',
+    "id_buku": 'a132b772-103b-49e1-8e0a-6e8765635f09',
     "kode_eksemplar": "SMAN5/2024/XII/PAI/036-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 143,
-    "id_buku": 36,
+    "id_eksemplar": 'd9545768-7e3e-4317-8866-1e41000a7898',
+    "id_buku": 'a132b772-103b-49e1-8e0a-6e8765635f09',
     "kode_eksemplar": "SMAN5/2024/XII/PAI/036-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 144,
-    "id_buku": 36,
+    "id_eksemplar": 'fa3f6a0e-6c74-45fa-9b8a-edc5b1610301',
+    "id_buku": 'a132b772-103b-49e1-8e0a-6e8765635f09',
     "kode_eksemplar": "SMAN5/2024/XII/PAI/036-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 145,
-    "id_buku": 36,
+    "id_eksemplar": '78507067-5d83-4dff-8d64-2353a46f4910',
+    "id_buku": 'a132b772-103b-49e1-8e0a-6e8765635f09',
     "kode_eksemplar": "SMAN5/2024/XII/PAI/036-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 146,
-    "id_buku": 37,
+    "id_eksemplar": '5373642c-2c7c-42de-8a50-511a8b03a683',
+    "id_buku": '70b0c1df-619b-4b04-a5dc-1833b45cccb3',
     "kode_eksemplar": "SMAN5/2024/XII/MAT/037-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 147,
-    "id_buku": 37,
+    "id_eksemplar": '712f0c75-84b8-43f6-b330-8ffe29c1c344',
+    "id_buku": '70b0c1df-619b-4b04-a5dc-1833b45cccb3',
     "kode_eksemplar": "SMAN5/2024/XII/MAT/037-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 148,
-    "id_buku": 37,
+    "id_eksemplar": 'e609e963-071e-4de9-bd10-829d67882697',
+    "id_buku": '70b0c1df-619b-4b04-a5dc-1833b45cccb3',
     "kode_eksemplar": "SMAN5/2024/XII/MAT/037-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 149,
-    "id_buku": 37,
+    "id_eksemplar": 'a2196cb3-66f4-4122-abb3-73f2b1cdbda2',
+    "id_buku": '70b0c1df-619b-4b04-a5dc-1833b45cccb3',
     "kode_eksemplar": "SMAN5/2024/XII/MAT/037-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 150,
-    "id_buku": 38,
+    "id_eksemplar": 'bb75bda2-f7d6-48e4-807b-1a6d08c5fcc5',
+    "id_buku": 'c0edbe80-f2e0-4c39-a6e6-a40ac4ca4c39',
     "kode_eksemplar": "SMAN5/2024/XII/FIS/038-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 151,
-    "id_buku": 38,
+    "id_eksemplar": '1050b06e-ad04-4c1f-8da8-56129e29fbe8',
+    "id_buku": 'c0edbe80-f2e0-4c39-a6e6-a40ac4ca4c39',
     "kode_eksemplar": "SMAN5/2024/XII/FIS/038-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 152,
-    "id_buku": 38,
+    "id_eksemplar": 'cc01c93d-9194-420b-aeb1-60243b25fa1b',
+    "id_buku": 'c0edbe80-f2e0-4c39-a6e6-a40ac4ca4c39',
     "kode_eksemplar": "SMAN5/2024/XII/FIS/038-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 153,
-    "id_buku": 38,
+    "id_eksemplar": '89b92c6a-21fc-4f54-8068-dfc8aedec429',
+    "id_buku": 'c0edbe80-f2e0-4c39-a6e6-a40ac4ca4c39',
     "kode_eksemplar": "SMAN5/2024/XII/FIS/038-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 154,
-    "id_buku": 39,
+    "id_eksemplar": '5b2a0296-8dd3-4e66-9f59-e1ab51007127',
+    "id_buku": '0dfae94e-7ebd-4470-b6c3-69bbebeac6e0',
     "kode_eksemplar": "SMAN5/2022/XII/GEO/039-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 155,
-    "id_buku": 39,
+    "id_eksemplar": '48c5fb5a-e526-464c-ab30-f83e259ba1aa',
+    "id_buku": '0dfae94e-7ebd-4470-b6c3-69bbebeac6e0',
     "kode_eksemplar": "SMAN5/2022/XII/GEO/039-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 156,
-    "id_buku": 39,
+    "id_eksemplar": 'fff4fd27-90fe-4339-847c-b4a4ca305c77',
+    "id_buku": '0dfae94e-7ebd-4470-b6c3-69bbebeac6e0',
     "kode_eksemplar": "SMAN5/2022/XII/GEO/039-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 157,
-    "id_buku": 39,
+    "id_eksemplar": 'c696f456-d042-4979-8d3f-d663b0da3d07',
+    "id_buku": '0dfae94e-7ebd-4470-b6c3-69bbebeac6e0',
     "kode_eksemplar": "SMAN5/2022/XII/GEO/039-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 158,
-    "id_buku": 40,
+    "id_eksemplar": '28ef74b2-69bc-41a1-a96d-21b6f994adfb',
+    "id_buku": '1051326c-54d4-4147-b760-3fae29334efe',
     "kode_eksemplar": "SMAN5/2018/XII/SBD/040-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 159,
-    "id_buku": 40,
+    "id_eksemplar": 'ee7c3950-56b7-4222-8638-b3c0d9ad9e3a',
+    "id_buku": '1051326c-54d4-4147-b760-3fae29334efe',
     "kode_eksemplar": "SMAN5/2018/XII/SBD/040-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 160,
-    "id_buku": 40,
+    "id_eksemplar": '7f627cbc-e771-4cbb-9ceb-6006a385036e',
+    "id_buku": '1051326c-54d4-4147-b760-3fae29334efe',
     "kode_eksemplar": "SMAN5/2018/XII/SBD/040-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 161,
-    "id_buku": 40,
+    "id_eksemplar": '39cb1cd3-df0e-44da-b094-618385be7093',
+    "id_buku": '1051326c-54d4-4147-b760-3fae29334efe',
     "kode_eksemplar": "SMAN5/2018/XII/SBD/040-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 162,
-    "id_buku": 41,
+    "id_eksemplar": '4f765161-2af7-4669-8386-017ba3b2ecb9',
+    "id_buku": '8f3fa26b-e946-4137-a75f-4de037e88dd7',
     "kode_eksemplar": "SMAN5/2024/XII/KIM/041-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 163,
-    "id_buku": 41,
+    "id_eksemplar": 'd09fe8b7-6a57-423f-9835-683c6f0f6ee6',
+    "id_buku": '8f3fa26b-e946-4137-a75f-4de037e88dd7',
     "kode_eksemplar": "SMAN5/2024/XII/KIM/041-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 164,
-    "id_buku": 41,
+    "id_eksemplar": 'b14ba082-f0e5-490d-a9f0-fee4e06ace76',
+    "id_buku": '8f3fa26b-e946-4137-a75f-4de037e88dd7',
     "kode_eksemplar": "SMAN5/2024/XII/KIM/041-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 165,
-    "id_buku": 41,
+    "id_eksemplar": '5df44606-f031-4d32-a04b-2053fba93fe5',
+    "id_buku": '8f3fa26b-e946-4137-a75f-4de037e88dd7',
     "kode_eksemplar": "SMAN5/2024/XII/KIM/041-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 166,
-    "id_buku": 42,
+    "id_eksemplar": 'caf906a8-b726-4888-be62-c24dcfe5cea2',
+    "id_buku": '19b2272d-707b-4068-ad13-b1f7812a4aa7',
     "kode_eksemplar": "SMAN5/2024/XII/EKO/042-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 167,
-    "id_buku": 42,
+    "id_eksemplar": 'e1c3b8ac-a144-4068-a92e-53014eaa48e0',
+    "id_buku": '19b2272d-707b-4068-ad13-b1f7812a4aa7',
     "kode_eksemplar": "SMAN5/2024/XII/EKO/042-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 168,
-    "id_buku": 42,
+    "id_eksemplar": '3c301bbe-fbe0-4904-a5c4-1bb731313918',
+    "id_buku": '19b2272d-707b-4068-ad13-b1f7812a4aa7',
     "kode_eksemplar": "SMAN5/2024/XII/EKO/042-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 169,
-    "id_buku": 42,
+    "id_eksemplar": '9c68dcc7-5a90-4d52-8056-951aa90f07eb',
+    "id_buku": '19b2272d-707b-4068-ad13-b1f7812a4aa7',
     "kode_eksemplar": "SMAN5/2024/XII/EKO/042-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 170,
-    "id_buku": 43,
+    "id_eksemplar": '630e5c45-5693-4160-b0ee-3ad208347e98',
+    "id_buku": 'ab05c2c6-2442-40ed-8f34-4fdd1624382d',
     "kode_eksemplar": "SMAN5/2024/XII/SEJ/043-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 171,
-    "id_buku": 43,
+    "id_eksemplar": 'deaecf71-421a-4f6d-8d48-8f64977cc6ba',
+    "id_buku": 'ab05c2c6-2442-40ed-8f34-4fdd1624382d',
     "kode_eksemplar": "SMAN5/2024/XII/SEJ/043-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 172,
-    "id_buku": 43,
+    "id_eksemplar": '3b9a3fdc-7155-45d0-81c5-811cb2661d34',
+    "id_buku": 'ab05c2c6-2442-40ed-8f34-4fdd1624382d',
     "kode_eksemplar": "SMAN5/2024/XII/SEJ/043-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 173,
-    "id_buku": 43,
+    "id_eksemplar": '684be1c7-f4ba-4b07-aecc-1dce806b6b51',
+    "id_buku": 'ab05c2c6-2442-40ed-8f34-4fdd1624382d',
     "kode_eksemplar": "SMAN5/2024/XII/SEJ/043-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 174,
-    "id_buku": 44,
+    "id_eksemplar": '07cabc28-5658-4d4f-b582-833a83a55885',
+    "id_buku": '5776601e-ea1c-4103-9f46-eb14b8b6ebe8',
     "kode_eksemplar": "SMAN5/2022/XII/IND/044-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 175,
-    "id_buku": 44,
+    "id_eksemplar": '71fa81e5-37d5-4c50-9a07-c6ef82479d45',
+    "id_buku": '5776601e-ea1c-4103-9f46-eb14b8b6ebe8',
     "kode_eksemplar": "SMAN5/2022/XII/IND/044-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 176,
-    "id_buku": 44,
+    "id_eksemplar": '2f6412a5-36fe-4ed5-967e-df2a325a1a93',
+    "id_buku": '5776601e-ea1c-4103-9f46-eb14b8b6ebe8',
     "kode_eksemplar": "SMAN5/2022/XII/IND/044-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 177,
-    "id_buku": 44,
+    "id_eksemplar": '195c525a-952d-49fa-8996-6897579fdbfa',
+    "id_buku": '5776601e-ea1c-4103-9f46-eb14b8b6ebe8',
     "kode_eksemplar": "SMAN5/2022/XII/IND/044-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 178,
-    "id_buku": 45,
+    "id_eksemplar": 'f0c2c5df-21aa-4b0f-96c1-78003531bebf',
+    "id_buku": '1922dbd4-d4cb-4a49-a97c-f724929757b8',
     "kode_eksemplar": "SMAN5/2024/XII/PJK/045-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 179,
-    "id_buku": 45,
+    "id_eksemplar": '24cae3cc-16ed-425d-9d4f-9a17e8b85f9c',
+    "id_buku": '1922dbd4-d4cb-4a49-a97c-f724929757b8',
     "kode_eksemplar": "SMAN5/2024/XII/PJK/045-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 180,
-    "id_buku": 45,
+    "id_eksemplar": '8aac280f-d4f9-4010-8f96-8aafd2fa58a3',
+    "id_buku": '1922dbd4-d4cb-4a49-a97c-f724929757b8',
     "kode_eksemplar": "SMAN5/2024/XII/PJK/045-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 181,
-    "id_buku": 45,
+    "id_eksemplar": '4085180e-f318-465f-927c-2a42f3e55007',
+    "id_buku": '1922dbd4-d4cb-4a49-a97c-f724929757b8',
     "kode_eksemplar": "SMAN5/2024/XII/PJK/045-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 182,
-    "id_buku": 46,
+    "id_eksemplar": '36cef562-04af-4d5c-add8-e6b415cc3ca9',
+    "id_buku": 'ea79c4ad-d14c-4f39-a908-75ce00302377',
     "kode_eksemplar": "SMAN5/2024/XII/BIO/046-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 183,
-    "id_buku": 46,
+    "id_eksemplar": 'f2f41c4f-d84f-431a-8ca4-ef0245d80014',
+    "id_buku": 'ea79c4ad-d14c-4f39-a908-75ce00302377',
     "kode_eksemplar": "SMAN5/2024/XII/BIO/046-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 184,
-    "id_buku": 46,
+    "id_eksemplar": '768534c6-c353-4b4f-901d-10e597528781',
+    "id_buku": 'ea79c4ad-d14c-4f39-a908-75ce00302377',
     "kode_eksemplar": "SMAN5/2024/XII/BIO/046-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 185,
-    "id_buku": 46,
+    "id_eksemplar": '420b92d0-9c2d-4a9a-9c55-67f813f6070c',
+    "id_buku": 'ea79c4ad-d14c-4f39-a908-75ce00302377',
     "kode_eksemplar": "SMAN5/2024/XII/BIO/046-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 186,
-    "id_buku": 47,
+    "id_eksemplar": '37ea48e9-77a4-47a8-9668-a5144e909863',
+    "id_buku": 'db63927c-ee51-47f1-b636-8bf75766c830',
     "kode_eksemplar": "SMAN5/2024/XII/SOS/047-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 187,
-    "id_buku": 47,
+    "id_eksemplar": '6d47b492-d04b-4b21-b711-a8d11d481566',
+    "id_buku": 'db63927c-ee51-47f1-b636-8bf75766c830',
     "kode_eksemplar": "SMAN5/2024/XII/SOS/047-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 188,
-    "id_buku": 47,
+    "id_eksemplar": '52d76bb2-963d-4e1f-a37a-fbdcf902356c',
+    "id_buku": 'db63927c-ee51-47f1-b636-8bf75766c830',
     "kode_eksemplar": "SMAN5/2024/XII/SOS/047-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 189,
-    "id_buku": 47,
+    "id_eksemplar": 'f004b0e0-a2bb-4587-bb0c-5044825dd5f1',
+    "id_buku": 'db63927c-ee51-47f1-b636-8bf75766c830',
     "kode_eksemplar": "SMAN5/2024/XII/SOS/047-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 190,
-    "id_buku": 48,
+    "id_eksemplar": 'e6f31f89-ff89-4b31-83f5-0eeba7ada0ed',
+    "id_buku": '0e67ac42-2b38-430b-a1a6-54165a24fbe3',
     "kode_eksemplar": "SMAN5/2022/XII/PKN/048-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 191,
-    "id_buku": 48,
+    "id_eksemplar": 'a55b728d-f9de-4c99-9ba2-c7566aa5eaa7',
+    "id_buku": '0e67ac42-2b38-430b-a1a6-54165a24fbe3',
     "kode_eksemplar": "SMAN5/2022/XII/PKN/048-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 192,
-    "id_buku": 48,
+    "id_eksemplar": '7e22b82d-aaaf-4c7d-aa38-7370420cbc8a',
+    "id_buku": '0e67ac42-2b38-430b-a1a6-54165a24fbe3',
     "kode_eksemplar": "SMAN5/2022/XII/PKN/048-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 193,
-    "id_buku": 48,
+    "id_eksemplar": '3747f18c-5f8b-4a90-861d-28a1af125996',
+    "id_buku": '0e67ac42-2b38-430b-a1a6-54165a24fbe3',
     "kode_eksemplar": "SMAN5/2022/XII/PKN/048-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 194,
-    "id_buku": 49,
+    "id_eksemplar": '03770ace-6498-48ce-8d95-7d1582dd9098',
+    "id_buku": '43959f28-94f6-4e13-aecd-e13631355152',
     "kode_eksemplar": "SMAN5/2024/XII/SBD/049-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 195,
-    "id_buku": 49,
+    "id_eksemplar": '2ce56008-34cf-4ef9-8818-d9ab0265de19',
+    "id_buku": '43959f28-94f6-4e13-aecd-e13631355152',
     "kode_eksemplar": "SMAN5/2024/XII/SBD/049-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 196,
-    "id_buku": 49,
+    "id_eksemplar": '44fac3f9-7d32-4aa3-b527-15ad1e0c0ae0',
+    "id_buku": '43959f28-94f6-4e13-aecd-e13631355152',
     "kode_eksemplar": "SMAN5/2024/XII/SBD/049-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 197,
-    "id_buku": 49,
+    "id_eksemplar": 'c186b80e-80d7-41b0-9350-c027926fb067',
+    "id_buku": '43959f28-94f6-4e13-aecd-e13631355152',
     "kode_eksemplar": "SMAN5/2024/XII/SBD/049-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 198,
-    "id_buku": 50,
+    "id_eksemplar": '56707074-be48-49fe-9a3c-11b9f5f2e448',
+    "id_buku": 'bb5d4daf-47f6-4201-acd3-a200a195a153',
     "kode_eksemplar": "SMAN5/2024/XII/PAI/050-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 199,
-    "id_buku": 50,
+    "id_eksemplar": '9f610b04-5987-4e36-a78c-74291a32de6b',
+    "id_buku": 'bb5d4daf-47f6-4201-acd3-a200a195a153',
     "kode_eksemplar": "SMAN5/2024/XII/PAI/050-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 200,
-    "id_buku": 50,
+    "id_eksemplar": 'eb6ebf40-1c69-4046-9c3a-0b4c4834a575',
+    "id_buku": 'bb5d4daf-47f6-4201-acd3-a200a195a153',
     "kode_eksemplar": "SMAN5/2024/XII/PAI/050-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 201,
-    "id_buku": 50,
+    "id_eksemplar": '46f243e0-7db6-460b-a6d9-bbf30ff8805a',
+    "id_buku": 'bb5d4daf-47f6-4201-acd3-a200a195a153',
     "kode_eksemplar": "SMAN5/2024/XII/PAI/050-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 202,
-    "id_buku": 51,
+    "id_eksemplar": 'dec61a5f-48b4-40be-a6de-635c746277eb',
+    "id_buku": '77941ea2-66f2-4e68-830c-54a3ebc1c130',
     "kode_eksemplar": "SMAN5/2024/XII/FIS/051-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 203,
-    "id_buku": 51,
+    "id_eksemplar": 'b6f7b3f3-b23b-4c65-b335-effb133a30ee',
+    "id_buku": '77941ea2-66f2-4e68-830c-54a3ebc1c130',
     "kode_eksemplar": "SMAN5/2024/XII/FIS/051-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 204,
-    "id_buku": 51,
+    "id_eksemplar": 'a1ce51c2-d850-4f6b-9b5a-5434ba3b80a8',
+    "id_buku": '77941ea2-66f2-4e68-830c-54a3ebc1c130',
     "kode_eksemplar": "SMAN5/2024/XII/FIS/051-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 205,
-    "id_buku": 51,
+    "id_eksemplar": 'b89ee439-d275-459e-afe8-d97708668577',
+    "id_buku": '77941ea2-66f2-4e68-830c-54a3ebc1c130',
     "kode_eksemplar": "SMAN5/2024/XII/FIS/051-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 206,
-    "id_buku": 52,
+    "id_eksemplar": '60b54552-083b-4a83-a951-9b7754bc2d7a',
+    "id_buku": '7a0168e5-0c72-4e5a-99a0-04f603f41ceb',
     "kode_eksemplar": "SMAN5/2024/XII/BIO/052-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 207,
-    "id_buku": 52,
+    "id_eksemplar": '943a474a-07a5-404a-b98f-35c069c5d374',
+    "id_buku": '7a0168e5-0c72-4e5a-99a0-04f603f41ceb',
     "kode_eksemplar": "SMAN5/2024/XII/BIO/052-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 208,
-    "id_buku": 52,
+    "id_eksemplar": '04098e5e-794f-4854-bf69-773be682f119',
+    "id_buku": '7a0168e5-0c72-4e5a-99a0-04f603f41ceb',
     "kode_eksemplar": "SMAN5/2024/XII/BIO/052-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 209,
-    "id_buku": 52,
+    "id_eksemplar": '855e66f2-f066-459e-801b-d0de68d457c8',
+    "id_buku": '7a0168e5-0c72-4e5a-99a0-04f603f41ceb',
     "kode_eksemplar": "SMAN5/2024/XII/BIO/052-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 210,
-    "id_buku": 53,
+    "id_eksemplar": '58397a78-a3c8-40af-90a6-edf4de450c5c',
+    "id_buku": '30188eb3-4ba9-4967-b7b1-b00a4676e2e2',
     "kode_eksemplar": "SMAN5/2024/XII/ING/053-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 211,
-    "id_buku": 53,
+    "id_eksemplar": 'd9ca5ced-93f2-4ab1-8626-10c76ba5d9d2',
+    "id_buku": '30188eb3-4ba9-4967-b7b1-b00a4676e2e2',
     "kode_eksemplar": "SMAN5/2024/XII/ING/053-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 212,
-    "id_buku": 53,
+    "id_eksemplar": 'cc41a2e0-762c-4d20-899a-68c0d25cc411',
+    "id_buku": '30188eb3-4ba9-4967-b7b1-b00a4676e2e2',
     "kode_eksemplar": "SMAN5/2024/XII/ING/053-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 213,
-    "id_buku": 53,
+    "id_eksemplar": '2202723d-f385-4410-9298-a7da9bfea9d6',
+    "id_buku": '30188eb3-4ba9-4967-b7b1-b00a4676e2e2',
     "kode_eksemplar": "SMAN5/2024/XII/ING/053-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 214,
-    "id_buku": 54,
+    "id_eksemplar": '763ae1e1-75ee-4ff3-a094-d1a31d39c9e8',
+    "id_buku": '1a011179-0524-402a-ba8b-0bd14b5a6b06',
     "kode_eksemplar": "SMAN5/2024/XII/EKO/054-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 215,
-    "id_buku": 54,
+    "id_eksemplar": 'a928a22f-01f4-412e-97d9-bf3b33fdf58a',
+    "id_buku": '1a011179-0524-402a-ba8b-0bd14b5a6b06',
     "kode_eksemplar": "SMAN5/2024/XII/EKO/054-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 216,
-    "id_buku": 54,
+    "id_eksemplar": '5c60a8c3-bdf6-4c0e-b1f6-f283e35cb877',
+    "id_buku": '1a011179-0524-402a-ba8b-0bd14b5a6b06',
     "kode_eksemplar": "SMAN5/2024/XII/EKO/054-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 217,
-    "id_buku": 54,
+    "id_eksemplar": 'ef8aaebb-b2f9-4426-847b-f23698f8952d',
+    "id_buku": '1a011179-0524-402a-ba8b-0bd14b5a6b06',
     "kode_eksemplar": "SMAN5/2024/XII/EKO/054-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 218,
-    "id_buku": 55,
+    "id_eksemplar": '1332ee88-fc36-4c07-95b3-dd1771f7b769',
+    "id_buku": '6b0c9251-1966-43a0-8d75-c5e057543341',
     "kode_eksemplar": "SMAN5/2024/XII/KIM/055-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 219,
-    "id_buku": 55,
+    "id_eksemplar": 'e3afe05c-363c-4754-aef0-ecb7080e9490',
+    "id_buku": '6b0c9251-1966-43a0-8d75-c5e057543341',
     "kode_eksemplar": "SMAN5/2024/XII/KIM/055-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 220,
-    "id_buku": 55,
+    "id_eksemplar": '9c839f89-4747-4749-8c24-16d92a582856',
+    "id_buku": '6b0c9251-1966-43a0-8d75-c5e057543341',
     "kode_eksemplar": "SMAN5/2024/XII/KIM/055-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 221,
-    "id_buku": 55,
+    "id_eksemplar": 'e32eb351-4d2f-4367-bf12-73855d23b5cb',
+    "id_buku": '6b0c9251-1966-43a0-8d75-c5e057543341',
     "kode_eksemplar": "SMAN5/2024/XII/KIM/055-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 222,
-    "id_buku": 56,
+    "id_eksemplar": '20970718-23e7-4cf9-bb1a-591a276b8132',
+    "id_buku": 'b72c51d9-a98e-4ad5-a8c1-f0120d12d451',
     "kode_eksemplar": "SMAN5/2024/XII/PKN/056-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 223,
-    "id_buku": 56,
+    "id_eksemplar": '82cda890-a279-4aec-97b0-a50fd65d0a71',
+    "id_buku": 'b72c51d9-a98e-4ad5-a8c1-f0120d12d451',
     "kode_eksemplar": "SMAN5/2024/XII/PKN/056-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 224,
-    "id_buku": 56,
+    "id_eksemplar": 'd3fef1ea-4125-4f6e-9baa-8bb3d7219395',
+    "id_buku": 'b72c51d9-a98e-4ad5-a8c1-f0120d12d451',
     "kode_eksemplar": "SMAN5/2024/XII/PKN/056-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 225,
-    "id_buku": 56,
+    "id_eksemplar": '433dde4d-68ca-4591-bc83-0bceb9b280f9',
+    "id_buku": 'b72c51d9-a98e-4ad5-a8c1-f0120d12d451',
     "kode_eksemplar": "SMAN5/2024/XII/PKN/056-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 226,
-    "id_buku": 57,
+    "id_eksemplar": 'e4e2200d-24dd-43ec-85d0-000b2ae234c6',
+    "id_buku": '1ae56529-6dd4-447c-8dfc-04a2128f0a4d',
     "kode_eksemplar": "SMAN5/2024/XII/PJK/057-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 227,
-    "id_buku": 57,
+    "id_eksemplar": '6511104a-9b46-4551-b90a-7c282c2d47ef',
+    "id_buku": '1ae56529-6dd4-447c-8dfc-04a2128f0a4d',
     "kode_eksemplar": "SMAN5/2024/XII/PJK/057-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 228,
-    "id_buku": 57,
+    "id_eksemplar": '3ee19c1b-d942-4258-8093-eca6c3a134ad',
+    "id_buku": '1ae56529-6dd4-447c-8dfc-04a2128f0a4d',
     "kode_eksemplar": "SMAN5/2024/XII/PJK/057-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 229,
-    "id_buku": 57,
+    "id_eksemplar": '939cc36c-3c2f-45d7-9590-dec1b8335dcf',
+    "id_buku": '1ae56529-6dd4-447c-8dfc-04a2128f0a4d',
     "kode_eksemplar": "SMAN5/2024/XII/PJK/057-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 230,
-    "id_buku": 58,
+    "id_eksemplar": '702c74e3-5b6e-447f-b619-7d41e36e0208',
+    "id_buku": '6d067aa3-d33b-40a8-bfda-ef5defc4f8cd',
     "kode_eksemplar": "SMAN5/2024/XII/INF/058-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 231,
-    "id_buku": 58,
+    "id_eksemplar": 'aa468307-2f08-4357-bd8d-1c8abeac796e',
+    "id_buku": '6d067aa3-d33b-40a8-bfda-ef5defc4f8cd',
     "kode_eksemplar": "SMAN5/2024/XII/INF/058-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 232,
-    "id_buku": 58,
+    "id_eksemplar": '9b52ce38-f051-46f2-acc7-a1cc26970c7a',
+    "id_buku": '6d067aa3-d33b-40a8-bfda-ef5defc4f8cd',
     "kode_eksemplar": "SMAN5/2024/XII/INF/058-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 233,
-    "id_buku": 58,
+    "id_eksemplar": 'd99a6f01-6759-4be9-9eb5-737842a10358',
+    "id_buku": '6d067aa3-d33b-40a8-bfda-ef5defc4f8cd',
     "kode_eksemplar": "SMAN5/2024/XII/INF/058-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 234,
-    "id_buku": 59,
+    "id_eksemplar": '17c6d847-1bb1-4d02-8f4f-0eb8572fd508',
+    "id_buku": '78d6bb8f-7390-47fb-8312-4eb54fda4903',
     "kode_eksemplar": "SMAN5/2024/XII/GEO/059-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 235,
-    "id_buku": 59,
+    "id_eksemplar": '359a0194-e38a-4132-8d25-7424bcbce583',
+    "id_buku": '78d6bb8f-7390-47fb-8312-4eb54fda4903',
     "kode_eksemplar": "SMAN5/2024/XII/GEO/059-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 236,
-    "id_buku": 59,
+    "id_eksemplar": 'ca25cc76-a974-465f-9b3d-5f2d895a3cd2',
+    "id_buku": '78d6bb8f-7390-47fb-8312-4eb54fda4903',
     "kode_eksemplar": "SMAN5/2024/XII/GEO/059-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 237,
-    "id_buku": 59,
+    "id_eksemplar": '3a2d9175-d032-40e2-aec5-c8259b14859b',
+    "id_buku": '78d6bb8f-7390-47fb-8312-4eb54fda4903',
     "kode_eksemplar": "SMAN5/2024/XII/GEO/059-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 238,
-    "id_buku": 60,
+    "id_eksemplar": '734aef36-3481-4600-b4f0-5cff508557a1',
+    "id_buku": '950936c3-091e-4fe5-be1a-7d940affb250',
     "kode_eksemplar": "SMAN5/2018/XII/FIS/060-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 239,
-    "id_buku": 60,
+    "id_eksemplar": '6f793baf-8b9b-43ea-856e-158c41460d0b',
+    "id_buku": '950936c3-091e-4fe5-be1a-7d940affb250',
     "kode_eksemplar": "SMAN5/2018/XII/FIS/060-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 240,
-    "id_buku": 60,
+    "id_eksemplar": '916ee69d-9546-4d6d-ab1b-b94c14fa7aec',
+    "id_buku": '950936c3-091e-4fe5-be1a-7d940affb250',
     "kode_eksemplar": "SMAN5/2018/XII/FIS/060-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 241,
-    "id_buku": 60,
+    "id_eksemplar": '2057172d-014f-49d0-a187-9ac0201f585d',
+    "id_buku": '950936c3-091e-4fe5-be1a-7d940affb250',
     "kode_eksemplar": "SMAN5/2018/XII/FIS/060-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 242,
-    "id_buku": 61,
+    "id_eksemplar": '06572afd-0071-4ed6-9d70-f6d36b937d3b',
+    "id_buku": 'fdc7262a-58df-4aa6-9bb2-dfbfe19045eb',
     "kode_eksemplar": "SMAN5/2018/XII/MAT/061-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 243,
-    "id_buku": 61,
+    "id_eksemplar": '620ca284-db8b-41e4-bd65-f3ce1c53a799',
+    "id_buku": 'fdc7262a-58df-4aa6-9bb2-dfbfe19045eb',
     "kode_eksemplar": "SMAN5/2018/XII/MAT/061-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 244,
-    "id_buku": 61,
+    "id_eksemplar": '07942457-55e1-4a95-b530-0c25e50923b6',
+    "id_buku": 'fdc7262a-58df-4aa6-9bb2-dfbfe19045eb',
     "kode_eksemplar": "SMAN5/2018/XII/MAT/061-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 245,
-    "id_buku": 61,
+    "id_eksemplar": 'e14945ab-4228-41ff-9ac0-c03cbad49f7f',
+    "id_buku": 'fdc7262a-58df-4aa6-9bb2-dfbfe19045eb',
     "kode_eksemplar": "SMAN5/2018/XII/MAT/061-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 246,
-    "id_buku": 62,
+    "id_eksemplar": 'a84292bb-4a24-4fd7-9026-ddfdf1c09d7a',
+    "id_buku": '047465f0-ec2c-4a88-ac3c-66d391dfccd7',
     "kode_eksemplar": "SMAN5/2018/XII/SOS/062-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 247,
-    "id_buku": 62,
+    "id_eksemplar": 'eb9335fd-000f-4ee4-820a-a87b32d5b162',
+    "id_buku": '047465f0-ec2c-4a88-ac3c-66d391dfccd7',
     "kode_eksemplar": "SMAN5/2018/XII/SOS/062-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 248,
-    "id_buku": 62,
+    "id_eksemplar": 'b6b09db1-131a-4406-b020-f25ccfc5f8f6',
+    "id_buku": '047465f0-ec2c-4a88-ac3c-66d391dfccd7',
     "kode_eksemplar": "SMAN5/2018/XII/SOS/062-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 249,
-    "id_buku": 62,
+    "id_eksemplar": 'f1530b89-3a7e-4bc6-805d-15f0c693de47',
+    "id_buku": '047465f0-ec2c-4a88-ac3c-66d391dfccd7',
     "kode_eksemplar": "SMAN5/2018/XII/SOS/062-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 250,
-    "id_buku": 63,
+    "id_eksemplar": '914f767b-dc28-4711-b903-326f5954e1c7',
+    "id_buku": '1368e1b4-9e77-47ad-b0e7-20266f84f93b',
     "kode_eksemplar": "SMAN5/2021/FK/NVL/063-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 251,
-    "id_buku": 63,
+    "id_eksemplar": '3611c05a-5c14-4b99-bdc5-e304ced2b0da',
+    "id_buku": '1368e1b4-9e77-47ad-b0e7-20266f84f93b',
     "kode_eksemplar": "SMAN5/2021/FK/NVL/063-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 252,
-    "id_buku": 63,
+    "id_eksemplar": '4243b019-84b0-4a26-b63c-6afe6a298f52',
+    "id_buku": '1368e1b4-9e77-47ad-b0e7-20266f84f93b',
     "kode_eksemplar": "SMAN5/2021/FK/NVL/063-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 253,
-    "id_buku": 63,
+    "id_eksemplar": '606de916-0ddc-4124-b9a1-93f5061ad202',
+    "id_buku": '1368e1b4-9e77-47ad-b0e7-20266f84f93b',
     "kode_eksemplar": "SMAN5/2021/FK/NVL/063-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 254,
-    "id_buku": 64,
+    "id_eksemplar": '347bd0a9-570b-497a-b2d6-d2098b05f90b',
+    "id_buku": '192a704e-e63c-4e91-83fa-00b15eb6a9ed',
     "kode_eksemplar": "SMAN5/2020/FK/NVL/064-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 255,
-    "id_buku": 64,
+    "id_eksemplar": '0dcb6af6-3d23-4df9-b53c-389d0f73c51c',
+    "id_buku": '192a704e-e63c-4e91-83fa-00b15eb6a9ed',
     "kode_eksemplar": "SMAN5/2020/FK/NVL/064-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 256,
-    "id_buku": 64,
+    "id_eksemplar": '1a7edade-5f4f-4d57-abdc-23af9fa4009f',
+    "id_buku": '192a704e-e63c-4e91-83fa-00b15eb6a9ed',
     "kode_eksemplar": "SMAN5/2020/FK/NVL/064-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 257,
-    "id_buku": 64,
+    "id_eksemplar": 'a4aeef23-cc50-4352-b530-4bc7dcfe2429',
+    "id_buku": '192a704e-e63c-4e91-83fa-00b15eb6a9ed',
     "kode_eksemplar": "SMAN5/2020/FK/NVL/064-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 258,
-    "id_buku": 65,
+    "id_eksemplar": '73c211f2-ac5c-4c53-8057-b8cca0ebd379',
+    "id_buku": '64ee554a-c1d2-4531-9f66-f48185c806e5',
     "kode_eksemplar": "SMAN5/2022/FK/NVL/065-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 259,
-    "id_buku": 65,
+    "id_eksemplar": '9cd18035-ac19-4fab-bef8-fee904f040c8',
+    "id_buku": '64ee554a-c1d2-4531-9f66-f48185c806e5',
     "kode_eksemplar": "SMAN5/2022/FK/NVL/065-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 260,
-    "id_buku": 65,
+    "id_eksemplar": 'c6ad900e-1ee0-433a-8e35-4f42e071e6e9',
+    "id_buku": '64ee554a-c1d2-4531-9f66-f48185c806e5',
     "kode_eksemplar": "SMAN5/2022/FK/NVL/065-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 261,
-    "id_buku": 65,
+    "id_eksemplar": '74e9ef8c-2d01-4d0e-9108-46ec3f2dea35',
+    "id_buku": '64ee554a-c1d2-4531-9f66-f48185c806e5',
     "kode_eksemplar": "SMAN5/2022/FK/NVL/065-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 262,
-    "id_buku": 66,
+    "id_eksemplar": 'f81418df-f815-4ef9-89e1-5cef9579bfc6',
+    "id_buku": '4828f715-e284-4e9f-b68f-d89b2db05727',
     "kode_eksemplar": "SMAN5/2021/FK/NVL/066-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 263,
-    "id_buku": 66,
+    "id_eksemplar": '5b11b04b-cf9b-4c69-bad2-81deb07ef569',
+    "id_buku": '4828f715-e284-4e9f-b68f-d89b2db05727',
     "kode_eksemplar": "SMAN5/2021/FK/NVL/066-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 264,
-    "id_buku": 66,
+    "id_eksemplar": '235bf99e-c71e-42b1-90f5-8fef62981fa0',
+    "id_buku": '4828f715-e284-4e9f-b68f-d89b2db05727',
     "kode_eksemplar": "SMAN5/2021/FK/NVL/066-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 265,
-    "id_buku": 66,
+    "id_eksemplar": '75575cf7-9a6b-4bb8-bfbe-ee749aa0a823',
+    "id_buku": '4828f715-e284-4e9f-b68f-d89b2db05727',
     "kode_eksemplar": "SMAN5/2021/FK/NVL/066-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 266,
-    "id_buku": 67,
+    "id_eksemplar": 'd8f63814-92d6-4ee3-96f7-9510f6efb980',
+    "id_buku": 'ae509b53-0479-4c3e-92d9-5c52f2a571a9',
     "kode_eksemplar": "SMAN5/2021/FK/NVL/067-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 267,
-    "id_buku": 67,
+    "id_eksemplar": '4430a85f-56cb-46cd-b297-556a1bc2a4a5',
+    "id_buku": 'ae509b53-0479-4c3e-92d9-5c52f2a571a9',
     "kode_eksemplar": "SMAN5/2021/FK/NVL/067-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 268,
-    "id_buku": 67,
+    "id_eksemplar": '51b5cdca-4aca-459a-acdb-04bdab64511e',
+    "id_buku": 'ae509b53-0479-4c3e-92d9-5c52f2a571a9',
     "kode_eksemplar": "SMAN5/2021/FK/NVL/067-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 269,
-    "id_buku": 67,
+    "id_eksemplar": '4f6e7f9b-c3dc-4ef7-a6e9-49078d157386',
+    "id_buku": 'ae509b53-0479-4c3e-92d9-5c52f2a571a9',
     "kode_eksemplar": "SMAN5/2021/FK/NVL/067-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 270,
-    "id_buku": 68,
+    "id_eksemplar": '37708bdc-ab52-4101-aa71-a59c28ae20ed',
+    "id_buku": 'f4eb1854-efd2-441b-aa72-f794d3e5193d',
     "kode_eksemplar": "SMAN5/2021/FK/NVL/068-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 271,
-    "id_buku": 68,
+    "id_eksemplar": '9d6bdfcc-a232-4779-8eac-e9893740d277',
+    "id_buku": 'f4eb1854-efd2-441b-aa72-f794d3e5193d',
     "kode_eksemplar": "SMAN5/2021/FK/NVL/068-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 272,
-    "id_buku": 68,
+    "id_eksemplar": '193484a8-d6ce-46fe-baf3-11cd87ec2a32',
+    "id_buku": 'f4eb1854-efd2-441b-aa72-f794d3e5193d',
     "kode_eksemplar": "SMAN5/2021/FK/NVL/068-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 273,
-    "id_buku": 68,
+    "id_eksemplar": '8818e668-c34a-4359-bfd8-8e037621f2fe',
+    "id_buku": 'f4eb1854-efd2-441b-aa72-f794d3e5193d',
     "kode_eksemplar": "SMAN5/2021/FK/NVL/068-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 274,
-    "id_buku": 69,
+    "id_eksemplar": '4d0f787c-adec-4f17-b619-f4411aca951c',
+    "id_buku": '69117cf6-eb2c-484c-909f-4a4c9facea8d',
     "kode_eksemplar": "SMAN5/2024/FK/NVL/069-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 275,
-    "id_buku": 69,
+    "id_eksemplar": 'b8bbdb6b-ea12-439c-9bb5-a571a4e5e9d5',
+    "id_buku": '69117cf6-eb2c-484c-909f-4a4c9facea8d',
     "kode_eksemplar": "SMAN5/2024/FK/NVL/069-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 276,
-    "id_buku": 69,
+    "id_eksemplar": '23b4c51b-3c73-46da-8b1c-77d5cfcf6faa',
+    "id_buku": '69117cf6-eb2c-484c-909f-4a4c9facea8d',
     "kode_eksemplar": "SMAN5/2024/FK/NVL/069-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 277,
-    "id_buku": 69,
+    "id_eksemplar": '028badc7-d8ee-4380-8377-5a4f53def507',
+    "id_buku": '69117cf6-eb2c-484c-909f-4a4c9facea8d',
     "kode_eksemplar": "SMAN5/2024/FK/NVL/069-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 278,
-    "id_buku": 70,
+    "id_eksemplar": '2752d35a-0ebb-4289-99ce-5c223ee72aa2',
+    "id_buku": '16e97833-bf9c-4b64-b3c7-01656ae59d82',
     "kode_eksemplar": "SMAN5/2010/FK/NVL/070-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 279,
-    "id_buku": 70,
+    "id_eksemplar": 'c61f595e-28bb-46c6-978f-8381be7bb375',
+    "id_buku": '16e97833-bf9c-4b64-b3c7-01656ae59d82',
     "kode_eksemplar": "SMAN5/2010/FK/NVL/070-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 280,
-    "id_buku": 70,
+    "id_eksemplar": 'ed7a4844-a650-4e25-b808-5f6c421d0e13',
+    "id_buku": '16e97833-bf9c-4b64-b3c7-01656ae59d82',
     "kode_eksemplar": "SMAN5/2010/FK/NVL/070-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 281,
-    "id_buku": 70,
+    "id_eksemplar": 'c97e3182-3e52-417f-afd7-38cc29d62e8c',
+    "id_buku": '16e97833-bf9c-4b64-b3c7-01656ae59d82',
     "kode_eksemplar": "SMAN5/2010/FK/NVL/070-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 282,
-    "id_buku": 71,
+    "id_eksemplar": 'fa9e5fb9-bc7f-4381-9a1e-23d20ddbacd1',
+    "id_buku": 'd63134fc-165c-4b20-bb0f-679977be6031',
     "kode_eksemplar": "SMAN5/2025/FK/NVL/071-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 283,
-    "id_buku": 71,
+    "id_eksemplar": '6a33e839-398b-4c8d-9b16-93c389190f5d',
+    "id_buku": 'd63134fc-165c-4b20-bb0f-679977be6031',
     "kode_eksemplar": "SMAN5/2025/FK/NVL/071-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 284,
-    "id_buku": 71,
+    "id_eksemplar": 'c450efdc-b591-43d8-846d-e808d743d56a',
+    "id_buku": 'd63134fc-165c-4b20-bb0f-679977be6031',
     "kode_eksemplar": "SMAN5/2025/FK/NVL/071-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 285,
-    "id_buku": 71,
+    "id_eksemplar": '754f611d-8e02-4857-af8f-66580d6ec0fd',
+    "id_buku": 'd63134fc-165c-4b20-bb0f-679977be6031',
     "kode_eksemplar": "SMAN5/2025/FK/NVL/071-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 286,
-    "id_buku": 72,
+    "id_eksemplar": 'c3e0f097-b059-4d7c-9aae-0dfa4942fe88',
+    "id_buku": '24b8f4ec-879e-4b2f-be40-07a93ca47f5f',
     "kode_eksemplar": "SMAN5/2019/FK/NVL/072-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 287,
-    "id_buku": 72,
+    "id_eksemplar": '3bb995db-bc27-4588-b5d6-29d4320c9f34',
+    "id_buku": '24b8f4ec-879e-4b2f-be40-07a93ca47f5f',
     "kode_eksemplar": "SMAN5/2019/FK/NVL/072-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 288,
-    "id_buku": 72,
+    "id_eksemplar": '21760942-44ab-49e2-827d-16f3a068d5c1',
+    "id_buku": '24b8f4ec-879e-4b2f-be40-07a93ca47f5f',
     "kode_eksemplar": "SMAN5/2019/FK/NVL/072-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 289,
-    "id_buku": 72,
+    "id_eksemplar": '6f84225f-e8e6-41e9-bb88-5f14343a329b',
+    "id_buku": '24b8f4ec-879e-4b2f-be40-07a93ca47f5f',
     "kode_eksemplar": "SMAN5/2019/FK/NVL/072-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 290,
-    "id_buku": 73,
+    "id_eksemplar": 'c5f43f4c-3a1f-41e8-95c8-23cda0d8c5ed',
+    "id_buku": 'b18ecab3-85a3-460a-8bf5-ddc56c0e0961',
     "kode_eksemplar": "SMAN5/2021/FK/NVL/073-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 291,
-    "id_buku": 73,
+    "id_eksemplar": '51f07027-2682-40dd-a156-12420d8b62bb',
+    "id_buku": 'b18ecab3-85a3-460a-8bf5-ddc56c0e0961',
     "kode_eksemplar": "SMAN5/2021/FK/NVL/073-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 292,
-    "id_buku": 73,
+    "id_eksemplar": '7ef21a52-acaf-4abf-a5f7-90e441895aad',
+    "id_buku": 'b18ecab3-85a3-460a-8bf5-ddc56c0e0961',
     "kode_eksemplar": "SMAN5/2021/FK/NVL/073-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 293,
-    "id_buku": 73,
+    "id_eksemplar": '45978625-35a9-4478-8752-824bdbe6c394',
+    "id_buku": 'b18ecab3-85a3-460a-8bf5-ddc56c0e0961',
     "kode_eksemplar": "SMAN5/2021/FK/NVL/073-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 294,
-    "id_buku": 74,
+    "id_eksemplar": '23c55ddf-f8ec-42bb-a6ce-120ecefcb1b6',
+    "id_buku": 'c16a05e4-317e-40a2-a716-75e7e34ccd58',
     "kode_eksemplar": "SMAN5/2025/FK/NVL/074-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 295,
-    "id_buku": 74,
+    "id_eksemplar": 'dcf05693-c4d2-414f-a546-811f24360996',
+    "id_buku": 'c16a05e4-317e-40a2-a716-75e7e34ccd58',
     "kode_eksemplar": "SMAN5/2025/FK/NVL/074-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 296,
-    "id_buku": 74,
+    "id_eksemplar": '6000d871-cdb5-4e84-bb61-463cedc163ac',
+    "id_buku": 'c16a05e4-317e-40a2-a716-75e7e34ccd58',
     "kode_eksemplar": "SMAN5/2025/FK/NVL/074-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 297,
-    "id_buku": 74,
+    "id_eksemplar": '7bd35232-af65-46da-beba-d34e5a47513d',
+    "id_buku": 'c16a05e4-317e-40a2-a716-75e7e34ccd58',
     "kode_eksemplar": "SMAN5/2025/FK/NVL/074-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 298,
-    "id_buku": 75,
+    "id_eksemplar": '128d9869-e296-4e14-95d8-e3bd9dd994dd',
+    "id_buku": '72f85209-483e-4602-85ee-c760cb5ae000',
     "kode_eksemplar": "SMAN5/2020/FK/NVL/075-A",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 299,
-    "id_buku": 75,
+    "id_eksemplar": '2f274c91-168a-4320-8bf1-0ccc144d5ba1',
+    "id_buku": '72f85209-483e-4602-85ee-c760cb5ae000',
     "kode_eksemplar": "SMAN5/2020/FK/NVL/075-B",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 300,
-    "id_buku": 75,
+    "id_eksemplar": '1230c345-791d-4e6c-8e58-6c2c62958a0e',
+    "id_buku": '72f85209-483e-4602-85ee-c760cb5ae000',
     "kode_eksemplar": "SMAN5/2020/FK/NVL/075-C",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
   },
   {
-    "id_eksemplar": 301,
-    "id_buku": 75,
+    "id_eksemplar": '36659eed-5398-46c7-bbfd-5c71500ee85f',
+    "id_buku": '72f85209-483e-4602-85ee-c760cb5ae000',
     "kode_eksemplar": "SMAN5/2020/FK/NVL/075-D",
     "kondisi": "Baik",
     "status_ketersediaan": "Tersedia"
@@ -3545,10 +3546,10 @@ const data = {
 ],
   kunjungan: [],
   peminjaman: [
-    { id_peminjaman: 1, id_anggota: 496, tanggal_pinjam: '2026-10-30', tanggal_jatuh_tempo: '2026-11-02', tanggal_kembali: null, status_peminjaman: 'Dipinjam', id_petugas: 2 }
+    { id_peminjaman: 'cdbdff6b-e0bb-4006-9515-9b21379a028f', id_anggota: '7ea92203-defd-4c03-9eb1-bc9673348ee6', tanggal_pinjam: '2026-10-30', tanggal_jatuh_tempo: '2026-11-02', tanggal_kembali: null, status_peminjaman: 'Dipinjam', id_petugas: 'ed24dfb4-2793-480b-9573-85c6605e6991' }
   ],
   detail_peminjaman: [
-    { id_detail: 1, id_peminjaman: 1, id_eksemplar: 5, kondisi_saat_pinjam: 'Baik' }
+    { id_detail: 'fc600ddc-d379-4846-9144-6bb9241f9275', id_peminjaman: 'cdbdff6b-e0bb-4006-9515-9b21379a028f', id_eksemplar: 'b958d8da-174a-4ae8-bfd1-44befd0c4f36', kondisi_saat_pinjam: 'Baik' }
   ],
   pengembalian: [],
   reservasi: [],
@@ -3557,7 +3558,7 @@ const data = {
     kerusakan: [],
     audit_log: [
     {
-      id_log: 1,
+      id_log: 'e5f98533-2b3c-4137-9b07-046a8b55c4b6',
       waktu: new Date('2026-10-26T07:15:00'),
       ip_address: '127.0.0.1',
       username: 'admin',
@@ -3567,7 +3568,7 @@ const data = {
       keterangan: 'Petugas Administrator berhasil login ke portal manajemen.'
     },
     {
-      id_log: 2,
+      id_log: '946f5cfd-655d-4287-b551-77edcc0bae19',
       waktu: new Date('2026-10-26T08:30:12'),
       ip_address: '192.168.1.45',
       username: '0106149627',
@@ -3577,7 +3578,7 @@ const data = {
       keterangan: 'Upaya akses terlarang ke rute /petugas oleh akun siswa.'
     },
     {
-      id_log: 3,
+      id_log: '01474050-d0e6-4c7c-9051-372080a192b3',
       waktu: new Date('2026-10-26T09:12:44'),
       ip_address: '127.0.0.1',
       username: 'kepala',
@@ -3589,7 +3590,7 @@ const data = {
   ],
   pinjam_kelas: [
     {
-      id_pinjam_kelas: 3,
+      id_pinjam_kelas: 'aaf4e62e-8af3-46d0-897b-7b87b3b6c09f',
       tanggal: '2026-11-07',
       jam_pinjam: '19:51',
       nama_murid: 'femilia',
@@ -3602,7 +3603,7 @@ const data = {
       catatan: 'Buku Paket Pelajaran SMAN 5'
     },
     {
-      id_pinjam_kelas: 2,
+      id_pinjam_kelas: 'ec8d1cdb-f401-4994-9a63-469f17705fc2',
       tanggal: '2026-11-06',
       jam_pinjam: '08:30',
       nama_murid: 'Alexander',
@@ -3617,33 +3618,14 @@ const data = {
   ]
 };
 
-let autoIds = {
-  petugas: 7,
-  kategori: 8,
-  anggota: 1405,
-  buku: 76,
-  eksemplar: 302,
-  kunjungan: 1,
-  peminjaman: 2,
-  detail_peminjaman: 2,
-  pengembalian: 1,
-  reservasi: 1,
-  ulasan: 1,
-  notifikasi: 1,
-  kerusakan: 1,
-  pinjam_kelas: 1
-};
-
 async function executeMockQuery(sql, params = []) {
   const cleanSql = sql.trim().replace(/\s+/g, ' ');
   const lower = cleanSql.toLowerCase();
 
-
   // UPDATE anggota (skor perilaku, sentimen, status, tanggungan)
   if (lower.startsWith('update anggota set')) {
-    const targetId = params.length > 0 ? params[params.length - 1] : 1;
-    
-    const member = data.anggota.find(a => a.id_anggota === parseInt(targetId, 10));
+    const targetId = params.length > 0 ? params[params.length - 1] : null;
+    const member = data.anggota.find(a => sameId(a.id_anggota, targetId));
     if (member) {
       if (lower.includes('nama =') && lower.includes('no_telepon =')) {
         if (params[0] !== undefined) member.nama = params[0];
@@ -3653,20 +3635,23 @@ async function executeMockQuery(sql, params = []) {
         if (params[4] !== undefined) member.status_keanggotaan = params[4];
       }
       if (lower.includes('skor_perilaku')) {
-        // params: [skor_perilaku, sentimen, targetId] or similar
-        params.forEach(p => {
-          if (typeof p === 'number' && p <= 100) member.skor_perilaku = p;
-          if (typeof p === 'string' && (p.includes('Positif') || p.includes('Pembinaan') || p.includes('Netral'))) member.sentimen = p;
-          if (p === 'Aktif' || p === 'Ditangguhkan' || p === 'Non-Aktif') member.status_keanggotaan = p;
-        });
-      }
-      if (lower.includes('flag_kerusakan')) {
+        if (params[0] !== undefined) member.skor_perilaku = Number(params[0]);
+        if (params[1] !== undefined) member.sentimen = params[1];
+        if (params[2] !== undefined) member.flag_kerusakan = params[2] ? 1 : 0;
+        if (params[3] !== undefined) member.keterangan_tanggungan = params[3];
+        if (params[4] !== undefined) member.status_keanggotaan = params[4];
+      } else if (lower.includes('flag_kerusakan')) {
         member.flag_kerusakan = 1;
       }
     }
+    return { affectedRows: member ? 1 : 0 };
+  }
+
+  if (lower.startsWith('delete from anggota')) {
+    const targetId = params[0];
+    data.anggota = data.anggota.filter(a => !sameId(a.id_anggota, targetId));
     return { affectedRows: 1 };
   }
-  
 
   // Query Audit Log
   if (lower.includes('from audit_log')) {
@@ -3674,7 +3659,7 @@ async function executeMockQuery(sql, params = []) {
   }
   if (lower.startsWith('insert into audit_log')) {
     const newLog = {
-      id_log: data.audit_log.length + 1,
+      id_log: newUuid(),
       waktu: new Date(),
       ip_address: params[0] || '127.0.0.1',
       username: params[1] || 'Anonim',
@@ -3686,14 +3671,10 @@ async function executeMockQuery(sql, params = []) {
     data.audit_log.push(newLog);
     return { insertId: newLog.id_log };
   }
-  
-  
-  
 
-  // 1. SELECT MAX(id_anggota)
+  // 1. SELECT MAX(id_anggota) / COUNT anggota untuk generator nomor anggota
   if (lower.includes('select max(id_anggota)')) {
-    const maxId = data.anggota.reduce((max, a) => Math.max(max, a.id_anggota), 0);
-    return [{ lastId: maxId }];
+    return [{ lastId: data.anggota.length }];
   }
 
   // 2. SHOW TABLES
@@ -3715,7 +3696,9 @@ async function executeMockQuery(sql, params = []) {
     return [{ pinjamAktif: data.peminjaman.filter(p => p.status_peminjaman === 'Dipinjam').length }];
   }
   if (lower.includes('select count(*) as pinjamterlambat from peminjaman')) {
-    return [{ pinjamTerlambat: 0 }];
+    const today = new Date().toISOString().split('T')[0];
+    const lateCount = data.peminjaman.filter(p => p.status_peminjaman === 'Dipinjam' && p.tanggal_jatuh_tempo < today).length;
+    return [{ pinjamTerlambat: lateCount }];
   }
   if (lower.includes('select count(*) as kunjunganhariini from kunjungan')) {
     return [{ kunjunganHariIni: data.kunjungan.length }];
@@ -3733,25 +3716,38 @@ async function executeMockQuery(sql, params = []) {
     return [{ bulanIni: data.kunjungan.length + 15 }];
   }
   if (lower.includes('count(*) as activecount from peminjaman') || lower.includes('as activecount')) {
-    return [{ activeCount: 1 }];
+    const aid = params[0];
+    const cnt = aid
+      ? data.peminjaman.filter(p => sameId(p.id_anggota, aid) && p.status_peminjaman === 'Dipinjam').length
+      : data.peminjaman.filter(p => p.status_peminjaman === 'Dipinjam').length;
+    return [{ activeCount: cnt }];
   }
   if (lower.includes('max(nomor_antrean)') || lower.includes('maxantrean')) {
-    let list = data.reservasi;
+    let list = data.reservasi.filter(r => r.status_reservasi === 'Menunggu' || r.status_reservasi === 'Siap Diambil');
     if (params.length > 0) {
-      const bookId = parseInt(params[0], 10);
-      list = list.filter(r => r.id_buku === bookId);
+      list = list.filter(r => sameId(r.id_buku, params[0]));
     }
     const maxVal = list.reduce((m, r) => Math.max(m, r.nomor_antrean || 0), 0);
     return [{ maxAntrean: maxVal }];
   }
   if (lower.includes('avg(rating)') || lower.includes('avgrating')) {
-    return [{ avgRating: 4.80 }];
+    const targetBookId = params[0];
+    const reviews = targetBookId ? data.ulasan.filter(u => sameId(u.id_buku, targetBookId)) : data.ulasan;
+    if (reviews.length === 0) return [{ avgRating: 0 }];
+    const avg = reviews.reduce((sum, u) => sum + Number(u.rating || 0), 0) / reviews.length;
+    return [{ avgRating: Number(avg.toFixed(2)) }];
   }
   if (lower.includes('count(*) as total from eksemplar')) {
-    return [{ total: 4 }];
+    const bid = params[0];
+    const cnt = bid ? data.eksemplar.filter(e => sameId(e.id_buku, bid)).length : data.eksemplar.length;
+    return [{ total: cnt }];
   }
   if (lower.includes('count(*) as tersedia from eksemplar')) {
-    return [{ tersedia: 3 }];
+    const bid = params[0];
+    const cnt = bid
+      ? data.eksemplar.filter(e => sameId(e.id_buku, bid) && e.status_ketersediaan === 'Tersedia').length
+      : data.eksemplar.filter(e => e.status_ketersediaan === 'Tersedia').length;
+    return [{ tersedia: cnt }];
   }
 
   // 4. Monthly Stats & Popular Books
@@ -3768,7 +3764,7 @@ async function executeMockQuery(sql, params = []) {
 
   // 5. INSERT INTO anggota
   if (lower.startsWith('insert into anggota')) {
-    const id = autoIds.anggota++;
+    const id = newUuid();
     let newMember;
     if (params.length >= 7) {
       newMember = {
@@ -3780,6 +3776,9 @@ async function executeMockQuery(sql, params = []) {
         alamat: params[4],
         status_keanggotaan: params[5] || 'Aktif',
         tanggal_daftar: params[6] || new Date().toISOString().split('T')[0],
+        skor_perilaku: 100,
+        sentimen: 'Positif (Disiplin)',
+        flag_kerusakan: 0,
         created_at: new Date()
       };
     } else {
@@ -3792,6 +3791,9 @@ async function executeMockQuery(sql, params = []) {
         alamat: params[4] || '',
         status_keanggotaan: 'Aktif',
         tanggal_daftar: new Date().toISOString().split('T')[0],
+        skor_perilaku: 100,
+        sentimen: 'Positif (Disiplin)',
+        flag_kerusakan: 0,
         created_at: new Date()
       };
     }
@@ -3801,10 +3803,10 @@ async function executeMockQuery(sql, params = []) {
 
   // 6. INSERT INTO kunjungan
   if (lower.startsWith('insert into kunjungan')) {
-    const id = autoIds.kunjungan++;
+    const id = newUuid();
     const newVisit = {
       id_kunjungan: id,
-      id_anggota: parseInt(params[0], 10),
+      id_anggota: params[0],
       keperluan: params[1],
       waktu: new Date()
     };
@@ -3812,9 +3814,9 @@ async function executeMockQuery(sql, params = []) {
     return { insertId: id, affectedRows: 1 };
   }
 
-  // 7. INSERT INTO notifikasi
+  // 7. INSERT / UPDATE notifikasi
   if (lower.includes('insert into notifikasi')) {
-    const id = autoIds.notifikasi++;
+    const id = newUuid();
     data.notifikasi.unshift({
       id_notifikasi: id,
       id_anggota: params[0],
@@ -3825,26 +3827,36 @@ async function executeMockQuery(sql, params = []) {
     });
     return { insertId: id, affectedRows: 1 };
   }
+  if (lower.startsWith('update notifikasi')) {
+    const n = data.notifikasi.find(item => sameId(item.id_notifikasi, params[0]));
+    if (n) n.status_kirim = 'Dibaca';
+    return { affectedRows: n ? 1 : 0 };
+  }
 
-  // 8. INSERT INTO ulasan
+  // 8. INSERT / DELETE ulasan
   if (lower.startsWith('insert into ulasan')) {
-    const id = autoIds.ulasan++;
+    const id = newUuid();
     data.ulasan.unshift({
       id_ulasan: id,
-      id_anggota: params[0],
-      id_buku: params[1],
+      id_buku: params[0],
+      id_anggota: params[1],
       rating: params[2],
+      komentar: params[3],
       ulasan: params[3],
       tanggal_ulasan: new Date()
     });
     return { insertId: id, affectedRows: 1 };
   }
+  if (lower.startsWith('delete from ulasan')) {
+    data.ulasan = data.ulasan.filter(u => !sameId(u.id_ulasan, params[0]));
+    return { affectedRows: 1 };
+  }
 
-  // 9. INSERT INTO reservasi
+  // 9. INSERT & UPDATE reservasi
   if (lower.startsWith('insert into reservasi')) {
-    const id = autoIds.reservasi++;
-    let id_anggota = parseInt(params[0], 10);
-    let id_buku = parseInt(params[1], 10);
+    const id = newUuid();
+    const id_anggota = params[0];
+    const id_buku = params[1];
     let tanggal_reservasi = new Date().toISOString().split('T')[0];
     let batas_pengambilan = new Date(Date.now() + 2 * 86400000).toISOString().split('T')[0];
     let nomor_antrean = 1;
@@ -3879,7 +3891,6 @@ async function executeMockQuery(sql, params = []) {
     return { insertId: id, affectedRows: 1 };
   }
 
-  // 9c. UPDATE reservasi
   if (lower.startsWith('update reservasi')) {
     if (lower.includes("status_reservasi = 'kedaluwarsa (batal)'")) {
       const today = new Date().toISOString().split('T')[0];
@@ -3890,9 +3901,8 @@ async function executeMockQuery(sql, params = []) {
       });
       return { affectedRows: 1 };
     }
-    const idMatch = cleanSql.match(/id_reservasi\s*=\s*(\d+)/i);
-    const id = idMatch ? parseInt(idMatch[1], 10) : parseInt(params[params.length - 1], 10);
-    const r = data.reservasi.find(item => item.id_reservasi === id);
+    const targetId = params[params.length - 1];
+    const r = data.reservasi.find(item => sameId(item.id_reservasi, targetId));
     if (r) {
       if (lower.includes("'selesai (diambil)'") || lower.includes("'selesai'")) {
         r.status_reservasi = 'Selesai (Diambil)';
@@ -3900,7 +3910,7 @@ async function executeMockQuery(sql, params = []) {
         r.status_reservasi = 'Dibatalkan';
       } else if (lower.includes("'siap diambil'")) {
         r.status_reservasi = 'Siap Diambil';
-        if (params.length > 0 && typeof params[0] === 'string' && params[0].includes('-')) {
+        if (params.length > 0 && typeof params[0] === 'string' && params[0].includes('-') && !isUuid(params[0])) {
           r.batas_pengambilan = params[0];
         }
       } else if (lower.includes("'menunggu'")) {
@@ -3909,12 +3919,12 @@ async function executeMockQuery(sql, params = []) {
         r.status_reservasi = params[0];
       }
     }
-    return { affectedRows: 1 };
+    return { affectedRows: r ? 1 : 0 };
   }
 
-  // 9b. INSERT INTO peminjaman
+  // 9b. INSERT & UPDATE peminjaman
   if (lower.includes('insert into peminjaman')) {
-    const newId = autoIds.peminjaman++;
+    const newId = newUuid();
     let tglPinjam = new Date().toISOString().split('T')[0];
     let tglTempo = new Date(Date.now() + 3 * 86400000).toISOString().split('T')[0];
     let stPinjam = 'Dipinjam';
@@ -3930,8 +3940,8 @@ async function executeMockQuery(sql, params = []) {
 
     data.peminjaman.unshift({
       id_peminjaman: newId,
-      id_anggota: parseInt(params[0], 10),
-      id_petugas: parseInt(params[1], 10) || 1,
+      id_anggota: params[0],
+      id_petugas: params[1] || data.petugas[0].id_petugas,
       tanggal_pinjam: tglPinjam,
       tanggal_jatuh_tempo: tglTempo,
       status_peminjaman: stPinjam,
@@ -3940,35 +3950,61 @@ async function executeMockQuery(sql, params = []) {
     return { insertId: newId, affectedRows: 1 };
   }
 
+  if (lower.startsWith('update peminjaman')) {
+    const targetId = params[params.length - 1];
+    const p = data.peminjaman.find(item => sameId(item.id_peminjaman, targetId));
+    if (p && lower.includes("'selesai'")) {
+      p.status_peminjaman = 'Selesai';
+    }
+    return { affectedRows: p ? 1 : 0 };
+  }
+
   // 9c. INSERT INTO detail_peminjaman
   if (lower.includes('insert into detail_peminjaman')) {
-    const newDetailId = autoIds.detail_peminjaman++;
+    const newDetailId = newUuid();
     const newDetail = {
       id_detail: newDetailId,
-      id_peminjaman: parseInt(params[0], 10),
-      id_eksemplar: parseInt(params[1], 10),
+      id_peminjaman: params[0],
+      id_eksemplar: params[1],
       kondisi_saat_pinjam: params[2] || 'Baik'
     };
     data.detail_peminjaman.push(newDetail);
     return { insertId: newDetailId, affectedRows: 1 };
   }
 
-  // 10. SELECT * FROM kategori
+  // 10. CRUD kategori
+  if (lower.startsWith('insert into kategori')) {
+    const id = newUuid();
+    data.kategori.push({ id_kategori: id, nama_kategori: params[0] });
+    return { insertId: id, affectedRows: 1 };
+  }
+  if (lower.startsWith('update kategori')) {
+    const k = data.kategori.find(item => sameId(item.id_kategori, params[1]));
+    if (k) k.nama_kategori = params[0];
+    return { affectedRows: k ? 1 : 0 };
+  }
+  if (lower.startsWith('delete from kategori')) {
+    data.kategori = data.kategori.filter(k => !sameId(k.id_kategori, params[0]));
+    return { affectedRows: 1 };
+  }
   if (lower.includes('from kategori')) {
-    return data.kategori.slice().sort((a, b) => a.nama_kategori.localeCompare(b.nama_kategori));
+    return data.kategori.map(k => ({
+      ...k,
+      total_buku: data.buku.filter(b => sameId(b.id_kategori, k.id_kategori)).length
+    })).sort((a, b) => a.nama_kategori.localeCompare(b.nama_kategori));
   }
 
   // 11. SELECT * FROM anggota
   if (lower.includes('from anggota')) {
     let list = data.anggota.map(a => {
-      const pinjam_aktif = data.peminjaman.filter(p => p.id_anggota === a.id_anggota && p.status_peminjaman === 'Dipinjam').length;
-      const total_kunjungan = data.kunjungan.filter(k => k.id_anggota === a.id_anggota).length;
+      const pinjam_aktif = data.peminjaman.filter(p => sameId(p.id_anggota, a.id_anggota) && p.status_peminjaman === 'Dipinjam').length;
+      const total_kunjungan = data.kunjungan.filter(k => sameId(k.id_anggota, a.id_anggota)).length;
       return { ...a, pinjam_aktif, total_kunjungan };
     });
 
     if (params.length > 0 && lower.includes('where')) {
       if (lower.includes('id_anggota = ?')) {
-        list = list.filter(a => a.id_anggota === parseInt(params[0], 10));
+        list = list.filter(a => sameId(a.id_anggota, params[0]));
       } else if (lower.includes('like ?')) {
         const val = String(params[0]).replace(/%/g, '').toLowerCase().trim();
         list = list.filter(a =>
@@ -3980,9 +4016,9 @@ async function executeMockQuery(sql, params = []) {
       } else if (lower.includes('nomor_anggota') || lower.includes('nisn') || lower.includes('email') || lower.includes('nama')) {
         const val = String(params[0]).trim();
         const lowVal = val.toLowerCase();
-        list = list.filter(a => 
-          String(a.nisn || '') === val || 
-          String(a.nomor_anggota || '').toLowerCase() === lowVal || 
+        list = list.filter(a =>
+          String(a.nisn || '') === val ||
+          String(a.nomor_anggota || '').toLowerCase() === lowVal ||
           String(a.email || '').toLowerCase() === lowVal ||
           (a.nama && a.nama.toLowerCase() === lowVal) ||
           (a.nama && a.nama.toLowerCase().includes(lowVal) && (String(a.kelas || '').toLowerCase().includes('guru') || lowVal.length >= 4))
@@ -3995,40 +4031,43 @@ async function executeMockQuery(sql, params = []) {
   // 12. SELECT * FROM kunjungan
   if (lower.includes('from kunjungan')) {
     let list = data.kunjungan.map(k => {
-      const m = data.anggota.find(a => a.id_anggota === k.id_anggota);
+      const m = data.anggota.find(a => sameId(a.id_anggota, k.id_anggota));
       return {
         ...k,
         nama_anggota: m ? m.nama : 'Pengunjung Umum',
         nomor_anggota: m ? m.nomor_anggota : '-'
       };
     });
+    if (lower.includes('where id_anggota = ?')) {
+      list = list.filter(k => sameId(k.id_anggota, params[0]));
+    }
     return list;
   }
 
   // 13. SELECT buku / katalog
   if (lower.includes('from buku')) {
     let list = data.buku.map(b => {
-      const k = data.kategori.find(kat => kat.id_kategori === b.id_kategori);
-      const count_tersedia = data.eksemplar.filter(e => e.id_buku === b.id_buku && e.status_ketersediaan === 'Tersedia').length;
-      const count_eksemplar = data.eksemplar.filter(e => e.id_buku === b.id_buku).length;
+      const k = data.kategori.find(kat => sameId(kat.id_kategori, b.id_kategori));
+      const count_tersedia = data.eksemplar.filter(e => sameId(e.id_buku, b.id_buku) && e.status_ketersediaan === 'Tersedia').length;
+      const count_eksemplar = data.eksemplar.filter(e => sameId(e.id_buku, b.id_buku)).length;
       const total_dipinjam = data.peminjaman.length;
       return {
         ...b,
         nama_kategori: k ? k.nama_kategori : 'Buku Mata Pelajaran',
-        count_tersedia: count_tersedia || b.jumlah_tersedia || 40,
-        count_eksemplar: count_eksemplar || b.jumlah_buku || 40,
+        count_tersedia: count_tersedia || b.jumlah_tersedia || 0,
+        count_eksemplar: count_eksemplar || b.jumlah_buku || 0,
         total_dipinjam
       };
     });
 
     // 13a. Specific book by ID
     if (lower.includes('where b.id_buku = ?') || lower.includes('where id_buku = ?')) {
-      return list.filter(b => b.id_buku === parseInt(params[0], 10));
+      return list.filter(b => sameId(b.id_buku, params[0]));
     }
 
     // 13b. Filter by lokasi_rak
     if (lower.includes('lokasi_rak = ?') || lower.includes('b.lokasi_rak = ?')) {
-      const rakParam = params.find(p => typeof p === 'string' && (p.toLowerCase().includes('rak') || p.toLowerCase().includes('kelas')));
+      const rakParam = params.find(p => typeof p === 'string' && !isUuid(p) && (p.toLowerCase().includes('rak') || p.toLowerCase().includes('kelas')));
       if (rakParam) {
         list = list.filter(b => b.lokasi_rak && b.lokasi_rak.toLowerCase().trim() === rakParam.toLowerCase().trim());
       }
@@ -4039,16 +4078,16 @@ async function executeMockQuery(sql, params = []) {
       }
     }
 
-    // 13c. Filter by id_kategori
+    // 13c. Filter by id_kategori (UUID)
     if (lower.includes('b.id_kategori = ?') || lower.includes('id_kategori = ?')) {
-      const katParam = params.find(p => typeof p === 'number' || (!isNaN(parseInt(p, 10)) && !String(p).includes('%') && !String(p).toLowerCase().includes('rak')));
+      const katParam = params.find(p => isUuid(p) || data.kategori.some(k => sameId(k.id_kategori, p)));
       if (katParam !== undefined) {
-        list = list.filter(b => b.id_kategori === parseInt(katParam, 10));
+        list = list.filter(b => sameId(b.id_kategori, katParam));
       }
-    } else if (lower.includes('id_kategori = ') || lower.includes('b.id_kategori = ')) {
-      const match = cleanSql.match(/id_kategori\s*=\s*(\d+)/i);
+    } else if (lower.includes("id_kategori = '") || lower.includes("b.id_kategori = '")) {
+      const match = cleanSql.match(/id_kategori\s*=\s*'([^']+)'/i);
       if (match) {
-        list = list.filter(b => b.id_kategori === parseInt(match[1], 10));
+        list = list.filter(b => sameId(b.id_kategori, match[1]));
       }
     }
 
@@ -4069,7 +4108,7 @@ async function executeMockQuery(sql, params = []) {
         } else if (rawKw === 'kelas xii') {
           list = list.filter(b => (b.judul && /\bkelas\s+xii\b/i.test(b.judul)) || (b.lokasi_rak && /kelas\s+xii\b/i.test(b.lokasi_rak)));
         } else {
-          list = list.filter(b => 
+          list = list.filter(b =>
             (b.judul && b.judul.toLowerCase().includes(rawKw)) ||
             (b.pengarang && b.pengarang.toLowerCase().includes(rawKw)) ||
             (b.isbn && b.isbn.toLowerCase().includes(rawKw)) ||
@@ -4088,10 +4127,22 @@ async function executeMockQuery(sql, params = []) {
     return list;
   }
 
-  // 14. SELECT eksemplar
+  // 14. INSERT & SELECT eksemplar
+  if (lower.startsWith('insert into eksemplar')) {
+    const newEksId = newUuid();
+    data.eksemplar.push({
+      id_eksemplar: newEksId,
+      id_buku: params[0],
+      kode_eksemplar: params[1],
+      kondisi: 'Baik',
+      status_ketersediaan: 'Tersedia'
+    });
+    return { insertId: newEksId, affectedRows: 1 };
+  }
+
   if (lower.includes('from eksemplar')) {
     let list = data.eksemplar.map(e => {
-      const b = data.buku.find(bk => bk.id_buku === e.id_buku);
+      const b = data.buku.find(bk => sameId(bk.id_buku, e.id_buku));
       return {
         ...e,
         id_buku: e.id_buku,
@@ -4108,12 +4159,11 @@ async function executeMockQuery(sql, params = []) {
       list = list.filter(e => e.status_ketersediaan === 'Tersedia');
     }
     if (lower.includes('where id_buku = ?') || lower.includes('where e.id_buku = ?')) {
-      const idBukuParam = parseInt(params[0], 10);
-      list = list.filter(e => e.id_buku === idBukuParam);
-    } else if (lower.includes('id_buku = ') || lower.includes('e.id_buku = ')) {
-      const match = cleanSql.match(/id_buku\s*=\s*(\d+)/i);
+      list = list.filter(e => sameId(e.id_buku, params[0]));
+    } else if (lower.includes("id_buku = '") || lower.includes("e.id_buku = '")) {
+      const match = cleanSql.match(/id_buku\s*=\s*'([^']+)'/i);
       if (match) {
-        list = list.filter(e => e.id_buku === parseInt(match[1], 10));
+        list = list.filter(e => sameId(e.id_buku, match[1]));
       }
     }
     if (lower.includes('where kode_eksemplar = ?') || lower.includes('where e.kode_eksemplar = ?')) {
@@ -4134,15 +4184,20 @@ async function executeMockQuery(sql, params = []) {
   // 15. SELECT ulasan
   if (lower.includes('from ulasan')) {
     let list = data.ulasan.map(u => {
-      const m = data.anggota.find(a => a.id_anggota === u.id_anggota);
+      const m = data.anggota.find(a => sameId(a.id_anggota, u.id_anggota));
+      const bk = data.buku.find(b => sameId(b.id_buku, u.id_buku));
       return {
         ...u,
+        judul_buku: bk ? bk.judul : 'Buku',
+        cover: bk ? bk.cover : null,
         nama_anggota: m ? m.nama : 'Anggota',
         nomor_anggota: m ? m.nomor_anggota : '-'
       };
     });
-    if (lower.includes('where u.id_buku = ?') || lower.includes('where id_buku = ?')) {
-      list = list.filter(u => u.id_buku === parseInt(params[0], 10));
+    if (lower.includes('where id_ulasan = ?')) {
+      list = list.filter(u => sameId(u.id_ulasan, params[0]));
+    } else if (lower.includes('where u.id_buku = ?') || lower.includes('where id_buku = ?')) {
+      list = list.filter(u => sameId(u.id_buku, params[0]));
     }
     return list;
   }
@@ -4150,8 +4205,8 @@ async function executeMockQuery(sql, params = []) {
   // 16. SELECT reservasi
   if (lower.includes('from reservasi')) {
     let list = data.reservasi.map(r => {
-      const a = data.anggota.find(m => m.id_anggota === r.id_anggota);
-      const b = data.buku.find(bk => bk.id_buku === r.id_buku);
+      const a = data.anggota.find(m => sameId(m.id_anggota, r.id_anggota));
+      const b = data.buku.find(bk => sameId(bk.id_buku, r.id_buku));
       return {
         ...r,
         nama_anggota: a ? a.nama : 'Siswa',
@@ -4167,28 +4222,25 @@ async function executeMockQuery(sql, params = []) {
     });
 
     if (lower.includes('where r.id_reservasi = ?') || lower.includes('where id_reservasi = ?')) {
-      return list.filter(r => r.id_reservasi == params[0]);
+      return list.filter(r => sameId(r.id_reservasi, params[0]));
     }
     if (lower.includes('id_anggota = ?') && lower.includes('id_buku = ?')) {
-      const angId = parseInt(params[0], 10);
-      const bId = parseInt(params[1], 10);
-      return list.filter(r => r.id_anggota === angId && r.id_buku === bId && (r.status_reservasi === 'Menunggu' || r.status_reservasi === 'Siap Diambil'));
+      return list.filter(r => sameId(r.id_anggota, params[0]) && sameId(r.id_buku, params[1]) && (r.status_reservasi === 'Menunggu' || r.status_reservasi === 'Siap Diambil'));
     }
     if (lower.includes('id_anggota = ?') || lower.includes('r.id_anggota = ?')) {
-      const angId = parseInt(params[0], 10);
-      list = list.filter(r => r.id_anggota === angId);
+      list = list.filter(r => sameId(r.id_anggota, params[0]));
+    }
+    if (lower.includes('id_buku = ?') && lower.includes("status_reservasi = 'menunggu'")) {
+      list = list.filter(r => sameId(r.id_buku, params[0]) && r.status_reservasi === 'Menunggu');
     }
     if (lower.includes('r.status_reservasi = ?') || lower.includes('status_reservasi = ?')) {
-      const stParam = params.find(p => typeof p === 'string' && ['Menunggu', 'Siap Diambil', 'Selesai', 'Dibatalkan'].includes(p));
+      const stParam = params.find(p => typeof p === 'string' && ['Menunggu', 'Siap Diambil', 'Selesai', 'Selesai (Diambil)', 'Dibatalkan', 'Kedaluwarsa (Batal)'].includes(p));
       if (stParam) {
         list = list.filter(r => r.status_reservasi === stParam);
       }
     }
     if (lower.includes("status_reservasi in ('menunggu', 'siap diambil')")) {
       list = list.filter(r => r.status_reservasi === 'Menunggu' || r.status_reservasi === 'Siap Diambil');
-    }
-    if (lower.includes('order by r.id_reservasi desc')) {
-      list.sort((a, b) => b.id_reservasi - a.id_reservasi);
     }
     if (lower.includes('limit 5')) {
       return list.slice(0, 5);
@@ -4199,12 +4251,12 @@ async function executeMockQuery(sql, params = []) {
   // 18b. SELECT FROM detail_peminjaman
   if (lower.includes('from detail_peminjaman')) {
     let list = data.detail_peminjaman.map(dp => {
-      const p = data.peminjaman.find(item => item.id_peminjaman === dp.id_peminjaman) || {};
-      const a = data.anggota.find(m => m.id_anggota === p.id_anggota) || {};
-      const eks = data.eksemplar.find(e => e.id_eksemplar === dp.id_eksemplar) || {};
-      const b = data.buku.find(bk => bk.id_buku === eks.id_buku) || {};
-      const pg = data.pengembalian.find(item => item.id_detail === dp.id_detail);
-      const k = pg ? data.kerusakan.find(item => item.id_pengembalian === pg.id_pengembalian) : null;
+      const p = data.peminjaman.find(item => sameId(item.id_peminjaman, dp.id_peminjaman)) || {};
+      const a = data.anggota.find(m => sameId(m.id_anggota, p.id_anggota)) || {};
+      const eks = data.eksemplar.find(e => sameId(e.id_eksemplar, dp.id_eksemplar)) || {};
+      const b = data.buku.find(bk => sameId(bk.id_buku, eks.id_buku)) || {};
+      const pg = data.pengembalian.find(item => sameId(item.id_detail, dp.id_detail));
+      const k = pg ? data.kerusakan.find(item => sameId(item.id_pengembalian, pg.id_pengembalian)) : null;
       return {
         ...dp,
         id_peminjaman: p.id_peminjaman,
@@ -4218,7 +4270,7 @@ async function executeMockQuery(sql, params = []) {
         kondisi_sebelum: dp.kondisi_saat_pinjam || 'Baik',
         kondisi_saat_pinjam: dp.kondisi_saat_pinjam || 'Baik',
         kondisi_sekarang: eks.kondisi || 'Baik',
-        id_buku: b.id_buku || 2,
+        id_buku: b.id_buku || null,
         judul_buku: p.judul_buku || b.judul || 'Informatika untuk SMA Kelas X',
         pengarang: b.pengarang || 'Kemendikbudristek RI',
         id_pengembalian: pg ? pg.id_pengembalian : null,
@@ -4234,16 +4286,17 @@ async function executeMockQuery(sql, params = []) {
     });
 
     if (lower.includes('where dp.id_peminjaman = ?')) {
-      const pid = parseInt(params[0], 10);
-      return list.filter(item => item.id_peminjaman === pid);
+      let filtered = list.filter(item => sameId(item.id_peminjaman, params[0]));
+      if (lower.includes('id_pengembalian is null')) {
+        filtered = filtered.filter(item => !item.id_pengembalian);
+      }
+      return filtered;
     }
     if (lower.includes('where dp.id_detail = ?')) {
-      const did = parseInt(params[0], 10);
-      return list.filter(item => item.id_detail === did);
+      return list.filter(item => sameId(item.id_detail, params[0]));
     }
     if (lower.includes('where p.id_anggota = ?') || lower.includes('where id_anggota = ?')) {
-      const aid = parseInt(params[0], 10);
-      let filtered = list.filter(item => item.id_anggota === aid);
+      let filtered = list.filter(item => sameId(item.id_anggota, params[0]));
       if (lower.includes('id_pengembalian is null')) {
         filtered = filtered.filter(item => !item.id_pengembalian);
       }
@@ -4252,16 +4305,16 @@ async function executeMockQuery(sql, params = []) {
     return list;
   }
 
-  // 18c. SELECT FROM pengembalian
+  // 18c. SELECT & INSERT pengembalian / kerusakan
   if (lower.includes('from pengembalian')) {
     let list = data.pengembalian.map(pg => {
-      const dp = data.detail_peminjaman.find(d => d.id_detail === pg.id_detail) || {};
-      const p = data.peminjaman.find(item => item.id_peminjaman === dp.id_peminjaman) || {};
-      const a = data.anggota.find(m => m.id_anggota === p.id_anggota) || {};
-      const eks = data.eksemplar.find(e => e.id_eksemplar === dp.id_eksemplar) || {};
-      const b = data.buku.find(bk => bk.id_buku === eks.id_buku) || {};
-      const pt = data.petugas.find(item => item.id_petugas === pg.id_petugas) || {};
-      const k = data.kerusakan.find(item => item.id_pengembalian === pg.id_pengembalian);
+      const dp = data.detail_peminjaman.find(d => sameId(d.id_detail, pg.id_detail)) || {};
+      const p = data.peminjaman.find(item => sameId(item.id_peminjaman, dp.id_peminjaman)) || {};
+      const a = data.anggota.find(m => sameId(m.id_anggota, p.id_anggota)) || {};
+      const eks = data.eksemplar.find(e => sameId(e.id_eksemplar, dp.id_eksemplar)) || {};
+      const b = data.buku.find(bk => sameId(bk.id_buku, eks.id_buku)) || {};
+      const pt = data.petugas.find(item => sameId(item.id_petugas, pg.id_petugas)) || {};
+      const k = data.kerusakan.find(item => sameId(item.id_pengembalian, pg.id_pengembalian));
       return {
         ...pg,
         kondisi_saat_pinjam: dp.kondisi_saat_pinjam || 'Baik',
@@ -4276,14 +4329,20 @@ async function executeMockQuery(sql, params = []) {
         biaya_ganti: k ? k.biaya_ganti : 0
       };
     });
+    if (lower.includes('where p.id_anggota = ?')) {
+      list = list.filter(pg => {
+        const dp = data.detail_peminjaman.find(d => sameId(d.id_detail, pg.id_detail)) || {};
+        const p = data.peminjaman.find(item => sameId(item.id_peminjaman, dp.id_peminjaman)) || {};
+        return sameId(p.id_anggota, params[0]);
+      });
+    }
     return list;
   }
 
-  // 18d. INSERT INTO pengembalian
   if (lower.startsWith('insert into pengembalian')) {
-    const newId = autoIds.pengembalian++;
-    const detailId = parseInt(params[0], 10);
-    const idPetugas = parseInt(params[1], 10) || 1;
+    const newId = newUuid();
+    const detailId = params[0];
+    const idPetugas = params[1] || data.petugas[0].id_petugas;
     const tglKembali = params[2] || new Date().toISOString().split('T')[0];
     const hariTerlambat = parseInt(params[3], 10) || 0;
     const kondisi = params[4] || 'Baik';
@@ -4304,9 +4363,9 @@ async function executeMockQuery(sql, params = []) {
     };
     data.pengembalian.unshift(newRet);
 
-    const dp = data.detail_peminjaman.find(d => d.id_detail === detailId);
+    const dp = data.detail_peminjaman.find(d => sameId(d.id_detail, detailId));
     if (dp) {
-      const p = data.peminjaman.find(item => item.id_peminjaman === dp.id_peminjaman);
+      const p = data.peminjaman.find(item => sameId(item.id_peminjaman, dp.id_peminjaman));
       if (p) {
         p.status_peminjaman = 'Selesai';
         p.tanggal_kembali = tglKembali;
@@ -4315,10 +4374,24 @@ async function executeMockQuery(sql, params = []) {
     return { insertId: newId, affectedRows: 1 };
   }
 
+  if (lower.startsWith('insert into kerusakan')) {
+    const newId = newUuid();
+    data.kerusakan.unshift({
+      id_kerusakan: newId,
+      id_pengembalian: params[0],
+      id_eksemplar: params[1],
+      tingkat_kerusakan: params[2],
+      deskripsi: params[3] || '',
+      biaya_ganti: params[4] || 0,
+      created_at: new Date()
+    });
+    return { insertId: newId, affectedRows: 1 };
+  }
+
   // 17. SELECT notifikasi
   if (lower.includes('from notifikasi')) {
-    return data.notifikasi.map(n => {
-      const a = data.anggota.find(m => m.id_anggota === n.id_anggota);
+    let list = data.notifikasi.map(n => {
+      const a = data.anggota.find(m => sameId(m.id_anggota, n.id_anggota));
       return {
         ...n,
         nama_anggota: a ? a.nama : 'Siswa',
@@ -4326,15 +4399,20 @@ async function executeMockQuery(sql, params = []) {
         no_telepon: a ? a.no_telepon : '-'
       };
     });
+    if (lower.includes('where id_anggota = ?')) {
+      list = list.filter(n => sameId(n.id_anggota, params[0]));
+    }
+    return list;
   }
 
   // 18. SELECT peminjaman
   if (lower.includes('from peminjaman')) {
     let list = data.peminjaman.map(p => {
-      const a = data.anggota.find(m => m.id_anggota === p.id_anggota);
-      const dp = data.detail_peminjaman.find(d => d.id_peminjaman === p.id_peminjaman);
-      const eks = dp ? data.eksemplar.find(e => e.id_eksemplar === dp.id_eksemplar) : null;
-      const b = eks ? data.buku.find(bk => bk.id_buku === eks.id_buku) : null;
+      const a = data.anggota.find(m => sameId(m.id_anggota, p.id_anggota));
+      const dp = data.detail_peminjaman.find(d => sameId(d.id_peminjaman, p.id_peminjaman));
+      const eks = dp ? data.eksemplar.find(e => sameId(e.id_eksemplar, dp.id_eksemplar)) : null;
+      const b = eks ? data.buku.find(bk => sameId(bk.id_buku, eks.id_buku)) : null;
+      const pt = data.petugas.find(item => sameId(item.id_petugas, p.id_petugas));
       return {
         ...p,
         nama_anggota: a ? a.nama : 'Siswa',
@@ -4346,16 +4424,16 @@ async function executeMockQuery(sql, params = []) {
         kode_eksemplar: eks ? eks.kode_eksemplar : '-',
         daftar_kode: eks ? eks.kode_eksemplar : '-',
         tanggal_kembali: p.tanggal_kembali || null,
-        nama_petugas: 'Nobertus Wadu Mola, S.Sos',
+        nama_petugas: pt ? pt.nama : 'Nobertus Wadu Mola, S.Sos',
         total_item: dp ? 1 : 1
       };
     });
 
     if (lower.includes('where p.id_peminjaman = ?')) {
-      return list.filter(p => p.id_peminjaman == params[0]);
+      return list.filter(p => sameId(p.id_peminjaman, params[0]));
     }
     if (lower.includes('where p.id_anggota = ?') || lower.includes('where id_anggota = ?')) {
-      let filtered = list.filter(p => p.id_anggota == params[0]);
+      let filtered = list.filter(p => sameId(p.id_anggota, params[0]));
       if (lower.includes('id_pengembalian is null')) {
         filtered = filtered.filter(p => p.status_peminjaman === 'Dipinjam' && !p.tanggal_kembali);
       }
@@ -4364,14 +4442,14 @@ async function executeMockQuery(sql, params = []) {
     return list;
   }
 
-  // 19. SELECT petugas
+  // 19. SELECT & CRUD petugas
   if (lower.includes('from petugas')) {
     if (lower.includes('where username = ?')) {
       const u = params[0] ? String(params[0]).toLowerCase().trim() : '';
       return data.petugas.filter(p => p.username === u || (p.alias && p.alias.includes(u)));
     }
     if (lower.includes('where id_petugas = ?')) {
-      return data.petugas.filter(p => p.id_petugas == params[0]);
+      return data.petugas.filter(p => sameId(p.id_petugas, params[0]));
     }
     if (lower.includes('where peran = ?')) {
       return data.petugas.filter(p => p.peran.toLowerCase() === String(params[0]).toLowerCase());
@@ -4379,9 +4457,8 @@ async function executeMockQuery(sql, params = []) {
     return data.petugas;
   }
 
-  // 19b. Petugas CRUD
   if (lower.includes('insert into petugas')) {
-    const newId = autoIds.petugas++;
+    const newId = newUuid();
     const newP = {
       id_petugas: newId,
       nama: params[0],
@@ -4398,21 +4475,22 @@ async function executeMockQuery(sql, params = []) {
   }
 
   if (lower.includes('update petugas')) {
-    const id = parseInt(params[params.length - 1], 10);
-    const p = data.petugas.find(pt => pt.id_petugas === id);
+    const targetId = params[params.length - 1];
+    const p = data.petugas.find(pt => sameId(pt.id_petugas, targetId));
     if (p) {
       p.nama = params[0] || p.nama;
       p.peran = params[1] || p.peran;
-      if (params.length >= 3 && params[2] && typeof params[2] === 'string' && params[2].startsWith('$2')) {
-        p.password = params[2];
+      if (lower.includes('jabatan =')) p.jabatan = params[2] || p.jabatan;
+      if (lower.includes('nip =')) p.nip = params[3] || p.nip;
+      if (params.length >= 5 && params[4] && typeof params[4] === 'string' && params[4].startsWith('$2')) {
+        p.password = params[4];
       }
     }
-    return { affectedRows: 1 };
+    return { affectedRows: p ? 1 : 0 };
   }
 
   if (lower.includes('delete from petugas')) {
-    const id = parseInt(params[0], 10);
-    data.petugas = data.petugas.filter(pt => pt.id_petugas !== id);
+    data.petugas = data.petugas.filter(pt => !sameId(pt.id_petugas, params[0]));
     return { affectedRows: 1 };
   }
 
@@ -4436,7 +4514,6 @@ async function executeMockQuery(sql, params = []) {
       params.forEach(p => {
         if (!p) return;
         const strP = String(p).toLowerCase();
-        // check if date
         if (p.match && p.match(/^\d{4}-\d{2}-\d{2}$/)) {
           list = list.filter(item => {
             const itemDate = (item.tanggal instanceof Date) ? item.tanggal.toISOString().split('T')[0] : String(item.tanggal || '').split('T')[0];
@@ -4460,7 +4537,7 @@ async function executeMockQuery(sql, params = []) {
   }
 
   if (lower.includes('insert into pinjam_kelas')) {
-    const newId = autoIds.pinjam_kelas++;
+    const newId = newUuid();
     const newRecord = {
       id_pinjam_kelas: newId,
       tanggal: params[0],
@@ -4479,32 +4556,29 @@ async function executeMockQuery(sql, params = []) {
   }
 
   if (lower.includes('update pinjam_kelas')) {
-    const id = parseInt(params[0], 10);
-    const rec = data.pinjam_kelas.find(r => r.id_pinjam_kelas === id);
+    const rec = data.pinjam_kelas.find(r => sameId(r.id_pinjam_kelas, params[0]));
     if (rec) {
       rec.status = 'Sudah Dikembalikan';
       rec.waktu_kembali = new Date();
     }
-    return { affectedRows: 1 };
+    return { affectedRows: rec ? 1 : 0 };
   }
 
   if (lower.includes('delete from pinjam_kelas')) {
-    const id = parseInt(params[0], 10);
-    data.pinjam_kelas = data.pinjam_kelas.filter(r => r.id_pinjam_kelas !== id);
+    data.pinjam_kelas = data.pinjam_kelas.filter(r => !sameId(r.id_pinjam_kelas, params[0]));
     return { affectedRows: 1 };
   }
 
-  // 17. INSERT INTO buku
+  // 21. INSERT, UPDATE, DELETE buku & eksemplar
   if (lower.includes('insert into buku')) {
-    const newId = (autoIds.buku || 20) + 1;
-    autoIds.buku = newId;
+    const newId = newUuid();
     let bObj = {
       id_buku: newId,
       isbn: params[0] || '',
       judul: params[1] || 'Buku Baru',
       pengarang: params[2] || '',
       tahun_terbit: params[3] || 2024,
-      id_kategori: parseInt(params[4], 10) || 1,
+      id_kategori: params[4] || data.kategori[0].id_kategori,
       lokasi_rak: 'Rak Buku Kelas X',
       jumlah_buku: 4,
       jumlah_tersedia: 4,
@@ -4517,6 +4591,8 @@ async function executeMockQuery(sql, params = []) {
       bObj.jumlah_tersedia = parseInt(params[7], 10) || 4;
       bObj.deskripsi = params[8] || '';
       bObj.cover = params[9] || '/uploads/covers/default.png';
+      bObj.jenis_koleksi = params[10] || 'Buku Cetak Fisik';
+      bObj.link_ebook = params[11] || null;
     } else {
       bObj.lokasi_rak = 'Rak Buku Kelas X';
       bObj.jumlah_buku = parseInt(params[5], 10) || 4;
@@ -4528,10 +4604,9 @@ async function executeMockQuery(sql, params = []) {
     return { insertId: newId, affectedRows: 1 };
   }
 
-  // 17b. UPDATE eksemplar
   if (lower.includes('update eksemplar')) {
-    const eksId = parseInt(params[params.length - 1], 10);
-    const eks = data.eksemplar.find(e => e.id_eksemplar === eksId);
+    const eksId = params[params.length - 1];
+    const eks = data.eksemplar.find(e => sameId(e.id_eksemplar, eksId));
     if (eks) {
       if (lower.includes('kondisi = ?') && lower.includes('status_ketersediaan = ?')) {
         eks.kondisi = params[0] || eks.kondisi;
@@ -4544,13 +4619,12 @@ async function executeMockQuery(sql, params = []) {
         eks.status_ketersediaan = params[0] || eks.status_ketersediaan;
       }
     }
-    return { affectedRows: 1 };
+    return { affectedRows: eks ? 1 : 0 };
   }
 
-  // 18. UPDATE buku
   if (lower.includes('update buku')) {
-    const bookId = parseInt(params[params.length - 1], 10);
-    const b = data.buku.find(item => item.id_buku === bookId);
+    const bookId = params[params.length - 1];
+    const b = data.buku.find(item => sameId(item.id_buku, bookId));
     if (b) {
       if (lower.includes('jumlah_tersedia = greatest(jumlah_tersedia - 1, 0)')) {
         b.jumlah_tersedia = Math.max((b.jumlah_tersedia !== undefined ? b.jumlah_tersedia : 4) - 1, 0);
@@ -4558,6 +4632,16 @@ async function executeMockQuery(sql, params = []) {
       }
       if (lower.includes('jumlah_tersedia = jumlah_tersedia + 1')) {
         b.jumlah_tersedia = (b.jumlah_tersedia || 0) + 1;
+        return { affectedRows: 1 };
+      }
+      if (lower.includes('jumlah_buku = jumlah_buku + ?')) {
+        const addQty = parseInt(params[0], 10) || 0;
+        b.jumlah_buku = (b.jumlah_buku || 0) + addQty;
+        b.jumlah_tersedia = (b.jumlah_tersedia || 0) + addQty;
+        return { affectedRows: 1 };
+      }
+      if (lower.includes('rating_rata_rata = ?')) {
+        b.rating_rata_rata = params[0];
         return { affectedRows: 1 };
       }
       if (lower.includes('jumlah_tersedia = ?')) {
@@ -4568,7 +4652,7 @@ async function executeMockQuery(sql, params = []) {
       b.judul = params[1] !== undefined ? params[1] : b.judul;
       b.pengarang = params[2] !== undefined ? params[2] : b.pengarang;
       b.tahun_terbit = params[3] !== undefined ? params[3] : b.tahun_terbit;
-      b.id_kategori = params[4] !== undefined ? parseInt(params[4], 10) : b.id_kategori;
+      b.id_kategori = params[4] !== undefined ? params[4] : b.id_kategori;
       if (params.length >= 7) {
         b.lokasi_rak = params[5] !== undefined ? params[5] : b.lokasi_rak;
         b.deskripsi = params[6] !== undefined ? params[6] : b.deskripsi;
@@ -4577,14 +4661,13 @@ async function executeMockQuery(sql, params = []) {
         b.cover = params[params.length - 2];
       }
     }
-    return { affectedRows: 1 };
+    return { affectedRows: b ? 1 : 0 };
   }
 
-  // 19. DELETE FROM buku
   if (lower.includes('delete from buku')) {
-    const id = parseInt(params[0], 10);
-    data.buku = data.buku.filter(b => b.id_buku !== id);
-    data.eksemplar = data.eksemplar.filter(e => e.id_buku !== id);
+    const id = params[0];
+    data.buku = data.buku.filter(b => !sameId(b.id_buku, id));
+    data.eksemplar = data.eksemplar.filter(e => !sameId(e.id_buku, id));
     return { affectedRows: 1 };
   }
 

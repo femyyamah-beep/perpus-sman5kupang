@@ -99,12 +99,12 @@ router.get('/create', isAuthenticated, async (req, res) => {
   try {
     // Generate nomor anggota otomatis
     const year = new Date().getFullYear();
-    const result = await db.query('SELECT MAX(id_anggota) as lastId FROM anggota');
-    let lastId = 5;
+    const result = await db.query('SELECT COUNT(*) as totalAnggota FROM anggota');
+    let lastNum = 1405;
     if (result && result[0]) {
-      lastId = result[0].lastId || (result[0][0] && result[0][0].lastId) || 5;
+      lastNum = result[0].totalAnggota || (result[0][0] && result[0][0].totalAnggota) || 1405;
     }
-    const nextNumber = (parseInt(lastId, 10) || 5) + 1;
+    const nextNumber = (parseInt(lastNum, 10) || 1405) + 1;
     const generatedNumber = `ANG-${year}-${String(nextNumber).padStart(4, '0')}`;
 
     res.render('anggota/create', {

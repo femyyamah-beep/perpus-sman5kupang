@@ -80,7 +80,7 @@ router.post('/edit/:id', async (req, res) => {
 // 4. Hapus Petugas
 router.post('/delete/:id', async (req, res) => {
   try {
-    if (parseInt(req.params.id, 10) === req.session.user.id_petugas) {
+    if (String(req.params.id) === String(req.session.user.id_petugas)) {
       req.flash('error_msg', 'Anda tidak dapat menghapus akun Anda sendiri yang sedang aktif.');
       return res.redirect('/petugas');
     }
