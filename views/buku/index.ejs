@@ -76,7 +76,7 @@
             <tr>
               <td>
                 <% if (b.cover) { %>
-                  <img src="<%= b.cover %>" alt="Cover" class="rounded shadow-sm" style="width: 48px; height: 64px; object-fit: cover;">
+                  <img src="<%= b.cover %>" alt="Cover" class="rounded shadow-sm" style="width: 48px; height: 64px; object-fit: cover;" onerror="this.onerror=null;this.src='/uploads/covers/default.png';">
                 <% } else { %>
                   <div class="book-cover-placeholder">
                     <i class="bi bi-journal-text"></i>
@@ -135,7 +135,7 @@
                   </a>
                   <% if (currentUser && currentUser.peran === 'Admin') { %>
                     <form id="delete-book-<%= b.id_buku %>" action="/buku/delete/<%= b.id_buku %>" method="POST" class="d-inline">
-                      <button type="button" class="btn btn-sm btn-light border text-danger" onclick="confirmDelete('delete-book-<%= b.id_buku %>', 'buku &quot;<%= b.judul %>&quot;')" title="Hapus Buku">
+                      <button type="button" class="btn btn-sm btn-light border text-danger btn-confirm-delete" data-form-id="delete-book-<%= b.id_buku %>" data-item-name="buku &quot;<%= b.judul %>&quot;" title="Hapus Buku">
                         <i class="bi bi-trash"></i>
                       </button>
                     </form>

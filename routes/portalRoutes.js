@@ -42,7 +42,7 @@ router.get('/', async (req, res) => {
       }
     }
 
-    sql += ' ORDER BY b.rating_rata_rata DESC, b.id_buku DESC';
+    sql += ' ORDER BY b.rating_rata_rata DESC, b.created_at DESC';
 
     const books = await db.query(sql, params);
     const kategoris = await db.query('SELECT * FROM kategori ORDER BY nama_kategori ASC');
@@ -440,7 +440,7 @@ router.get('/saya', async (req, res) => {
       FROM reservasi r
       JOIN buku b ON r.id_buku = b.id_buku
       WHERE r.id_anggota = ?
-      ORDER BY r.id_reservasi DESC
+      ORDER BY r.created_at DESC, r.tanggal_reservasi DESC
     `, [studentId]);
 
     // Notifikasi Saya

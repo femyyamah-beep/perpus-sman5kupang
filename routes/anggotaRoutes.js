@@ -22,11 +22,11 @@ router.get('/', isAuthenticated, async (req, res) => {
     }
 
     if (search) {
-      sql += ' AND (a.nama LIKE ? OR a.nomor_anggota LIKE ? OR a.email LIKE ? OR a.no_telepon LIKE ?)';
-      params.push(`%${search}%`, `%${search}%`, `%${search}%`, `%${search}%`);
+      sql += ' AND (a.nama LIKE ? OR a.nomor_anggota LIKE ? OR a.nisn LIKE ? OR a.kelas LIKE ? OR a.email LIKE ? OR a.no_telepon LIKE ?)';
+      params.push(`%${search}%`, `%${search}%`, `%${search}%`, `%${search}%`, `%${search}%`, `%${search}%`);
     }
 
-    sql += ' ORDER BY a.id_anggota DESC';
+    sql += ' ORDER BY a.created_at DESC, a.tanggal_daftar DESC, a.nomor_anggota DESC';
 
     const allMembers = await db.query(sql, params);
 
@@ -94,18 +94,26 @@ router.get('/', isAuthenticated, async (req, res) => {
   }
 });
 
+// Helper buat nomor anggota unik berikutnya (anti bentrok setelah ada anggota dihapus)
+async function generateNextMemberNumber() {
+  const year = new Date().getFullYear();
+  const prefix = `ANG-${year}-`;
+  const rows = await db.query('SELECT nomor_anggota FROM anggota WHERE nomor_anggota LIKE ?', [`${prefix}%`]);
+  let maxSeq = 1405;
+  (rows || []).forEach(r => {
+    const code = String(r.nomor_anggota || '');
+    const suffix = parseInt(code.slice(prefix.length), 10);
+    if (!Number.isNaN(suffix) && suffix > maxSeq) {
+      maxSeq = suffix;
+    }
+  });
+  return `${prefix}${String(maxSeq + 1).padStart(4, '0')}`;
+}
+
 // 2. Form Tambah Anggota
 router.get('/create', isAuthenticated, async (req, res) => {
   try {
-    // Generate nomor anggota otomatis
-    const year = new Date().getFullYear();
-    const result = await db.query('SELECT COUNT(*) as totalAnggota FROM anggota');
-    let lastNum = 1405;
-    if (result && result[0]) {
-      lastNum = result[0].totalAnggota || (result[0][0] && result[0][0].totalAnggota) || 1405;
-    }
-    const nextNumber = (parseInt(lastNum, 10) || 1405) + 1;
-    const generatedNumber = `ANG-${year}-${String(nextNumber).padStart(4, '0')}`;
+    const generatedNumber = await generateNextMemberNumber();
 
     res.render('anggota/create', {
       title: 'Pendaftaran Anggota Baru',
@@ -121,28 +129,50 @@ router.get('/create', isAuthenticated, async (req, res) => {
 // 3. Simpan Anggota Baru
 router.post('/create', isAuthenticated, async (req, res) => {
   try {
-    const { nomor_anggota, nama, email, no_telepon, alamat, status_keanggotaan, tanggal_daftar } = req.body;
+    const { nomor_anggota, nisn, nama, kelas, email, no_telepon, alamat, status_keanggotaan, tanggal_daftar } = req.body;
+    const cleanNama = (nama || '').trim();
+    if (!cleanNama) {
+      req.flash('error_msg', 'Nama lengkap anggota wajib diisi.');
+      return res.redirect('/anggota/create');
+    }
+
+    let memberNumber = (nomor_anggota || '').trim();
+    if (!memberNumber) {
+      memberNumber = await generateNextMemberNumber();
+    } else {
+      const existing = await db.query('SELECT id_anggota FROM anggota WHERE nomor_anggota = ?', [memberNumber]);
+      if (existing && existing.length > 0) {
+        memberNumber = await generateNextMemberNumber();
+      }
+    }
+
+    const cleanNisn = nisn && nisn.trim() ? nisn.trim() : null;
+    const cleanKelas = kelas && kelas.trim() ? kelas.trim() : null;
 
     const result = await db.query(
-      `INSERT INTO anggota (nomor_anggota, nama, email, no_telepon, alamat, status_keanggotaan, tanggal_daftar)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [nomor_anggota.trim(), nama.trim(), email || null, no_telepon || null, alamat || null, status_keanggotaan || 'Aktif', tanggal_daftar || new Date()]
+      `INSERT INTO anggota (nomor_anggota, nisn, nama, kelas, email, no_telepon, alamat, status_keanggotaan, tanggal_daftar)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [memberNumber, cleanNisn, cleanNama, cleanKelas, email ? email.trim() : null, no_telepon ? no_telepon.trim() : null, alamat ? alamat.trim() : null, status_keanggotaan || 'Aktif', tanggal_daftar || new Date().toISOString().split('T')[0]]
     );
 
     const newId = result.insertId;
 
-    // Tambah notifikasi otomatis
-    await db.query(
-      `INSERT INTO notifikasi (id_anggota, jenis_notifikasi, pesan, status_kirim)
-       VALUES (?, 'Keanggotaan Baru', 'Selamat bergabung! Akun keanggotaan perpustakaan SMA Negeri 5 Kupang Anda telah aktif.', 'Terkirim')`,
-      [newId]
-    );
+    // Tambah notifikasi otomatis (opsional, jangan gagalkan simpan anggota jika gagal)
+    try {
+      await db.query(
+        `INSERT INTO notifikasi (id_anggota, jenis_notifikasi, pesan, status_kirim)
+         VALUES (?, 'Keanggotaan Baru', 'Selamat bergabung! Akun keanggotaan perpustakaan SMA Negeri 5 Kupang Anda telah aktif.', 'Terkirim')`,
+        [newId]
+      );
+    } catch (notifErr) {
+      console.warn('Peringatan notifikasi anggota baru:', notifErr.message);
+    }
 
-    req.flash('success_msg', `Anggota "${nama}" (${nomor_anggota}) berhasil didaftarkan!`);
-    res.redirect(`/anggota/detail/${newId}`);
+    req.flash('success_msg', `Anggota "${cleanNama}" (${memberNumber}) berhasil didaftarkan!`);
+    res.redirect('/anggota');
   } catch (error) {
     console.error('Error simpan anggota:', error);
-    req.flash('error_msg', 'Gagal mendaftar: Nomor anggota atau data telah digunakan.');
+    req.flash('error_msg', 'Gagal mendaftar: ' + (error.message || 'Nomor anggota atau data telah digunakan.'));
     res.redirect('/anggota/create');
   }
 });
@@ -168,7 +198,7 @@ router.get('/detail/:id', isAuthenticated, async (req, res) => {
       JOIN buku b ON e.id_buku = b.id_buku
       LEFT JOIN pengembalian pg ON dp.id_detail = pg.id_detail
       WHERE p.id_anggota = ?
-      ORDER BY p.id_peminjaman DESC
+      ORDER BY p.created_at DESC, p.tanggal_pinjam DESC
     `, [memberId]);
 
     // Riwayat Kunjungan
@@ -180,7 +210,7 @@ router.get('/detail/:id', isAuthenticated, async (req, res) => {
       FROM reservasi r
       JOIN buku b ON r.id_buku = b.id_buku
       WHERE r.id_anggota = ?
-      ORDER BY r.id_reservasi DESC
+      ORDER BY r.created_at DESC, r.tanggal_reservasi DESC
     `, [memberId]);
 
     res.render('anggota/detail', {

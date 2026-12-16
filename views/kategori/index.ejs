@@ -40,7 +40,7 @@
                     </button>
                     <% if (currentUser && currentUser.peran === 'Admin') { %>
                       <form id="delete-cat-<%= k.id_kategori %>" action="/buku/kategori/delete/<%= k.id_kategori %>" method="POST" class="d-inline">
-                        <button type="button" class="btn btn-sm btn-light border text-danger" onclick="confirmDelete('delete-cat-<%= k.id_kategori %>', 'kategori &quot;<%= k.nama_kategori %>&quot;')" title="Hapus">
+                        <button type="button" class="btn btn-sm btn-light border text-danger btn-confirm-delete" data-form-id="delete-cat-<%= k.id_kategori %>" data-item-name="kategori &quot;<%= k.nama_kategori %>&quot;" title="Hapus">
                           <i class="bi bi-trash"></i>
                         </button>
                       </form>

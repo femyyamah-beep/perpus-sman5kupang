@@ -3653,6 +3653,70 @@ async function executeMockQuery(sql, params = []) {
     return { affectedRows: 1 };
   }
 
+  // Centralized DELETE handlers (must run BEFORE SELECT 'from <table>' matchers!)
+  if (lower.startsWith('delete from kerusakan')) {
+    if (lower.includes('id_eksemplar = ?')) {
+      data.kerusakan = data.kerusakan.filter(k => !sameId(k.id_eksemplar, params[0]));
+    }
+    return { affectedRows: 1 };
+  }
+
+  if (lower.startsWith('delete from pengembalian')) {
+    if (lower.includes('id_detail = ?')) {
+      data.pengembalian = data.pengembalian.filter(pg => !sameId(pg.id_detail, params[0]));
+    }
+    return { affectedRows: 1 };
+  }
+
+  if (lower.startsWith('delete from detail_peminjaman')) {
+    if (lower.includes('id_eksemplar = ?')) {
+      data.detail_peminjaman = data.detail_peminjaman.filter(dp => !sameId(dp.id_eksemplar, params[0]));
+    }
+    return { affectedRows: 1 };
+  }
+
+  if (lower.startsWith('delete from peminjaman')) {
+    if (lower.includes('id_peminjaman = ?')) {
+      data.peminjaman = data.peminjaman.filter(p => !sameId(p.id_peminjaman, params[0]));
+    }
+    return { affectedRows: 1 };
+  }
+
+  if (lower.startsWith('delete from reservasi')) {
+    if (lower.includes('id_buku = ?')) {
+      data.reservasi = data.reservasi.filter(r => !sameId(r.id_buku, params[0]));
+    } else if (lower.includes('id_reservasi = ?')) {
+      data.reservasi = data.reservasi.filter(r => !sameId(r.id_reservasi, params[0]));
+    }
+    return { affectedRows: 1 };
+  }
+
+  if (lower.startsWith('delete from eksemplar')) {
+    if (lower.includes('id_buku = ?')) {
+      data.eksemplar = data.eksemplar.filter(e => !sameId(e.id_buku, params[0]));
+    } else if (lower.includes('id_eksemplar = ?')) {
+      data.eksemplar = data.eksemplar.filter(e => !sameId(e.id_eksemplar, params[0]));
+    }
+    return { affectedRows: 1 };
+  }
+
+  if (lower.startsWith('delete from buku')) {
+    const id = params[0];
+    data.buku = data.buku.filter(b => !sameId(b.id_buku, id));
+    data.eksemplar = data.eksemplar.filter(e => !sameId(e.id_buku, id));
+    return { affectedRows: 1 };
+  }
+
+  if (lower.startsWith('delete from petugas')) {
+    data.petugas = data.petugas.filter(pt => !sameId(pt.id_petugas, params[0]));
+    return { affectedRows: 1 };
+  }
+
+  if (lower.startsWith('delete from pinjam_kelas')) {
+    data.pinjam_kelas = data.pinjam_kelas.filter(r => !sameId(r.id_pinjam_kelas, params[0]));
+    return { affectedRows: 1 };
+  }
+
   // Query Audit Log
   if (lower.includes('from audit_log')) {
     return [...data.audit_log].reverse();
@@ -3766,7 +3830,24 @@ async function executeMockQuery(sql, params = []) {
   if (lower.startsWith('insert into anggota')) {
     const id = newUuid();
     let newMember;
-    if (params.length >= 7) {
+    if (params.length >= 9) {
+      newMember = {
+        id_anggota: id,
+        nomor_anggota: params[0],
+        nisn: params[1] || null,
+        nama: params[2],
+        kelas: params[3] || null,
+        email: params[4] || '',
+        no_telepon: params[5] || '',
+        alamat: params[6] || '',
+        status_keanggotaan: params[7] || 'Aktif',
+        tanggal_daftar: params[8] || new Date().toISOString().split('T')[0],
+        skor_perilaku: 100,
+        sentimen: 'Positif (Disiplin)',
+        flag_kerusakan: 0,
+        created_at: new Date()
+      };
+    } else if (params.length >= 7) {
       newMember = {
         id_anggota: id,
         nomor_anggota: params[0],
@@ -3848,7 +3929,11 @@ async function executeMockQuery(sql, params = []) {
     return { insertId: id, affectedRows: 1 };
   }
   if (lower.startsWith('delete from ulasan')) {
-    data.ulasan = data.ulasan.filter(u => !sameId(u.id_ulasan, params[0]));
+    if (lower.includes('id_buku = ?')) {
+      data.ulasan = data.ulasan.filter(u => !sameId(u.id_buku, params[0]));
+    } else {
+      data.ulasan = data.ulasan.filter(u => !sameId(u.id_ulasan, params[0]));
+    }
     return { affectedRows: 1 };
   }
 
@@ -4010,9 +4095,13 @@ async function executeMockQuery(sql, params = []) {
         list = list.filter(a =>
           a.nama.toLowerCase().includes(val) ||
           String(a.nomor_anggota || '').toLowerCase().includes(val) ||
-          String(a.nisn || '').includes(val) ||
+          String(a.nisn || '').toLowerCase().includes(val) ||
+          String(a.kelas || '').toLowerCase().includes(val) ||
           String(a.email || '').toLowerCase().includes(val)
         );
+      } else if (lower.includes('where nomor_anggota = ?')) {
+        const val = String(params[0] || '').trim().toLowerCase();
+        list = list.filter(a => String(a.nomor_anggota || '').toLowerCase() === val);
       } else if (lower.includes('nomor_anggota') || lower.includes('nisn') || lower.includes('email') || lower.includes('nama')) {
         const val = String(params[0]).trim();
         const lowVal = val.toLowerCase();
@@ -4155,7 +4244,9 @@ async function executeMockQuery(sql, params = []) {
         cover: b ? b.cover : null
       };
     });
-    if (lower.includes("status_ketersediaan = 'tersedia'") || lower.includes("status_ketersediaan = ?")) {
+    if (lower.includes("status_ketersediaan = 'dipinjam'")) {
+      list = list.filter(e => e.status_ketersediaan === 'Dipinjam');
+    } else if (lower.includes("status_ketersediaan = 'tersedia'") || lower.includes("status_ketersediaan = ?")) {
       list = list.filter(e => e.status_ketersediaan === 'Tersedia');
     }
     if (lower.includes('where id_buku = ?') || lower.includes('where e.id_buku = ?')) {
@@ -4260,6 +4351,7 @@ async function executeMockQuery(sql, params = []) {
       return {
         ...dp,
         id_peminjaman: p.id_peminjaman,
+        status_peminjaman: p.status_peminjaman || 'Dipinjam',
         tanggal_pinjam: p.tanggal_pinjam,
         tanggal_jatuh_tempo: p.tanggal_jatuh_tempo,
         id_anggota: a.id_anggota,
@@ -4285,6 +4377,19 @@ async function executeMockQuery(sql, params = []) {
       };
     });
 
+    if (lower.includes('count(*) as sisa') && lower.includes('where id_peminjaman = ?')) {
+      const sisa = list.filter(item => sameId(item.id_peminjaman, params[0])).length;
+      return [{ sisa }];
+    }
+    if (lower.includes('where e.id_buku = ?') && lower.includes('status_peminjaman in')) {
+      return list.filter(item => {
+        const p = data.peminjaman.find(pm => sameId(pm.id_peminjaman, item.id_peminjaman));
+        return sameId(item.id_buku, params[0]) && p && (p.status_peminjaman === 'Dipinjam' || p.status_peminjaman === 'Terlambat');
+      });
+    }
+    if (lower.includes('where id_eksemplar = ?') || lower.includes('where dp.id_eksemplar = ?')) {
+      return list.filter(item => sameId(item.id_eksemplar, params[0]));
+    }
     if (lower.includes('where dp.id_peminjaman = ?')) {
       let filtered = list.filter(item => sameId(item.id_peminjaman, params[0]));
       if (lower.includes('id_pengembalian is null')) {
@@ -4489,11 +4594,6 @@ async function executeMockQuery(sql, params = []) {
     return { affectedRows: p ? 1 : 0 };
   }
 
-  if (lower.includes('delete from petugas')) {
-    data.petugas = data.petugas.filter(pt => !sameId(pt.id_petugas, params[0]));
-    return { affectedRows: 1 };
-  }
-
   // 20. PINJAM KELAS QUERIES
   if (lower.includes('from pinjam_kelas')) {
     let list = [...data.pinjam_kelas];
@@ -4564,12 +4664,7 @@ async function executeMockQuery(sql, params = []) {
     return { affectedRows: rec ? 1 : 0 };
   }
 
-  if (lower.includes('delete from pinjam_kelas')) {
-    data.pinjam_kelas = data.pinjam_kelas.filter(r => !sameId(r.id_pinjam_kelas, params[0]));
-    return { affectedRows: 1 };
-  }
-
-  // 21. INSERT, UPDATE, DELETE buku & eksemplar
+  // 21. INSERT, UPDATE buku & eksemplar
   if (lower.includes('insert into buku')) {
     const newId = newUuid();
     let bObj = {
@@ -4662,13 +4757,6 @@ async function executeMockQuery(sql, params = []) {
       }
     }
     return { affectedRows: b ? 1 : 0 };
-  }
-
-  if (lower.includes('delete from buku')) {
-    const id = params[0];
-    data.buku = data.buku.filter(b => !sameId(b.id_buku, id));
-    data.eksemplar = data.eksemplar.filter(e => !sameId(e.id_buku, id));
-    return { affectedRows: 1 };
   }
 
   // Fallback generic

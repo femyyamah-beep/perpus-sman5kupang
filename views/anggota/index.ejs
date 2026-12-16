@@ -107,8 +107,8 @@
         <div class="d-flex align-items-center justify-content-between">
           <div>
             <div class="text-muted small fw-semibold text-uppercase" style="font-size: 0.68rem;">Total Anggota</div>
-            <h4 class="fw-bold text-dark my-1"><%= typeof statsTingkat !== 'undefined' ? statsTingkat.total : 1403 %></h4>
-            <small class="text-secondary" style="font-size: 0.68rem;"><i class="bi bi-people-fill me-1"></i>1.290 S + 113 GT</small>
+            <h4 class="fw-bold text-dark my-1"><%= typeof statsTingkat !== 'undefined' ? statsTingkat.total : 1405 %></h4>
+            <small class="text-secondary" style="font-size: 0.68rem;"><i class="bi bi-people-fill me-1"></i><%= typeof statsTingkat !== 'undefined' ? (statsTingkat.countX + statsTingkat.countXI + statsTingkat.countXII) : 1292 %> S + <%= typeof statsTingkat !== 'undefined' ? (statsTingkat.countGuru + statsTingkat.countTendik) : 113 %> GT</small>
           </div>
           <div class="rounded-circle bg-dark text-white d-flex align-items-center justify-content-center shadow-xs" style="width: 36px; height: 36px; font-size: 1rem;">
             <i class="bi bi-people"></i>
@@ -134,12 +134,12 @@
       <div class="col-md-3">
         <select name="tingkat" class="form-select bg-light">
           <option value="">Semua Civitas Akademika</option>
-          <option value="X" <%= (typeof selectedTingkat !== 'undefined' && selectedTingkat === 'X') ? 'selected' : '' %>>Kelas X (430 Murid)</option>
-          <option value="XI" <%= (typeof selectedTingkat !== 'undefined' && selectedTingkat === 'XI') ? 'selected' : '' %>>Kelas XI (429 Murid)</option>
-          <option value="XII" <%= (typeof selectedTingkat !== 'undefined' && selectedTingkat === 'XII') ? 'selected' : '' %>>Kelas XII (431 Murid)</option>
-          <option value="Guru" <%= (typeof selectedTingkat !== 'undefined' && selectedTingkat === 'Guru') ? 'selected' : '' %>>Semua Guru (90 Orang)</option>
-          <option value="GuruHonor" <%= (typeof selectedTingkat !== 'undefined' && selectedTingkat === 'GuruHonor') ? 'selected' : '' %>>⭐ Guru Honor (7 Orang)</option>
-          <option value="Tendik" <%= (typeof selectedTingkat !== 'undefined' && selectedTingkat === 'Tendik') ? 'selected' : '' %>>Tenaga Kependidikan (23 Orang)</option>
+          <option value="X" <%= (typeof selectedTingkat !== 'undefined' && selectedTingkat === 'X') ? 'selected' : '' %>>Kelas X (<%= typeof statsTingkat !== 'undefined' ? statsTingkat.countX : 430 %> Murid)</option>
+          <option value="XI" <%= (typeof selectedTingkat !== 'undefined' && selectedTingkat === 'XI') ? 'selected' : '' %>>Kelas XI (<%= typeof statsTingkat !== 'undefined' ? statsTingkat.countXI : 430 %> Murid)</option>
+          <option value="XII" <%= (typeof selectedTingkat !== 'undefined' && selectedTingkat === 'XII') ? 'selected' : '' %>>Kelas XII (<%= typeof statsTingkat !== 'undefined' ? statsTingkat.countXII : 432 %> Murid)</option>
+          <option value="Guru" <%= (typeof selectedTingkat !== 'undefined' && selectedTingkat === 'Guru') ? 'selected' : '' %>>Semua Guru (<%= typeof statsTingkat !== 'undefined' ? statsTingkat.countGuru : 90 %> Orang)</option>
+          <option value="GuruHonor" <%= (typeof selectedTingkat !== 'undefined' && selectedTingkat === 'GuruHonor') ? 'selected' : '' %>>⭐ Guru Honor (<%= typeof statsTingkat !== 'undefined' ? statsTingkat.countGuruHonor : 7 %> Orang)</option>
+          <option value="Tendik" <%= (typeof selectedTingkat !== 'undefined' && selectedTingkat === 'Tendik') ? 'selected' : '' %>>Tenaga Kependidikan (<%= typeof statsTingkat !== 'undefined' ? statsTingkat.countTendik : 23 %> Orang)</option>
         </select>
       </div>
       <div class="col-md-2">
@@ -265,7 +265,7 @@
                   </a>
                   <% if (currentUser && currentUser.peran === 'Admin') { %>
                     <form id="delete-member-<%= m.id_anggota %>" action="/anggota/delete/<%= m.id_anggota %>" method="POST" class="d-inline">
-                      <button type="button" class="btn btn-sm btn-light border text-danger" onclick="confirmDelete('delete-member-<%= m.id_anggota %>', 'anggota &quot;<%= m.nama %>&quot;')" title="Hapus">
+                      <button type="button" class="btn btn-sm btn-light border text-danger btn-confirm-delete" data-form-id="delete-member-<%= m.id_anggota %>" data-item-name="anggota &quot;<%= m.nama %>&quot;" title="Hapus">
                         <i class="bi bi-trash"></i>
                       </button>
                     </form>

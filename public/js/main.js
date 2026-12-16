@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (typeof $ !== 'undefined' && $.fn.DataTable) {
     $.fn.dataTable.ext.errMode = 'none'; // Cegah alert popup browser
     $('.datatable').DataTable({
+      order: [], // Pertahankan urutan terbaru dari server (ORDER BY created_at DESC)
       language: {
         search: "Cari data:",
         lengthMenu: "Tampilkan _MENU_ baris",
@@ -39,6 +40,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // 3. Konfirmasi Hapus dengan SweetAlert2
   window.confirmDelete = function (formId, itemName = 'data ini') {
+    const formEl = document.getElementById(formId);
+    if (!formEl) return;
     if (typeof Swal !== 'undefined') {
       Swal.fire({
         title: 'Konfirmasi Penghapusan',
@@ -52,13 +55,21 @@ document.addEventListener('DOMContentLoaded', function () {
         reverseButtons: true
       }).then((result) => {
         if (result.isConfirmed) {
-          document.getElementById(formId).submit();
+          formEl.submit();
         }
       });
     } else {
       if (confirm(`Apakah Anda yakin ingin menghapus ${itemName}?`)) {
-        document.getElementById(formId).submit();
+        formEl.submit();
       }
     }
   };
+
+  // Delegasi klik tombol hapus berbasis data-attribute agar judul bertanda kutip tetap aman
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('.btn-confirm-delete');
+    if (!btn) return;
+    e.preventDefault();
+    window.confirmDelete(btn.getAttribute('data-form-id'), btn.getAttribute('data-item-name') || 'data ini');
+  });
 });

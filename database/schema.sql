@@ -118,7 +118,7 @@ CREATE TABLE IF NOT EXISTS `detail_peminjaman` (
   `id_eksemplar` CHAR(36) NOT NULL,
   `kondisi_saat_pinjam` VARCHAR(100) NOT NULL DEFAULT 'Baik',
   FOREIGN KEY (`id_peminjaman`) REFERENCES `peminjaman`(`id_peminjaman`) ON DELETE CASCADE ON UPDATE CASCADE,
-  FOREIGN KEY (`id_eksemplar`) REFERENCES `eksemplar`(`id_eksemplar`) ON DELETE RESTRICT ON UPDATE CASCADE
+  FOREIGN KEY (`id_eksemplar`) REFERENCES `eksemplar`(`id_eksemplar`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
 -- 10. Tabel Pengembalian
@@ -147,7 +147,7 @@ CREATE TABLE IF NOT EXISTS `kerusakan` (
   `biaya_ganti` DECIMAL(10,2) DEFAULT 0,
   `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (`id_pengembalian`) REFERENCES `pengembalian`(`id_pengembalian`) ON DELETE CASCADE ON UPDATE CASCADE,
-  FOREIGN KEY (`id_eksemplar`) REFERENCES `eksemplar`(`id_eksemplar`) ON DELETE RESTRICT ON UPDATE CASCADE
+  FOREIGN KEY (`id_eksemplar`) REFERENCES `eksemplar`(`id_eksemplar`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
 -- 12. Tabel Ulasan

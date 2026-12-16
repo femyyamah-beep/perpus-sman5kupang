@@ -147,7 +147,7 @@
                 </button>
                 <% if (currentUser && currentUser.id_petugas !== o.id_petugas) { %>
                   <form id="delete-officer-<%= o.id_petugas %>" action="/petugas/delete/<%= o.id_petugas %>" method="POST" class="d-inline">
-                    <button type="button" class="btn btn-sm btn-light border text-danger" onclick="confirmDelete('delete-officer-<%= o.id_petugas %>', 'akun petugas &quot;<%= o.nama %>&quot;')" title="Hapus Akun">
+                    <button type="button" class="btn btn-sm btn-light border text-danger btn-confirm-delete" data-form-id="delete-officer-<%= o.id_petugas %>" data-item-name="akun petugas &quot;<%= o.nama %>&quot;" title="Hapus Akun">
                       <i class="bi bi-trash"></i>
                     </button>
                   </form>

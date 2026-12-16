@@ -40,7 +40,7 @@ router.get('/', isAuthenticated, async (req, res) => {
       LEFT JOIN detail_peminjaman dp ON p.id_peminjaman = dp.id_peminjaman
       LEFT JOIN eksemplar e ON dp.id_eksemplar = e.id_eksemplar
       LEFT JOIN buku b ON e.id_buku = b.id_buku
-      ORDER BY p.id_peminjaman DESC
+      ORDER BY p.created_at DESC, p.tanggal_pinjam DESC
       LIMIT 5
     `);
 
@@ -85,7 +85,7 @@ router.get('/', isAuthenticated, async (req, res) => {
       FROM reservasi r
       JOIN anggota a ON r.id_anggota = a.id_anggota
       JOIN buku b ON r.id_buku = b.id_buku
-      ORDER BY r.id_reservasi DESC
+      ORDER BY r.created_at DESC, r.tanggal_reservasi DESC
       LIMIT 5
     `);
 

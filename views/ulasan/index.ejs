@@ -47,7 +47,7 @@
               <td class="text-end">
                 <% if (currentUser && (currentUser.peran === 'Admin' || currentUser.peran === 'Kepala Perpustakaan')) { %>
                   <form id="delete-review-<%= r.id_ulasan %>" action="/ulasan/delete/<%= r.id_ulasan %>" method="POST" class="d-inline">
-                    <button type="button" class="btn btn-sm btn-light border text-danger" onclick="confirmDelete('delete-review-<%= r.id_ulasan %>', 'ulasan ini')" title="Hapus Ulasan">
+                    <button type="button" class="btn btn-sm btn-light border text-danger btn-confirm-delete" data-form-id="delete-review-<%= r.id_ulasan %>" data-item-name="ulasan ini" title="Hapus Ulasan">
                       <i class="bi bi-trash"></i>
                     </button>
                   </form>

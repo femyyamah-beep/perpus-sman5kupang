@@ -32,7 +32,7 @@ router.get('/peminjaman', isAuthenticated, async (req, res) => {
       params.push(`%${search}%`, `%${search}%`, `%${search}%`, `%${search}%`);
     }
 
-    sql += ' GROUP BY p.id_peminjaman ORDER BY p.id_peminjaman DESC';
+    sql += ' GROUP BY p.id_peminjaman ORDER BY p.created_at DESC, p.tanggal_pinjam DESC';
 
     const loans = await db.query(sql, params);
 

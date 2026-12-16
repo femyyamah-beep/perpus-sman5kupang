@@ -103,7 +103,7 @@ router.get('/', isAuthenticated, async (req, res) => {
       params.push(`%${search}%`, `%${search}%`, `%${search}%`);
     }
 
-    sql += ' ORDER BY b.id_buku DESC';
+    sql += ' ORDER BY b.created_at DESC, b.judul ASC';
 
     const books = await db.query(sql, params);
     const kategoris = await db.query('SELECT * FROM kategori ORDER BY nama_kategori ASC');
@@ -150,7 +150,7 @@ router.get('/create', isAuthenticated, async (req, res) => {
 router.post('/create', isAuthenticated, upload.single('cover'), async (req, res) => {
   try {
     const { isbn, judul, pengarang, tahun_terbit, id_kategori, lokasi_rak, jumlah_buku, deskripsi, jenis_koleksi, link_ebook } = req.body;
-    const coverPath = req.file ? `/uploads/covers/${req.file.filename}` : null;
+    const coverPath = req.file ? `/uploads/covers/${req.file.filename}` : '/uploads/covers/default.png';
     const qty = parseInt(jumlah_buku, 10) || 1;
 
     const result = await db.query(
@@ -347,15 +347,76 @@ router.post('/eksemplar/:id/update-kondisi', isAuthenticated, async (req, res) =
   }
 });
 
+// Helper hapus buku beserta relasi riwayat yang sudah selesai, sambil memblokir jika masih dipinjam aktif
+async function deleteBookSafely(bookId) {
+  const activeCopyRows = await db.query(
+    `SELECT id_eksemplar FROM eksemplar WHERE id_buku = ? AND status_ketersediaan = 'Dipinjam'`,
+    [bookId]
+  );
+  if (activeCopyRows && activeCopyRows.length > 0) {
+    return { blocked: true, reason: 'Masih ada eksemplar buku ini yang berstatus Dipinjam.' };
+  }
+
+  const activeLoanRows = await db.query(
+    `SELECT dp.id_detail
+     FROM detail_peminjaman dp
+     JOIN eksemplar e ON dp.id_eksemplar = e.id_eksemplar
+     JOIN peminjaman p ON dp.id_peminjaman = p.id_peminjaman
+     WHERE e.id_buku = ? AND p.status_peminjaman IN ('Dipinjam', 'Terlambat')`,
+    [bookId]
+  );
+  if (activeLoanRows && activeLoanRows.length > 0) {
+    return { blocked: true, reason: 'Buku ini masih terkait dengan transaksi peminjaman aktif.' };
+  }
+
+  // Bersihkan riwayat yang sudah selesai agar ON DELETE RESTRICT di MySQL lama tidak menggagalkan penghapusan
+  const copies = await db.query('SELECT id_eksemplar FROM eksemplar WHERE id_buku = ?', [bookId]);
+  const touchedLoanIds = new Set();
+
+  for (const copy of (copies || [])) {
+    const eksId = copy.id_eksemplar;
+    await db.query('DELETE FROM kerusakan WHERE id_eksemplar = ?', [eksId]);
+    const details = await db.query('SELECT id_detail, id_peminjaman FROM detail_peminjaman WHERE id_eksemplar = ?', [eksId]);
+    for (const det of (details || [])) {
+      if (det.id_detail) {
+        await db.query('DELETE FROM pengembalian WHERE id_detail = ?', [det.id_detail]);
+      }
+      if (det.id_peminjaman) {
+        touchedLoanIds.add(det.id_peminjaman);
+      }
+    }
+    await db.query('DELETE FROM detail_peminjaman WHERE id_eksemplar = ?', [eksId]);
+  }
+
+  for (const loanId of touchedLoanIds) {
+    const [countRow] = await db.query('SELECT COUNT(*) as sisa FROM detail_peminjaman WHERE id_peminjaman = ?', [loanId]);
+    const sisa = countRow ? (countRow.sisa ?? (countRow[0] && countRow[0].sisa) ?? 0) : 0;
+    if (Number(sisa) === 0) {
+      await db.query('DELETE FROM peminjaman WHERE id_peminjaman = ?', [loanId]);
+    }
+  }
+
+  await db.query('DELETE FROM reservasi WHERE id_buku = ?', [bookId]);
+  await db.query('DELETE FROM ulasan WHERE id_buku = ?', [bookId]);
+  await db.query('DELETE FROM eksemplar WHERE id_buku = ?', [bookId]);
+  await db.query('DELETE FROM buku WHERE id_buku = ?', [bookId]);
+
+  return { blocked: false };
+}
+
 // 9. Hapus Buku
 router.post('/delete/:id', isAuthenticated, hasRole(['Admin']), async (req, res) => {
   try {
-    await db.query('DELETE FROM buku WHERE id_buku = ?', [req.params.id]);
+    const outcome = await deleteBookSafely(req.params.id);
+    if (outcome.blocked) {
+      req.flash('error_msg', `Gagal menghapus buku: ${outcome.reason} Kembalikan buku terlebih dahulu.`);
+      return res.redirect('/buku');
+    }
     req.flash('success_msg', 'Buku berhasil dihapus beserta seluruh eksemplarnya.');
     res.redirect('/buku');
   } catch (error) {
     console.error('Error hapus buku:', error);
-    req.flash('error_msg', 'Gagal menghapus buku. Buku mungkin masih terkait dengan transaksi peminjaman.');
+    req.flash('error_msg', 'Gagal menghapus buku: ' + (error.message || 'Buku masih terkait dengan data lain.'));
     res.redirect('/buku');
   }
 });
