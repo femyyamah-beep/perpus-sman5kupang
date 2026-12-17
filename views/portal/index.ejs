@@ -21,7 +21,13 @@
     </p>
 
     <!-- Sleek Warm Search Bar -->
-    <form action="/portal" method="GET" class="mb-3">
+    <form action="/portal#katalog-koleksi" method="GET" class="mb-3">
+      <% if (typeof selectedRak !== 'undefined' && selectedRak) { %>
+        <input type="hidden" name="rak" value="<%= selectedRak %>">
+      <% } %>
+      <% if (selectedKategori) { %>
+        <input type="hidden" name="kategori" value="<%= selectedKategori %>">
+      <% } %>
       <div class="input-group input-group-lg shadow rounded-pill overflow-hidden p-1" style="background-color: #fdfcf9;">
         <span class="input-group-text border-0 ps-3 text-secondary d-none d-sm-flex" style="background-color: #fdfcf9;">
           <i class="bi bi-search fs-5 text-primary"></i>
@@ -35,11 +41,11 @@
 
     <!-- Category Pills (Warm Oat/Sand Tones) -->
     <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
-      <a href="/portal" class="btn btn-sm rounded-pill px-3 py-1 fw-medium <%= !selectedKategori ? 'btn-warning text-dark fw-bold' : 'btn-outline-light' %>" style="font-size: 0.78rem;">
+      <a href="/portal<%= (typeof selectedRak !== 'undefined' && selectedRak) ? '?rak=' + encodeURIComponent(selectedRak) : '' %>#katalog-koleksi" class="btn btn-sm rounded-pill px-3 py-1 fw-medium <%= !selectedKategori ? 'btn-warning text-dark fw-bold' : 'btn-outline-light' %>" style="font-size: 0.78rem;">
         Semua Koleksi
       </a>
       <% kategoris.forEach(k => { %>
-        <a href="/portal?kategori=<%= k.id_kategori %>" class="btn btn-sm rounded-pill px-3 py-1 fw-medium <%= selectedKategori == k.id_kategori ? 'btn-warning text-dark fw-bold' : 'btn-outline-light' %>" style="font-size: 0.78rem;">
+        <a href="/portal?kategori=<%= k.id_kategori %><%= (typeof selectedRak !== 'undefined' && selectedRak) ? '&rak=' + encodeURIComponent(selectedRak) : '' %>#katalog-koleksi" class="btn btn-sm rounded-pill px-3 py-1 fw-medium <%= selectedKategori == k.id_kategori ? 'btn-warning text-dark fw-bold' : 'btn-outline-light' %>" style="font-size: 0.78rem;">
           <%= k.nama_kategori %>
         </a>
       <% }) %>
@@ -61,56 +67,58 @@
 </div>
 
 <!-- Main Catalog Grid (Calm Linen Background & Full Width) -->
-<div class="container py-5">
+<div id="katalog-koleksi" class="container py-5">
   
-  <!-- Header Bar -->
-  <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom" style="border-color: #e5e0d4 !important;">
+  <!-- Header Bar & Kontrol Halaman di Samping Kanan -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3 pb-2 border-bottom" style="border-color: #e5e0d4 !important;">
     <div>
       <h5 class="fw-bold mb-0" style="color: #1e3347;">
         <i class="bi bi-journal-bookmark me-2 text-warning"></i>
         <%= searchQuery ? `Hasil Pencarian: "${searchQuery}"` : (typeof selectedRak !== 'undefined' && selectedRak ? `Koleksi ${selectedRak}` : (selectedKategori ? 'Koleksi Kategori Terpilih' : 'Daftar Seluruh Koleksi Buku')) %>
       </h5>
-      <small class="text-muted"><%= books.length %> judul buku tersedia di perpustakaan</small>
+      <small id="catalogRangeInfo" class="text-muted"><%= books.length %> judul buku tersedia di perpustakaan</small>
     </div>
 
-    <% if (searchQuery || selectedKategori || (typeof selectedRak !== 'undefined' && selectedRak)) { %>
-      <a href="/portal" class="btn btn-sm btn-outline-secondary rounded-pill px-3" style="background-color: #ede8dc; border-color: #dcd6c8; color: #374151;">
-        <i class="bi bi-arrow-clockwise me-1"></i> Tampilkan Semua
-      </a>
-    <% } %>
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <% if (searchQuery || selectedKategori || (typeof selectedRak !== 'undefined' && selectedRak)) { %>
+        <a href="/portal#katalog-koleksi" class="btn btn-sm btn-outline-secondary rounded-pill px-3" style="background-color: #ede8dc; border-color: #dcd6c8; color: #374151;">
+          <i class="bi bi-arrow-clockwise me-1"></i> Tampilkan Semua
+        </a>
+      <% } %>
+    </div>
   </div>
 
   <!-- Filter Rak Berdasarkan Tingkat Kelas SMAN 5 Kupang -->
   <div class="d-flex flex-wrap gap-2 mb-4 align-items-center">
     <span class="small fw-bold text-muted me-1"><i class="bi bi-layers-fill text-primary me-1"></i> Pembagian Rak Fisik:</span>
-    <a href="/portal" class="btn btn-sm <%= !selectedKategori && !searchQuery && (!selectedRak || selectedRak === '') ? 'btn-dark' : 'btn-light border text-dark' %> rounded-pill px-3 shadow-xs">
+    <a href="/portal#katalog-koleksi" class="btn btn-sm <%= !selectedKategori && !searchQuery && (!selectedRak || selectedRak === '') ? 'btn-dark' : 'btn-light border text-dark' %> rounded-pill px-3 shadow-xs">
       Semua Koleksi
     </a>
-    <a href="/portal?rak=Rak Buku Kelas X" class="btn btn-sm <%= typeof selectedRak !== 'undefined' && selectedRak === 'Rak Buku Kelas X' ? 'btn-primary text-white fw-bold' : 'btn-light border text-dark' %> rounded-pill px-3 shadow-xs">
-      <i class="bi bi-bookshelf me-1 text-primary"></i> Rak Buku Kelas X
+    <a href="/portal?rak=Rak%20Buku%20Kelas%20X#katalog-koleksi" class="btn btn-sm <%= typeof selectedRak !== 'undefined' && selectedRak === 'Rak Buku Kelas X' ? 'btn-primary text-white fw-bold' : 'btn-light border text-dark' %> rounded-pill px-3 shadow-xs">
+      <i class="bi bi-bookshelf me-1 <%= typeof selectedRak !== 'undefined' && selectedRak === 'Rak Buku Kelas X' ? 'text-white' : 'text-primary' %>"></i> Rak Buku Kelas X
     </a>
-    <a href="/portal?rak=Rak Buku Kelas XI" class="btn btn-sm <%= typeof selectedRak !== 'undefined' && selectedRak === 'Rak Buku Kelas XI' ? 'btn-success text-white fw-bold' : 'btn-light border text-dark' %> rounded-pill px-3 shadow-xs">
-      <i class="bi bi-bookshelf me-1 text-success"></i> Rak Buku Kelas XI
+    <a href="/portal?rak=Rak%20Buku%20Kelas%20XI#katalog-koleksi" class="btn btn-sm <%= typeof selectedRak !== 'undefined' && selectedRak === 'Rak Buku Kelas XI' ? 'btn-success text-white fw-bold' : 'btn-light border text-dark' %> rounded-pill px-3 shadow-xs">
+      <i class="bi bi-bookshelf me-1 <%= typeof selectedRak !== 'undefined' && selectedRak === 'Rak Buku Kelas XI' ? 'text-white' : 'text-success' %>"></i> Rak Buku Kelas XI
     </a>
-    <a href="/portal?rak=Rak Buku Kelas XII" class="btn btn-sm <%= typeof selectedRak !== 'undefined' && selectedRak === 'Rak Buku Kelas XII' ? 'btn-danger text-white fw-bold' : 'btn-light border text-dark' %> rounded-pill px-3 shadow-xs">
-      <i class="bi bi-bookshelf me-1 text-danger"></i> Rak Buku Kelas XII
+    <a href="/portal?rak=Rak%20Buku%20Kelas%20XII#katalog-koleksi" class="btn btn-sm <%= typeof selectedRak !== 'undefined' && selectedRak === 'Rak Buku Kelas XII' ? 'btn-danger text-white fw-bold' : 'btn-light border text-dark' %> rounded-pill px-3 shadow-xs">
+      <i class="bi bi-bookshelf me-1 <%= typeof selectedRak !== 'undefined' && selectedRak === 'Rak Buku Kelas XII' ? 'text-white' : 'text-danger' %>"></i> Rak Buku Kelas XII
     </a>
-    <a href="/portal?rak=Rak Fiksi" class="btn btn-sm <%= typeof selectedRak !== 'undefined' && selectedRak === 'Rak Fiksi' ? 'btn-warning text-dark fw-bold' : 'btn-light border text-dark' %> rounded-pill px-3 shadow-xs">
-      <i class="bi bi-bookmark-heart me-1 text-warning"></i> Rak Fiksi
+    <a href="/portal?rak=Rak%20Fiksi#katalog-koleksi" class="btn btn-sm <%= typeof selectedRak !== 'undefined' && selectedRak === 'Rak Fiksi' ? 'btn-warning text-dark fw-bold' : 'btn-light border text-dark' %> rounded-pill px-3 shadow-xs">
+      <i class="bi bi-bookmark-heart me-1 <%= typeof selectedRak !== 'undefined' && selectedRak === 'Rak Fiksi' ? 'text-dark' : 'text-warning' %>"></i> Rak Fiksi
     </a>
   </div>
 
-  <!-- Book Cards Grid (2 Columns on Mobile, Responsive) -->
+  <!-- Book Cards Grid (2 Columns on Mobile, 4 Columns on Desktop, 8 Books per Page) -->
   <% if (books && books.length > 0) { %>
-    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-2 g-md-3">
-      <% books.forEach(b => { %>
-        <div class="col">
+    <div id="catalogGrid" class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-2 g-md-3">
+      <% books.forEach((b, idx) => { %>
+        <div class="col catalog-book-item <%= idx >= 8 ? 'd-none' : '' %>" data-index="<%= idx %>">
           <div class="book-card-calm">
             
             <!-- Book Cover Area (Soft Natural Paper Tone) -->
             <div class="book-cover-area">
               <% if (b.cover) { %>
-                <img src="<%= b.cover %>" alt="<%= b.judul %>">
+                <img src="<%= b.cover %>" alt="<%= b.judul %>" onerror="this.onerror=null;this.src='/uploads/covers/default.png';">
               <% } else { %>
                 <div class="book-placeholder">
                   <i class="bi bi-book fs-2 mb-2 text-warning"></i>
@@ -167,6 +175,14 @@
         </div>
       <% }) %>
     </div>
+
+    <!-- Navigasi Halaman Bawah (Agar tidak perlu scroll panjang) -->
+    <% if (books.length > 8) { %>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4 pt-3 border-top" style="border-color: #e5e0d4 !important;">
+        <small id="catalogRangeBottom" class="text-muted">Menampilkan 1–8 dari <%= books.length %> judul buku</small>
+        <div id="catalogPagerBottom" class="d-flex flex-wrap align-items-center gap-1"></div>
+      </div>
+    <% } %>
   <% } else { %>
     <div class="text-center py-5">
       <div class="rounded-circle d-inline-flex align-items-center justify-content-center p-4 mb-3" style="background-color: #ece8df; color: #78716c;">
@@ -264,3 +280,96 @@
   </section>
 
 </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const items = Array.from(document.querySelectorAll('.catalog-book-item'));
+    const perPage = 8;
+    const total = items.length;
+    if (total === 0) return;
+
+    const totalPages = Math.max(1, Math.ceil(total / perPage));
+    const urlParams = new URLSearchParams(window.location.search);
+    let currentPage = parseInt(urlParams.get('page'), 10) || 1;
+    if (currentPage < 1) currentPage = 1;
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    const rangeTop = document.getElementById('catalogRangeInfo');
+    const rangeBottom = document.getElementById('catalogRangeBottom');
+    const pagerBottom = document.getElementById('catalogPagerBottom');
+    const catalogSection = document.getElementById('katalog-koleksi');
+
+    function renderPage(page, scrollIntoCatalog) {
+      currentPage = Math.min(Math.max(page, 1), totalPages);
+      const startIdx = (currentPage - 1) * perPage;
+      const endIdx = Math.min(startIdx + perPage, total);
+
+      items.forEach((el, idx) => {
+        if (idx >= startIdx && idx < endIdx) {
+          el.classList.remove('d-none');
+        } else {
+          el.classList.add('d-none');
+        }
+      });
+
+      const rangeText = `Menampilkan ${startIdx + 1}–${endIdx} dari ${total} judul buku`;
+      if (rangeTop) rangeTop.textContent = rangeText;
+      if (rangeBottom) rangeBottom.textContent = rangeText;
+
+      if (pagerBottom && totalPages > 1) {
+        pagerBottom.innerHTML = '';
+
+        const makeBtn = (label, targetPage, isActive, isDisabled, isNextStyle) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.innerHTML = label;
+          btn.disabled = isDisabled;
+          btn.className = 'btn btn-sm rounded-pill px-3 py-1 fw-semibold ' +
+            (isActive
+              ? 'text-white'
+              : (isNextStyle ? 'text-white' : 'btn-light border text-dark')) +
+            (isDisabled ? ' opacity-50' : '');
+          if (isActive || isNextStyle) {
+            btn.style.backgroundColor = isActive ? '#d97706' : '#25445c';
+            btn.style.borderColor = 'transparent';
+          }
+          if (!isDisabled && !isActive) {
+            btn.addEventListener('click', () => renderPage(targetPage, true));
+          }
+          return btn;
+        };
+
+        pagerBottom.appendChild(makeBtn('<i class="bi bi-chevron-left"></i> Sebelumnya', currentPage - 1, false, currentPage <= 1, false));
+        for (let p = 1; p <= totalPages; p++) {
+          if (totalPages <= 7 || p === 1 || p === totalPages || Math.abs(p - currentPage) <= 1) {
+            pagerBottom.appendChild(makeBtn(String(p), p, p === currentPage, false, false));
+          } else if (
+            (p === 2 && currentPage > 3) ||
+            (p === totalPages - 1 && currentPage < totalPages - 2)
+          ) {
+            const dots = document.createElement('span');
+            dots.className = 'px-1 text-muted small';
+            dots.textContent = '...';
+            pagerBottom.appendChild(dots);
+          }
+        }
+        pagerBottom.appendChild(makeBtn('Selanjutnya <i class="bi bi-chevron-right ms-1"></i>', currentPage + 1, false, currentPage >= totalPages, true));
+      }
+
+      // Sinkronkan nomor halaman ke URL tanpa reload
+      const nextUrl = new URL(window.location.href);
+      if (currentPage > 1) {
+        nextUrl.searchParams.set('page', String(currentPage));
+      } else {
+        nextUrl.searchParams.delete('page');
+      }
+      window.history.replaceState({}, '', nextUrl.pathname + nextUrl.search + '#katalog-koleksi');
+
+      if (scrollIntoCatalog && catalogSection) {
+        catalogSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    renderPage(currentPage, false);
+  });
+</script>
